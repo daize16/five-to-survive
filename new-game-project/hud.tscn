@@ -18,6 +18,16 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.04, 0.72, 0.12, 0)
 
+[node name="BlindnessTint" type="ColorRect" parent="." unique_id=2013930732]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
 [node name="FreezingSnowflakes" type="Control" parent="." unique_id=733941855]
 visible = false
 texture_filter = 1

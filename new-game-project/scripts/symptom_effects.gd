@@ -9,18 +9,21 @@ var freezing_enabled := false
 @onready var run_timer: Timer = $"../RunTimer"
 @onready var cupboard_popup: CanvasLayer = $"../CupboardPopup"
 @onready var nausea_tint: ColorRect = $"../HUD/NauseaTint"
+@onready var blindness_tint: ColorRect = $"../HUD/BlindnessTint"
 
 func _process(_delta: float) -> void:
 	var progress = 1.0 - run_timer.time_left / run_timer.wait_time
 	var intensity = symptom_intensity(progress) #general variable i made to scale the effects customised over time!
 	if nausea_tint.visible:
 		nausea_tint.color.a = intensity * 0.28
+	if blindness_tint.visible:
+		blindness_tint.color.a = intensity * 0.45
 
 	var snowflakes = get_node_or_null("../HUD/FreezingSnowflakes")
 	if snowflakes != null:
 		snowflakes.update_freezing(freezing_enabled, intensity)
 
-	#sloth symptom
+	#sloth symptomxw
 	var movement_multiplier = 1.0
 	if sloth_enabled:
 		var sloth_intensity = sqrt(intensity)
