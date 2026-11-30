@@ -39,6 +39,7 @@ func start_symptoms(symptoms: Array) -> void:
 	$HUD/BlindnessTint.visible = symptoms.has("Blindness")
 	symptom_effects.sloth_enabled = symptoms.has("Sloth")
 	symptom_effects.freezing_enabled = symptoms.has("Freezing")
+	symptom_effects.fainting_enabled = symptoms.has("Fainting")
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("restart"):

@@ -5,11 +5,14 @@ extends Camera2D
 @export var start_at := 0.2
 var sloth_enabled := false
 var freezing_enabled := false
+var fainting_enabled := false
 
 @onready var run_timer: Timer = $"../RunTimer"
 @onready var cupboard_popup: CanvasLayer = $"../CupboardPopup"
 @onready var nausea_tint: ColorRect = $"../HUD/NauseaTint"
 @onready var blindness_tint: ColorRect = $"../HUD/BlindnessTint"
+@onready var fainting_blackout: ColorRect = $"../HUD/FaintingBlackout"
+@onready var fainting_timer: Timer = $FaintingTimer
 
 func _process(_delta: float) -> void:
 	var progress = 1.0 - run_timer.time_left / run_timer.wait_time
@@ -18,6 +21,13 @@ func _process(_delta: float) -> void:
 		nausea_tint.color.a = intensity * 0.28
 	if blindness_tint.visible:
 		blindness_tint.color.a = intensity * 0.45
+
+	if not fainting_enabled or intensity <= 0.0:
+		fainting_timer.stop()
+		fainting_blackout.hide()
+	elif fainting_timer.is_stopped():
+		var gap = randf_range(12.0, 18.0) - intensity * 6.0
+		fainting_timer.start(gap)
 
 	var snowflakes = get_node_or_null("../HUD/FreezingSnowflakes")
 	if snowflakes != null:
@@ -65,3 +75,10 @@ func symptom_intensity(progress: float) -> float:
 
 	var last_minute = (seconds - 240.0) / 60.0
 	return 0.50 + last_minute * 0.50
+
+func _on_fainting_timer_timeout() -> void:
+	if not fainting_enabled or fainting_blackout.visible:
+		fainting_blackout.hide()
+	else:
+		fainting_blackout.show()
+		fainting_timer.start(0.35)
