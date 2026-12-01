@@ -40,6 +40,7 @@ func start_symptoms(symptoms: Array) -> void:
 	symptom_effects.sloth_enabled = symptoms.has("Sloth")
 	symptom_effects.freezing_enabled = symptoms.has("Freezing")
 	symptom_effects.fainting_enabled = symptoms.has("Fainting")
+	symptom_effects.dizziness_enabled = symptoms.has("Dizziness")
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("restart"):

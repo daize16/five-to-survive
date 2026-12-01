@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @export var speed: float = 100.0
 var symptom_speed_multiplier := 1.0
+var controls_reversed := false
 var screen_size: Vector2
 var facing := "right"
 var nearby: Cupboard = null
@@ -19,6 +20,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(_delta: float) -> void:
 	var direction := Input.get_vector("walk_left", "walk_right", "walk_up", "walk_down")
+	if controls_reversed:
+		direction = direction * -1
 
 	if direction != Vector2.ZERO:
 		if abs(direction.x) >= abs(direction.y):

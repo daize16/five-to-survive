@@ -194,9 +194,12 @@ script = ExtResource("12_symptom_effects")
 [node name="FaintingTimer" type="Timer" parent="SymptomEffects" unique_id=610080940]
 one_shot = true
 
+[node name="DizzinessTimer" type="Timer" parent="SymptomEffects" unique_id=1073316115]
+one_shot = true
+
 [node name="RunTimer" type="Timer" parent="." unique_id=37649228]
 process_mode = 3
-wait_time = 30.0
+wait_time = 300.0
 one_shot = true
 
 [node name="ResultUI" type="CanvasLayer" parent="." unique_id=2059464790]
@@ -231,5 +234,6 @@ offset_right = 60.0
 offset_bottom = 41.0
 
 [connection signal="timeout" from="SymptomEffects/FaintingTimer" to="SymptomEffects" method="_on_fainting_timer_timeout"]
+[connection signal="timeout" from="SymptomEffects/DizzinessTimer" to="SymptomEffects" method="_on_dizziness_timer_timeout"]
 [connection signal="timeout" from="RunTimer" to="." method="_on_run_timer_timeout"]
 [connection signal="pressed" from="ResultUI/ResultPanel/RestartButton" to="." method="_on_restart_button_pressed"]

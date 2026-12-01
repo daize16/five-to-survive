@@ -15,6 +15,8 @@ var fainting_enabled := false
 @onready var fainting_blur: ColorRect = $"../HUD/FaintingBlur"
 @onready var fainting_animation: AnimationPlayer = $"../HUD/FaintingAnimation"
 @onready var fainting_timer: Timer = $FaintingTimer
+var dizziness_enabled := false
+@onready var dizziness_timer: Timer = $DizzinessTimer
 
 func _process(_delta: float) -> void:
 	var progress = 1.0 - run_timer.time_left / run_timer.wait_time
@@ -50,6 +52,14 @@ func _process(_delta: float) -> void:
 	var player = get_node_or_null("../Actors/Player")
 	if player != null:
 		player.symptom_speed_multiplier = movement_multiplier
+		if not dizziness_enabled:
+			dizziness_timer.stop()
+			player.controls_reversed = false
+		elif dizziness_timer.is_stopped():
+			var waiting_time = run_timer.time_left - run_timer.wait_time / 2.0
+			if progress >= 0.5:
+				waiting_time = randf_range(12.0, 18.0) - intensity * 6.0
+			dizziness_timer.start(waiting_time)
 
 	var shake_offset := Vector2.ZERO
 
@@ -85,3 +95,13 @@ func symptom_intensity(progress: float) -> float:
 func _on_fainting_timer_timeout() -> void:
 	if fainting_enabled:
 		fainting_animation.play("fainting")
+
+
+func _on_dizziness_timer_timeout() -> void:
+	var player = $"../Actors/Player"
+	if not dizziness_enabled or player.controls_reversed:
+		player.controls_reversed = false
+	else:
+		player.controls_reversed = true
+		dizziness_timer.start(3.0) #maybe i will change this length after testing
+	
