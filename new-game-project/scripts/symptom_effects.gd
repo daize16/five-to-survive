@@ -12,6 +12,8 @@ var fainting_enabled := false
 @onready var nausea_tint: ColorRect = $"../HUD/NauseaTint"
 @onready var blindness_tint: ColorRect = $"../HUD/BlindnessTint"
 @onready var fainting_blackout: ColorRect = $"../HUD/FaintingBlackout"
+@onready var fainting_blur: ColorRect = $"../HUD/FaintingBlur"
+@onready var fainting_animation: AnimationPlayer = $"../HUD/FaintingAnimation"
 @onready var fainting_timer: Timer = $FaintingTimer
 
 func _process(_delta: float) -> void:
@@ -26,8 +28,10 @@ func _process(_delta: float) -> void:
 
 	if not fainting_enabled or intensity <= 0.0:
 		fainting_timer.stop()
-		fainting_blackout.hide()
-	elif fainting_timer.is_stopped():
+		fainting_animation.stop()
+		fainting_blackout.color.a = 0.0
+		fainting_blur.hide()
+	elif fainting_timer.is_stopped() and not fainting_animation.is_playing():
 		var gap = randf_range(12.0, 18.0) - intensity * 6.0
 		fainting_timer.start(gap)
 
@@ -79,8 +83,5 @@ func symptom_intensity(progress: float) -> float:
 	return 0.50 + last_minute * 0.50
 
 func _on_fainting_timer_timeout() -> void:
-	if not fainting_enabled or fainting_blackout.visible:
-		fainting_blackout.hide()
-	else:
-		fainting_blackout.show()
-		fainting_timer.start(0.35)
+	if fainting_enabled:
+		fainting_animation.play("fainting")

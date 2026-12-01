@@ -7,11 +7,112 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a2258"]
 shader = ExtResource("2_640wx")
-shader_parameter/radius = 0.50000002375
+shader_parameter/radius = 0.22
 shader_parameter/softness = 0.38
-shader_parameter/intensity = 0.0
+shader_parameter/intensity = 2.0
 shader_parameter/contrast = 2.2
 shader_parameter/vignette_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Shader" id="Shader_640wx"]
+code = "shader_type canvas_item;
+
+uniform float blur_amount : hint_range(0.0, 8.0) = 0.0;
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
+
+void fragment() {
+	vec2 uv = SCREEN_UV;
+	vec2 size = vec2(textureSize(SCREEN_TEXTURE, 0));
+	vec2 px = blur_amount / size;
+
+	vec4 color = vec4(0.0);
+	float total_weight = 0.0;
+
+	// 9-tap gaussian-ish kernel
+	for (int x = -1; x <= 1; x++) {
+		for (int y = -1; y <= 1; y++) {
+			float w = 1.0 / (1.0 + float(x * x + y * y));
+			color += texture(SCREEN_TEXTURE, uv + vec2(float(x), float(y)) * px) * w;
+			total_weight += w;
+		}
+	}
+
+	COLOR = color / total_weight;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ycdy4"]
+resource_local_to_scene = true
+shader = SubResource("Shader_640wx")
+shader_parameter/blur_amount = 0.0
+
+[sub_resource type="Animation" id="Animation_a2258"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FaintingBlackout:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("FaintingBlur:material:shader_parameter/blur_amount")
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("FaintingBlur:visible")
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_640wx"]
+resource_name = "fainting"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FaintingBlackout:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4, 4.5, 4.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("FaintingBlur:material:shader_parameter/blur_amount")
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4.5, 4.8, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 5.0, 5.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("FaintingBlur:visible")
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a2258"]
+_data = {
+&"RESET": SubResource("Animation_a2258"),
+&"fainting": SubResource("Animation_640wx")
+}
 
 [node name="HUD" type="CanvasLayer" unique_id=699566821]
 process_mode = 3
@@ -38,16 +139,6 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 1, 1, 0)
 
-[node name="FaintingBlackout" type="ColorRect" parent="." unique_id=1643406748]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
-
 [node name="FreezingSnowflakes" type="Control" parent="." unique_id=733941855]
 visible = false
 texture_filter = 1
@@ -63,6 +154,25 @@ snowflake_scene = ExtResource("3_snowflake")
 
 [node name="SpawnTimer" type="Timer" parent="FreezingSnowflakes" unique_id=165643823]
 one_shot = true
+
+[node name="FaintingBlur" type="ColorRect" parent="." unique_id=178800111]
+visible = false
+material = SubResource("ShaderMaterial_ycdy4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FaintingBlackout" type="ColorRect" parent="." unique_id=1643406748]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
 
 [node name="ItemSlot" type="TextureRect" parent="." unique_id=2035413943]
 offset_right = 40.0
@@ -86,5 +196,8 @@ offset_top = -28.0
 offset_right = 350.0
 offset_bottom = -6.0
 grow_vertical = 0
+
+[node name="FaintingAnimation" type="AnimationPlayer" parent="." unique_id=282653518]
+libraries/ = SubResource("AnimationLibrary_a2258")
 
 [connection signal="timeout" from="FreezingSnowflakes/SpawnTimer" to="FreezingSnowflakes" method="_on_spawn_timer_timeout"]
