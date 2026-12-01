@@ -28,7 +28,9 @@ func checkMatch(newMatch):
 		curMatch.modulate = Color(1.4, 1.4, 1.4)
 		checkingSame = true
 	elif newMatch == curMatch:
-		pass
+		curMatch.modulate = Color(1,1,1)
+		checkingSame = false
+		curMatch = null
 	else:
 		var curImageID = curMatch.get_meta("image_id")
 		var newImageID = newMatch.get_meta("image_id")
@@ -40,6 +42,12 @@ func checkMatch(newMatch):
 			curMatch.disabled = true
 			newMatch.disabled = true
 			count += 1
+		else:
+			$Label.text = "Wrong!"
+			get_tree().paused = true
+			await get_tree().create_timer(1).timeout
+			get_tree().paused = false
+			$Label.text = ""
 		if count == 8:
 			$Label.text = "Won"
 		curMatch.modulate = Color(1, 1, 1)
