@@ -20,7 +20,9 @@ func _process(_delta: float) -> void:
 	if nausea_tint.visible:
 		nausea_tint.color.a = intensity * 0.28
 	if blindness_tint.visible:
-		blindness_tint.color.a = intensity * 0.45
+		var blindness_material = blindness_tint.material as ShaderMaterial
+		blindness_material.set_shader_parameter("intensity", intensity * 0.95)
+		blindness_material.set_shader_parameter("radius", 0.65 - intensity * 0.40)
 
 	if not fainting_enabled or intensity <= 0.0:
 		fainting_timer.stop()
