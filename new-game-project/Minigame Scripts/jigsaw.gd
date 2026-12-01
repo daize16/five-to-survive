@@ -4,11 +4,13 @@ extends Control
 @onready var boardbackground = $Puzzleboard/BoardBackground
 @onready var label = $Label
 
-@export var puzzleImage: Texture2D
+@export var puzzleImages: Array[Texture2D] = []
 var imageToSwap: TextureButton = null
-
+var puzzleImage
 
 func _ready() -> void:
+	var randomInt = randi_range(0, puzzleImages.size()-1)
+	puzzleImage = puzzleImages[randomInt]
 	create_puzzle()
 
 func create_puzzle() -> void:

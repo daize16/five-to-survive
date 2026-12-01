@@ -57,4 +57,13 @@ offset_right = 170.0
 offset_bottom = 87.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 
+[node name="Instructions" type="Label" parent="." unique_id=1716300649]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 34.0
+offset_right = 292.0
+offset_bottom = 57.0
+theme_override_font_sizes/font_size = 12
+text = "Catch the rasberry!"
+
 [connection signal="pressed" from="ColorRect/ButtonChased" to="." method="_on_button_chased_pressed"]

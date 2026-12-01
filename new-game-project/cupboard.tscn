@@ -34,3 +34,5 @@ shape = SubResource("RectangleShape2D_mwnsg")
 offset_top = -3.0
 offset_right = 40.0
 offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.8392157, 0.78039217, 0.61960787, 1)
+theme_override_font_sizes/font_size = 9

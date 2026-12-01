@@ -56,4 +56,13 @@ offset_right = 52.75
 offset_bottom = 82.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 
+[node name="Label" type="Label" parent="." unique_id=233364600]
+layout_mode = 0
+offset_left = 175.0
+offset_top = 59.0
+offset_right = 305.0
+offset_bottom = 82.0
+theme_override_font_sizes/font_size = 12
+text = "Unscramble the Word!"
+
 [connection signal="pressed" from="ColorRect/Button" to="." method="_on_button_pressed"]

@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://y8nt7o43sy40" path="res://cupboard.tscn" id="7_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://cn3o73rqr1fmj" path="res://cupboard_popup.tscn" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://c8qh4ne2048hx" path="res://book.tscn" id="9_book"]
-[ext_resource type="PackedScene" path="res://book_lectern.tscn" id="10_lectern"]
+[ext_resource type="PackedScene" uid="uid://dtqctuemy54lo" path="res://book_lectern.tscn" id="10_lectern"]
 [ext_resource type="Texture2D" uid="uid://dflh3630rhvyv" path="res://assets/cauldron_refined.png" id="11_cauldron"]
 [ext_resource type="Script" uid="uid://divm8452tggru" path="res://scripts/symptom_effects.gd" id="12_symptom_effects"]
 
