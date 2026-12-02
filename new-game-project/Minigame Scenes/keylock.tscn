@@ -107,9 +107,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -134.0
+offset_left = -135.0
 offset_top = -101.5
-offset_right = 134.0
+offset_right = 133.0
 offset_bottom = 163.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -157,9 +157,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -134.0
+offset_left = -135.0
 offset_top = -101.5
-offset_right = 134.0
+offset_right = 133.0
 offset_bottom = 163.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -207,9 +207,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -134.0
+offset_left = -135.0
 offset_top = -101.5
-offset_right = 134.0
+offset_right = 133.0
 offset_bottom = 163.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -250,14 +250,47 @@ rotation = 1.5707964
 stretch_mode = 0
 
 [node name="Label" type="Label" parent="." unique_id=1312063166]
-layout_mode = 0
-offset_left = 182.0
-offset_top = 42.0
-offset_right = 282.0
-offset_bottom = 65.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_top = 35.0
+offset_right = 50.0
+offset_bottom = 58.0
+grow_horizontal = 2
 theme_override_font_sizes/font_size = 12
 text = "Find the Key!"
+horizontal_alignment = 1
+
+[node name="WinOutput" type="Label" parent="." unique_id=125434134]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
 
 [connection signal="pressed" from="Chest/TopDrawer" to="." method="_on_top_drawer_pressed"]
 [connection signal="pressed" from="Chest/MiddleDrawer" to="." method="_on_middle_drawer_pressed"]
 [connection signal="pressed" from="Chest/BottomDrawer" to="." method="_on_bottom_drawer_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer1/Key1" to="." method="_on_key_1_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer1/Key2" to="." method="_on_key_2_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer1/Key3" to="." method="_on_key_3_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer1/Key4" to="." method="_on_key_4_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer2/Key5" to="." method="_on_key_5_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer2/Key6" to="." method="_on_key_6_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer2/Key7" to="." method="_on_key_7_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer2/Key8" to="." method="_on_key_8_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer3/Key9" to="." method="_on_key_9_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer3/Key10" to="." method="_on_key_10_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer3/Key11" to="." method="_on_key_11_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer3/Key12" to="." method="_on_key_12_pressed"]
