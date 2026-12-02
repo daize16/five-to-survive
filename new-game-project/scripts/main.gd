@@ -84,6 +84,7 @@ func add_to_cauldron() -> void:
 
 	added_ingredients.append(ingredient)
 	brew_label.text = "The potion bubbles!"
+	$Actors/Cauldron/PotionStars.restart()
 
 	if added_ingredients.size() == recipe.size():
 		finish_run(true)
