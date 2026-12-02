@@ -35,8 +35,8 @@ func checkMatch(newMatch):
 		var curImageID = curMatch.get_meta("image_id")
 		var newImageID = newMatch.get_meta("image_id")
 		if curImageID == newImageID:
-			curMatch.texture_normal = preload("res://temporaryImages/greySquare.png");
-			newMatch.texture_normal = preload("res://temporaryImages/greySquare.png");
+			curMatch.modulate = 0
+			newMatch.modulate = 0
 			curMatch.set_meta("matched", true)
 			newMatch.set_meta("matched", true)
 			curMatch.disabled = true
@@ -48,9 +48,9 @@ func checkMatch(newMatch):
 			await get_tree().create_timer(1).timeout
 			get_tree().paused = false
 			$Label.text = ""
+			curMatch.modulate = Color(1, 1, 1)
 		if count == 8:
 			$Label.text = "Won"
-		curMatch.modulate = Color(1, 1, 1)
 		curMatch = null
 		checkingSame = false
 

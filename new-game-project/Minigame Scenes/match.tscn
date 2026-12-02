@@ -11,9 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://b656eh0g7an76" path="res://assets/ingredients/belladonna_berries.png" id="9_5xue8"]
 
 [node name="Control" type="Control" unique_id=916363332]
+custom_minimum_size = Vector2(480, 270)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 484.0
+offset_right = 480.0
 offset_bottom = 270.0
 script = ExtResource("1_8pcbv")
 

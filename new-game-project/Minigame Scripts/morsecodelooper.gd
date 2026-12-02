@@ -3,6 +3,8 @@ extends Control
 @onready var flasher = $Light/Sprite2D
 @onready var answer_input = $InputText
 @onready var submitMessage = $Label
+@onready var beep = $Beep
+
 var word_bank = [
 	"ORACLE", "CANDLE", "ZOMBIE", "CREEPY", "SPIDER",
 	"SHADOW", "WRAITH", "CURSED", "RIDDLE", "MYSTIC",
@@ -36,30 +38,31 @@ func _ready() -> void:
 	chosen_word = word_bank[randomInt]
 	print(code_bank[randomInt])
 	chosen_morse = code_bank[randomInt]
+	await get_tree().create_timer(3).timeout
 	flashMorse()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 func flashMorse():
-	await get_tree().create_timer(2).timeout
 	while playing == true:
 		for letter in chosen_morse:
 			if playing == false:
 				break
 			if letter == '.':
 				flasher.modulate = Color(1.8,1.8,1.8)
+				beep.play()
 				await get_tree().create_timer(0.3).timeout
+				beep.stop()
 				flasher.modulate = Color(1,1,1,1)
 			elif letter == '-':
 				flasher.modulate = Color(1.8,1.8,1.8)
+				beep.play()
 				await get_tree().create_timer(0.8).timeout
+				beep.stop()
 				flasher.modulate = Color(1,1,1,1)
 			else:
 				await get_tree().create_timer(1).timeout
 			await get_tree().create_timer(0.3).timeout
-		await get_tree().create_timer(1).timeout
+		await get_tree().create_timer(2).timeout
 
 
 func _on_button_pressed() -> void:

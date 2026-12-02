@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cg52ogmn25pvw" path="res://Minigame Scripts/count1-10.gd" id="1_tktaa"]
 
 [node name="Control" type="Control" unique_id=545705467]
+custom_minimum_size = Vector2(480, 270)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 480.0
@@ -16,10 +17,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -69.0
-offset_top = -40.0
-offset_right = 69.0
-offset_bottom = 40.0
+offset_left = -107.0
+offset_top = -61.0
+offset_right = 107.0
+offset_bottom = 61.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -39,51 +40,61 @@ grow_vertical = 2
 columns = 5
 
 [node name="Button1" type="Button" parent="GridContainer" unique_id=678067396]
+custom_minimum_size = Vector2(25, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Button2" type="Button" parent="GridContainer" unique_id=1456563875]
+custom_minimum_size = Vector2(25, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Button3" type="Button" parent="GridContainer" unique_id=990493509]
+custom_minimum_size = Vector2(25, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Button4" type="Button" parent="GridContainer" unique_id=860531218]
+custom_minimum_size = Vector2(25, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Button5" type="Button" parent="GridContainer" unique_id=340781160]
+custom_minimum_size = Vector2(25, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Button6" type="Button" parent="GridContainer" unique_id=2062653747]
+custom_minimum_size = Vector2(25, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Button7" type="Button" parent="GridContainer" unique_id=1969081939]
+custom_minimum_size = Vector2(25, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Button8" type="Button" parent="GridContainer" unique_id=97381140]
+custom_minimum_size = Vector2(25, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Button9" type="Button" parent="GridContainer" unique_id=1283963222]
+custom_minimum_size = Vector2(25, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Button10" type="Button" parent="GridContainer" unique_id=518738745]
+custom_minimum_size = Vector2(25, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -91,9 +102,9 @@ size_flags_vertical = 3
 [node name="Label" type="Label" parent="." unique_id=830085570]
 layout_mode = 0
 offset_left = 224.0
-offset_top = 186.0
+offset_top = 200.0
 offset_right = 264.0
-offset_bottom = 209.0
+offset_bottom = 223.0
 
 [connection signal="pressed" from="GridContainer/Button1" to="." method="_on_button_1_pressed"]
 [connection signal="pressed" from="GridContainer/Button2" to="." method="_on_button_2_pressed"]

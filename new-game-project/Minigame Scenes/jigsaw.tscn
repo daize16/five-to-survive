@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cekh4g186ejc8" path="res://Minigame Assets/jigsawOptions/shattered_mirror.png" id="6_tapva"]
 
 [node name="Jigsaw" type="Control" unique_id=1834519839]
+custom_minimum_size = Vector2(480, 270)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 480.0

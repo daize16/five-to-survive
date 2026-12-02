@@ -1,8 +1,13 @@
 extends Control
 
-var word_bank = ["WITCH", "ORACLE", "CANDLE", "ZOMBIE", "CREEPY", "SPIDERWEB", "GRAVEYARD", "POLTERGEIST", "GARGOYLE"]
+
+var word_bank = [
+	"WITCH", "ORACLE", "CANDLE", "ZOMBIE", "CREEPY", 
+	"SPIDERWEB", "GRAVEYARD", "GARGOYLE", "TEARS", "AILMENTS", 
+	"CAULDRON", "POTION", "CRYPT", "GHOST", "MIDNIGHT"]
 var chosen_word = ""
 var scrambled_word = ""
+
 @onready var label = $ColorRect/Word
 @onready var submitMessage = $ColorRect/Label
 @onready var answer_input = $ColorRect/InputText
@@ -29,5 +34,14 @@ func _on_button_pressed() -> void:
 		submitMessage.text = "Correct!"
 	else:
 		submitMessage.text = "Wrong!"
+		answer_input.text = ""
 		await get_tree().create_timer(1.0).timeout
 		submitMessage.text = ""
+
+func _on_input_text_text_changed(new_text: String) -> void:
+	var filtered_text = ""
+	for character in new_text.to_upper():
+		if character >= "A" and character <= "Z":
+			filtered_text += character
+	answer_input.text = filtered_text
+	answer_input.caret_column = filtered_text.length()
