@@ -218,6 +218,11 @@ process_mode = 3
 wait_time = 300.0
 one_shot = true
 
+[node name="BrewMessageTimer" type="Timer" parent="." unique_id=1791110425]
+process_mode = 3
+wait_time = 4.0
+one_shot = true
+
 [node name="ResultUI" type="CanvasLayer" parent="." unique_id=2059464790]
 process_mode = 3
 layer = 10
@@ -252,4 +257,5 @@ offset_bottom = 41.0
 [connection signal="timeout" from="SymptomEffects/FaintingTimer" to="SymptomEffects" method="_on_fainting_timer_timeout"]
 [connection signal="timeout" from="SymptomEffects/DizzinessTimer" to="SymptomEffects" method="_on_dizziness_timer_timeout"]
 [connection signal="timeout" from="RunTimer" to="." method="_on_run_timer_timeout"]
+[connection signal="timeout" from="BrewMessageTimer" to="." method="_on_brew_message_timer_timeout"]
 [connection signal="pressed" from="ResultUI/ResultPanel/RestartButton" to="." method="_on_restart_button_pressed"]

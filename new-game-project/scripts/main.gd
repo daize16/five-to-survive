@@ -55,28 +55,31 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 
-	if not $Actors/CauldronArea.overlaps_body($Actors/Player):
-		return
-
 	var use_cauldron := interact_pressed
 	if event is InputEventMouseButton and event.pressed \
 			and event.button_index == MOUSE_BUTTON_LEFT:
 		var cauldron = $Actors/Cauldron
-		use_cauldron = cauldron.is_pixel_opaque(cauldron.get_local_mouse_position())
+		var click = cauldron.make_input_local(event)
+		use_cauldron = cauldron.is_pixel_opaque(click.position)
 
 	if use_cauldron:
-		get_viewport().set_input_as_handled()
-		add_to_cauldron()
+		if $Actors/CauldronArea.overlaps_body($Actors/Player):
+			get_viewport().set_input_as_handled()
+			add_to_cauldron()
+		elif event is InputEventMouseButton and $BrewMessageTimer.is_stopped():
+			$HUD/BrewLabel.text = "Walk closer to the cauldron."
 
 func add_to_cauldron() -> void:
 	var brew_label = $HUD/BrewLabel
 
 	if GameState.held_item == "":
-		brew_label.text = "Bring an ingredient first."
+		if $BrewMessageTimer.is_stopped():
+			brew_label.text = "Bring an ingredient first."
 		return
 
 	var ingredient = GameState.use_held_item()
 	var recipe: Array = current_illness["cure"]
+	$BrewMessageTimer.start()
 
 	if not recipe.has(ingredient) or added_ingredients.has(ingredient):
 		brew_label.text = "That ingredient didn't help..."
@@ -120,3 +123,7 @@ func _on_run_timer_timeout() -> void:
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+
+func _on_brew_message_timer_timeout() -> void:
+	$HUD/BrewLabel.text = ""

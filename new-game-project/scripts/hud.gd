@@ -6,6 +6,9 @@ func _ready() -> void:
 	GameState.held_changed.connect(_update)
 	_update("")
 
+func faint_player() -> void:
+	$"../Actors/Player".fall_over()
+
 func _update(id: String) -> void:
 	slot.texture = IngredientDB.get_texture(id) if id != "" else null
 
