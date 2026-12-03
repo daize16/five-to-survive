@@ -12,11 +12,14 @@ var run_state := "ready"
 var current_illness: Dictionary = {}
 var cupboard_areas := {}      # container id -> "cabin" or "garden"
 var added_ingredients: Array = []
+var fixed_ingredients := {}   # container id -> ingredient id
 var _minigame_active := false
 
 func _ready() -> void:
 	for c: Cupboard in get_tree().get_nodes_in_group("cupboards"):
 		cupboard_areas[c.cupboard_id] = "garden" if c.global_position.x >= 480.0 else "cabin"
+		if c.fixed_ingredient != "":
+			fixed_ingredients[c.cupboard_id] = c.fixed_ingredient
 		c.opened.connect(_on_cupboard_opened)
 	start_game()
 
@@ -29,7 +32,7 @@ func start_game() -> void:
 				break
 
 	print("Illness: ", current_illness["name"])
-	GameState.new_run(cupboard_areas, current_illness["cure"])
+	GameState.new_run(cupboard_areas, current_illness["cure"], fixed_ingredients)
 	start_symptoms(current_illness["symptoms"])
 	added_ingredients.clear()
 	run_state = "playing"

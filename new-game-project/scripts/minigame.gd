@@ -3,7 +3,7 @@ extends Control
 
 signal finished(success: bool)
 
-@export var time_limit := 12.0      # 0 = no limit. Editable per minigame in the Inspector
+@export var time_limit := 0     # 0 = no limit. Editable per minigame in the Inspector
 var _done := false
 
 func _ready() -> void:

@@ -9,7 +9,7 @@ var held_item := ""         # "" means hands are empty
 
 # containers: container id -> area ("cabin" or "garden")
 # required:   ingredients the antidote needs (guaranteed to appear somewhere)
-func new_run(containers: Dictionary, required: Array = []) -> void:
+func new_run(containers: Dictionary, required: Array = [], fixed: Dictionary = {}) -> void:
 	contents.clear()
 	held_item = ""
 	held_changed.emit("")
@@ -19,28 +19,41 @@ func new_run(containers: Dictionary, required: Array = []) -> void:
 	for cid in ids:
 		contents[cid] = []
 
-	# 1. Required ingredients go in a random container of the right habitat.
+	# 0. Fixed containers hold only their own ingredient
+	var reserved: Array = fixed.values()
+	for cid in fixed:
+		if contents.has(cid):
+			contents[cid].append(fixed[cid])
+
+	# Containers that random items may use (everything except the fixed ones)
+	var open_ids: Array = ids.filter(func(cid): return not fixed.has(cid))
+
+	# 1. Required ingredients that aren't fixed go in a random open container
 	for r in required:
-		var spots: Array = ids.filter(func(cid):
+		if reserved.has(r):
+			continue
+		var spots: Array = open_ids.filter(func(cid):
 			return _fits(r, containers[cid]) \
 				and contents[cid].size() < ITEMS_PER_CUPBOARD \
 				and not contents[cid].has(r))
 		if spots.is_empty():
-			spots = ids.filter(func(cid): return contents[cid].size() < ITEMS_PER_CUPBOARD)
+			spots = open_ids.filter(func(cid): return contents[cid].size() < ITEMS_PER_CUPBOARD)
 		if not spots.is_empty():
 			contents[spots.pick_random()].append(r)
 
-	# 2. Fill the rest with decoys that suit each container's area.
-	for cid in ids:
+	# 2. Decoys for open containers only, never a reserved ingredient
+	for cid in open_ids:
 		var bag: Array = contents[cid]
 		var pool: Array = IngredientDB.all_ids().filter(func(x):
-			return not required.has(x) and _fits(x, containers[cid]) and not bag.has(x))
+			return not required.has(x) and not reserved.has(x) \
+				and _fits(x, containers[cid]) and not bag.has(x))
 		pool.shuffle()
 		for d in pool:
 			if bag.size() >= ITEMS_PER_CUPBOARD:
 				break
 			bag.append(d)
 		bag.shuffle()
+
 
 func _fits(ingredient_id: String, area: String) -> bool:
 	var habitat: String = IngredientDB.DATA.get(ingredient_id, {}).get("habitat", "any")

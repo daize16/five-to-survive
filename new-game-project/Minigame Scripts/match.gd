@@ -51,6 +51,7 @@ func checkMatch(newMatch):
 			curMatch.modulate = Color(1, 1, 1)
 		if count == 8:
 			$Label.text = "Won"
+			win()
 		curMatch = null
 		checkingSame = false
 

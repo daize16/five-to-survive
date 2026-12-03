@@ -8,15 +8,18 @@ const FOOT_H := 12.0
 
 const VARIANTS := {
 	"cabinet":    {"size": Vector2(32, 32), "slots": [Vector2(14, 12), Vector2(50, 12), Vector2(32, 36)]},
-	"dresser":    {"size": Vector2(32, 32), "slots": [Vector2(8, 18), Vector2(31, 18), Vector2(54, 18)]},
+	"dresser":  {"size": Vector2(32, 32), "slots": [Vector2(8, 18), Vector2(31, 18), Vector2(54, 18)]},
 	"wardrobe":   {"size": Vector2(32, 48), "slots": [Vector2(50, 20), Vector2(50, 48), Vector2(18, 72)]},
-	"bush":       {"size": Vector2(32, 32), "slots": [Vector2(10, 30), Vector2(32, 30), Vector2(54, 30)]},
+	"bush": {"size": Vector2(32, 32), "slots": [Vector2(10, 30), Vector2(32, 30), Vector2(54, 30)]},
 	"berry_bush": {"size": Vector2(32, 32), "slots": [Vector2(10, 30), Vector2(32, 30), Vector2(54, 30)]},
-	"hedge":      {"size": Vector2(48, 32), "slots": [Vector2(10, 30), Vector2(32, 30), Vector2(54, 30)]},
+	"hedge":  {"size": Vector2(48, 32), "slots": [Vector2(10, 30), Vector2(32, 30), Vector2(54, 30)]},
+	"grave": {"size": Vector2(32, 32), "slots": [Vector2(32, 30), Vector2(10, 30), Vector2(54, 30)]},
+	"well":  {"size": Vector2(32, 32), "slots": [Vector2(32, 30), Vector2(10, 30), Vector2(54, 30)]},
 }
 
-@export_enum("cabinet", "dresser", "wardrobe", "bush", "berry_bush", "hedge") var variant: String = "cabinet"
+@export_enum("cabinet", "dresser", "wardrobe", "bush", "berry_bush", "hedge", "grave", "well") var variant: String = "cabinet"
 @export var cupboard_id := "cupboard_1"      # must be unique per cupboard
+@export var fixed_ingredient := ""           # always inside this container, and nowhere else
 @export var require_nearby := false          # true = player must be close to click
 
 var is_open := false
