@@ -1,0 +1,329 @@
+[gd_scene format=3 uid="uid://70gp2demhtw1"]
+
+[ext_resource type="Script" uid="uid://cw2iglc2ffd8g" path="res://Minigame Scripts/temperature.gd" id="1_2ti1o"]
+[ext_resource type="Texture2D" uid="uid://dkotoi7i16mco" path="res://Minigame Assets/Thermometer/pixil-frame-0 0.png" id="2_m1td7"]
+[ext_resource type="Texture2D" uid="uid://l1x4p8sq205r" path="res://Minigame Assets/Thermometer/pixil-frame-0 3.png" id="3_eeka0"]
+[ext_resource type="Texture2D" uid="uid://dbyo10ahasbap" path="res://Minigame Assets/Thermometer/pixil-frame-0 4.png" id="4_mha8a"]
+[ext_resource type="Texture2D" uid="uid://dvqisacm82d5x" path="res://Minigame Assets/Thermometer/pixil-frame-0 6.png" id="5_x0luu"]
+[ext_resource type="Texture2D" uid="uid://doq2gqk30jy0y" path="res://Minigame Assets/Thermometer/pixil-frame-0 7.png" id="6_70yg3"]
+[ext_resource type="Texture2D" uid="uid://c82i131hva1wm" path="res://Minigame Assets/Thermometer/pixil-frame-0 8 (1).png" id="7_j6kw8"]
+[ext_resource type="Texture2D" uid="uid://b40af23toh6al" path="res://Minigame Assets/Thermometer/pixil-frame-0 54.png" id="8_dx3we"]
+[ext_resource type="Texture2D" uid="uid://dqgumkq5y6s1a" path="res://Minigame Assets/Thermometer/pixil-frame-0 10.png" id="9_b1vbq"]
+[ext_resource type="Texture2D" uid="uid://conwieru33vk0" path="res://Minigame Assets/Thermometer/pixil-frame-0 11.png" id="10_2p6jv"]
+[ext_resource type="Texture2D" uid="uid://b723a4tdjwjc7" path="res://Minigame Assets/Thermometer/pixil-frame-0 12.png" id="11_31j35"]
+[ext_resource type="Texture2D" uid="uid://no4diby05qkr" path="res://Minigame Assets/Thermometer/pixil-frame-0 13.png" id="12_458ty"]
+[ext_resource type="Texture2D" uid="uid://bg703inpw8jjm" path="res://Minigame Assets/Thermometer/pixil-frame-0 14.png" id="13_5grw6"]
+[ext_resource type="Texture2D" uid="uid://mqe8lgmj8y7l" path="res://Minigame Assets/Thermometer/pixil-frame-0 15.png" id="14_pbrvc"]
+[ext_resource type="Texture2D" uid="uid://ds8gch258lpkr" path="res://Minigame Assets/Thermometer/pixil-frame-0 52.png" id="15_jufde"]
+[ext_resource type="Texture2D" uid="uid://dwy0cieodnygs" path="res://Minigame Assets/Thermometer/pixil-frame-0 55.png" id="16_q0mfn"]
+[ext_resource type="Texture2D" uid="uid://husv6pk45g38" path="res://Minigame Assets/Thermometer/pixil-frame-0 17 (1).png" id="17_nioe8"]
+[ext_resource type="Texture2D" uid="uid://euw7frlwu15a" path="res://Minigame Assets/Thermometer/pixil-frame-0 50.png" id="18_ojtwu"]
+[ext_resource type="Texture2D" uid="uid://xi78a01v6num" path="res://Minigame Assets/Thermometer/pixil-frame-0 18.png" id="19_vsjaa"]
+[ext_resource type="Texture2D" uid="uid://c5ofh8s56yucj" path="res://Minigame Assets/Thermometer/pixil-frame-0 19.png" id="20_spr2h"]
+[ext_resource type="Texture2D" uid="uid://b8l5okirakl5s" path="res://Minigame Assets/Thermometer/pixil-frame-0 20.png" id="21_sumu8"]
+[ext_resource type="Texture2D" uid="uid://c8d2vd5pk47gb" path="res://Minigame Assets/Thermometer/pixil-frame-0 49.png" id="22_5ff7f"]
+[ext_resource type="Texture2D" uid="uid://btdr6rif4htdc" path="res://Minigame Assets/Thermometer/pixil-frame-0 48.png" id="23_gny7k"]
+[ext_resource type="Texture2D" uid="uid://rpvqx50c07lq" path="res://Minigame Assets/Thermometer/pixil-frame-0 23.png" id="24_bc3bp"]
+[ext_resource type="Texture2D" uid="uid://b85soqx8ygcr6" path="res://Minigame Assets/Thermometer/pixil-frame-0 24.png" id="25_e116r"]
+[ext_resource type="Texture2D" uid="uid://c3qnarw8j7jba" path="res://Minigame Assets/Thermometer/pixil-frame-0 47.png" id="26_m7m4y"]
+[ext_resource type="Texture2D" uid="uid://b7gkgiqpb6hi4" path="res://Minigame Assets/Thermometer/pixil-frame-0 25.png" id="27_cidsd"]
+[ext_resource type="Texture2D" uid="uid://yiqydnjpl03n" path="res://Minigame Assets/Thermometer/pixil-frame-0 51.png" id="28_rgiry"]
+[ext_resource type="Texture2D" uid="uid://bxb0o1cxcvvko" path="res://Minigame Assets/Thermometer/pixil-frame-0 26.png" id="29_nhcjp"]
+[ext_resource type="Texture2D" uid="uid://dbwfjovre1c7k" path="res://Minigame Assets/Thermometer/pixil-frame-0 46.png" id="30_nr7w0"]
+[ext_resource type="Texture2D" uid="uid://tsftuxps5vlt" path="res://Minigame Assets/Thermometer/pixil-frame-0 28.png" id="31_edw3p"]
+[ext_resource type="Texture2D" uid="uid://coylcdukrgg3" path="res://Minigame Assets/Thermometer/pixil-frame-0 29.png" id="32_0egaw"]
+[ext_resource type="Texture2D" uid="uid://cipv1gqmek0af" path="res://Minigame Assets/Thermometer/pixil-frame-0 45.png" id="33_sw1v6"]
+[ext_resource type="Texture2D" uid="uid://cbcfi72b7ceiy" path="res://Minigame Assets/Thermometer/pixil-frame-0 31.png" id="34_5habp"]
+[ext_resource type="Texture2D" uid="uid://78e5ji1g4q4o" path="res://Minigame Assets/Thermometer/pixil-frame-0 32.png" id="35_1f4i8"]
+[ext_resource type="Texture2D" uid="uid://cdbtx8lpeag22" path="res://Minigame Assets/Thermometer/pixil-frame-0 33.png" id="36_pchqq"]
+[ext_resource type="Texture2D" uid="uid://bjnkcobueqddu" path="res://Minigame Assets/Thermometer/pixil-frame-0 34.png" id="37_g82mn"]
+[ext_resource type="Texture2D" uid="uid://c71jp2uundre" path="res://Minigame Assets/Thermometer/pixil-frame-0 35.png" id="38_aqhn5"]
+[ext_resource type="Texture2D" uid="uid://bgu15vh1ufwoo" path="res://Minigame Assets/Thermometer/pixil-frame-0 36.png" id="39_b46v0"]
+[ext_resource type="Texture2D" uid="uid://cddpqju87eqw5" path="res://Minigame Assets/Thermometer/pixil-frame-0 37.png" id="40_1wfyf"]
+[ext_resource type="Texture2D" uid="uid://d3r2jw03xyi2t" path="res://Minigame Assets/Thermometer/pixil-frame-0 38.png" id="41_4d8bs"]
+[ext_resource type="Texture2D" uid="uid://da5eyffllkccq" path="res://Minigame Assets/Thermometer/pixil-frame-0 44.png" id="42_b7erx"]
+[ext_resource type="Texture2D" uid="uid://xdgd3u8theh" path="res://Minigame Assets/Thermometer/pixil-frame-0 40.png" id="44_iytb6"]
+[ext_resource type="Texture2D" uid="uid://bdljgj0xck2bn" path="res://Minigame Assets/Thermometer/pixil-frame-0 41.png" id="45_kbarh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gx0ov"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_m1td7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_eeka0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_mha8a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_x0luu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_70yg3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_j6kw8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_dx3we")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_b1vbq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_2p6jv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_31j35")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_458ty")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_5grw6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_pbrvc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_jufde")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_q0mfn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_nioe8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ojtwu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_vsjaa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_spr2h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_sumu8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_5ff7f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_gny7k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_bc3bp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_e116r")
+}],
+"loop": 0,
+"name": &"temp_always",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("26_m7m4y")
+}, {
+"duration": 1.2,
+"texture": ExtResource("27_cidsd")
+}, {
+"duration": 1.3,
+"texture": ExtResource("28_rgiry")
+}, {
+"duration": 1.4,
+"texture": ExtResource("29_nhcjp")
+}, {
+"duration": 1.5,
+"texture": ExtResource("30_nr7w0")
+}, {
+"duration": 1.6,
+"texture": ExtResource("31_edw3p")
+}, {
+"duration": 1.7,
+"texture": ExtResource("32_0egaw")
+}, {
+"duration": 1.8,
+"texture": ExtResource("33_sw1v6")
+}, {
+"duration": 2.0,
+"texture": ExtResource("34_5habp")
+}, {
+"duration": 2.2,
+"texture": ExtResource("35_1f4i8")
+}, {
+"duration": 2.4,
+"texture": ExtResource("36_pchqq")
+}, {
+"duration": 2.6,
+"texture": ExtResource("37_g82mn")
+}, {
+"duration": 2.8,
+"texture": ExtResource("38_aqhn5")
+}, {
+"duration": 3.0,
+"texture": ExtResource("39_b46v0")
+}, {
+"duration": 3.2,
+"texture": ExtResource("40_1wfyf")
+}, {
+"duration": 3.4,
+"texture": ExtResource("41_4d8bs")
+}, {
+"duration": 3.6,
+"texture": ExtResource("42_b7erx")
+}, {
+"duration": 4.0,
+"texture": ExtResource("44_iytb6")
+}, {
+"duration": 4.0,
+"texture": ExtResource("45_kbarh")
+}],
+"loop": 1,
+"name": &"temp_dep",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_m1td7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_eeka0")
+}, {
+"duration": 1.2,
+"texture": ExtResource("4_mha8a")
+}, {
+"duration": 1.2,
+"texture": ExtResource("5_x0luu")
+}, {
+"duration": 1.3,
+"texture": ExtResource("6_70yg3")
+}, {
+"duration": 1.3,
+"texture": ExtResource("7_j6kw8")
+}, {
+"duration": 1.4,
+"texture": ExtResource("8_dx3we")
+}, {
+"duration": 1.5,
+"texture": ExtResource("9_b1vbq")
+}, {
+"duration": 1.6,
+"texture": ExtResource("10_2p6jv")
+}, {
+"duration": 1.7,
+"texture": ExtResource("11_31j35")
+}, {
+"duration": 1.8,
+"texture": ExtResource("12_458ty")
+}, {
+"duration": 1.9,
+"texture": ExtResource("13_5grw6")
+}, {
+"duration": 2.0,
+"texture": ExtResource("14_pbrvc")
+}, {
+"duration": 2.1,
+"texture": ExtResource("15_jufde")
+}, {
+"duration": 2.2,
+"texture": ExtResource("16_q0mfn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_nioe8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ojtwu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_vsjaa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_spr2h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_sumu8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_5ff7f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_gny7k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_bc3bp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_e116r")
+}],
+"loop": 0,
+"name": &"temp_low",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kl7fp"]
+height = 66.0
+
+[node name="Control" type="Control" unique_id=1795689582]
+custom_minimum_size = Vector2(480, 270)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_2ti1o")
+
+[node name="Node2D" type="CharacterBody2D" parent="." unique_id=919106961]
+position = Vector2(109, 130)
+scale = Vector2(2, 2)
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=1355006013]
+sprite_frames = SubResource("SpriteFrames_gx0ov")
+animation = &"temp_low"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D" unique_id=146162514]
+position = Vector2(-2, -3)
+shape = SubResource("CapsuleShape2D_kl7fp")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1286110506]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 48.0
+offset_right = 359.0
+offset_bottom = 203.0
+columns = 2
+
+[node name="Button1" type="Button" parent="GridContainer" unique_id=200310288]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Button2" type="Button" parent="GridContainer" unique_id=820889358]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Button3" type="Button" parent="GridContainer" unique_id=1844890527]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Button4" type="Button" parent="GridContainer" unique_id=818670533]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="WinLabel" type="Label" parent="." unique_id=1081476998]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 205.0
+offset_right = 262.0
+offset_bottom = 222.0
+
+[connection signal="pressed" from="GridContainer/Button1" to="." method="_on_button_1_pressed"]
+[connection signal="pressed" from="GridContainer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="GridContainer/Button3" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="GridContainer/Button4" to="." method="_on_button_4_pressed"]
