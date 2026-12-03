@@ -1,4 +1,4 @@
-extends Control
+extends Minigame
 
 @onready var buttonToChase = $ColorRect/ButtonChased
 @onready var progressBar = $ProgressBar
@@ -7,7 +7,7 @@ var clicksNeeded = 10
 var clicksAt = 0
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func _start() -> void:
 	progressBar.value = 0
 	move_button()
 
@@ -24,6 +24,7 @@ func _on_button_chased_pressed() -> void:
 		move_button()
 	else:
 		resultLabel.text = "Won!"
+		win()
 
 
 func move_button() -> void:

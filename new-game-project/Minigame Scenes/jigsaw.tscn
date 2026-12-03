@@ -1,15 +1,19 @@
 [gd_scene format=3 uid="uid://cy6xkrovy6jqq"]
 
 [ext_resource type="Script" uid="uid://de2nnx2yl8dub" path="res://Minigame Scripts/jigsaw.gd" id="1_c2eut"]
-[ext_resource type="Texture2D" uid="uid://ty1h37olyljb" path="res://assets/ingredients/mushrooms.png" id="2_gr14l"]
+[ext_resource type="Texture2D" uid="uid://bxsalha8fbrbk" path="res://Minigame Assets/jigsawOptions/mushrooms.png" id="2_gr14l"]
+[ext_resource type="Texture2D" uid="uid://dsbb7atw5bame" path="res://Minigame Assets/jigsawOptions/cauldron_refined.png" id="2_uqc47"]
+[ext_resource type="Texture2D" uid="uid://54usn8fcbdpr" path="res://Minigame Assets/jigsawOptions/ghost_orchid.png" id="4_rletn"]
+[ext_resource type="Texture2D" uid="uid://cekh4g186ejc8" path="res://Minigame Assets/jigsawOptions/shattered_mirror.png" id="6_tapva"]
 
 [node name="Jigsaw" type="Control" unique_id=1834519839]
+custom_minimum_size = Vector2(480, 270)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 480.0
 offset_bottom = 270.0
 script = ExtResource("1_c2eut")
-puzzleImage = ExtResource("2_gr14l")
+puzzleImages = Array[Texture2D]([ExtResource("2_uqc47"), ExtResource("4_rletn"), ExtResource("2_gr14l"), ExtResource("6_tapva")])
 
 [node name="Background" type="ColorRect" parent="." unique_id=1451903690]
 layout_mode = 1

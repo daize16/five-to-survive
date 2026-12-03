@@ -1,0 +1,296 @@
+[gd_scene format=3 uid="uid://bamvwf4psp3pt"]
+
+[ext_resource type="Texture2D" uid="uid://blx876s3by1ae" path="res://Minigame Assets/keyGame/cabinet.png" id="1_2om38"]
+[ext_resource type="Script" uid="uid://dbuke1jnvyaow" path="res://Minigame Scripts/keylock.gd" id="1_u6l7k"]
+[ext_resource type="Texture2D" uid="uid://d12cjhkuu5h6r" path="res://Minigame Assets/keyGame/lockBlueCircle.png" id="2_evagc"]
+[ext_resource type="Texture2D" uid="uid://ckh30cdxsmaam" path="res://Minigame Assets/keyGame/topDrawer.png" id="2_u6l7k"]
+[ext_resource type="Texture2D" uid="uid://cqs628af3bkum" path="res://Minigame Assets/keyGame/lockBlueHeart.png" id="3_2n73a"]
+[ext_resource type="Texture2D" uid="uid://b6qy33vud3i2i" path="res://Minigame Assets/keyGame/middleDrawer.png" id="3_sq6ap"]
+[ext_resource type="Texture2D" uid="uid://ufuu1d8vgooa" path="res://Minigame Assets/keyGame/lockBlueSquare.png" id="4_mv28v"]
+[ext_resource type="Texture2D" uid="uid://85jqcmbvcxhr" path="res://Minigame Assets/keyGame/bottomDrawer.png" id="4_qmnyn"]
+[ext_resource type="Texture2D" uid="uid://m380y5cxv7t2" path="res://Minigame Assets/keyGame/lockBrownCircle.png" id="5_8crfu"]
+[ext_resource type="Texture2D" uid="uid://bh2etbadse6ki" path="res://Minigame Assets/keyGame/lockBrownHeart.png" id="6_d6hgk"]
+[ext_resource type="Texture2D" uid="uid://bs0b55hqmb6x8" path="res://Minigame Assets/keyGame/lockBrownSquare.png" id="7_1d731"]
+[ext_resource type="Texture2D" uid="uid://bi2jo3cfrmnuj" path="res://Minigame Assets/keyGame/lockGoldCircle.png" id="8_mfh2u"]
+[ext_resource type="Texture2D" uid="uid://eciqsmjka45b" path="res://Minigame Assets/keyGame/lockGoldHeart.png" id="9_0a0wl"]
+[ext_resource type="Texture2D" uid="uid://ccq1e2wjhrmkh" path="res://Minigame Assets/keyGame/lockGoldSquare.png" id="10_nhc67"]
+[ext_resource type="Texture2D" uid="uid://76b3f4yqksg0" path="res://Minigame Assets/keyGame/lockGreenCircle.png" id="11_p76fc"]
+[ext_resource type="Texture2D" uid="uid://74gf1p055ltq" path="res://Minigame Assets/keyGame/lockGreenHeart.png" id="12_2vey5"]
+[ext_resource type="Texture2D" uid="uid://csrhynaujdtjm" path="res://Minigame Assets/keyGame/lockGreenSquare.png" id="13_xrygd"]
+[ext_resource type="Texture2D" uid="uid://b8qqmnc0juk2e" path="res://Minigame Assets/keyGame/keyBlueCircle.png" id="14_nhc67"]
+[ext_resource type="Texture2D" uid="uid://cwjyr8rbr6lkj" path="res://Minigame Assets/keyGame/keyBlueHeart.png" id="15_p76fc"]
+[ext_resource type="Texture2D" uid="uid://chml5wkaqwu08" path="res://Minigame Assets/keyGame/keyBlueSquare.png" id="16_2vey5"]
+[ext_resource type="Texture2D" uid="uid://cf7gshs71cx0x" path="res://Minigame Assets/keyGame/keyBrownCircle.png" id="17_xrygd"]
+[ext_resource type="Texture2D" uid="uid://ca01lf6wmnvd0" path="res://Minigame Assets/keyGame/insideDrawer.png" id="18_2n73a"]
+[ext_resource type="Texture2D" uid="uid://dv65gv1grggxi" path="res://Minigame Assets/keyGame/keyBrownHeart.png" id="18_hf0hf"]
+[ext_resource type="Texture2D" uid="uid://due2e4dub8ljy" path="res://Minigame Assets/keyGame/keyBrownSquare.png" id="19_08tnq"]
+[ext_resource type="Texture2D" uid="uid://bdso31p514x53" path="res://Minigame Assets/keyGame/keyGoldCircle.png" id="20_e8xgk"]
+[ext_resource type="Texture2D" uid="uid://d2vqr3qvybgbg" path="res://Minigame Assets/keyGame/keyGoldHeart.png" id="21_08tnq"]
+[ext_resource type="Texture2D" uid="uid://4xyxyjoahb5" path="res://Minigame Assets/keyGame/keyGoldSquare.png" id="22_e8xgk"]
+[ext_resource type="Texture2D" uid="uid://f7j4bivalcm3" path="res://Minigame Assets/keyGame/keyGreenCircle.png" id="23_rwcjw"]
+[ext_resource type="Texture2D" uid="uid://dconlrj2bln2x" path="res://Minigame Assets/keyGame/keyGreenHeart.png" id="24_yvpne"]
+[ext_resource type="Texture2D" uid="uid://b8olxrhckvtcd" path="res://Minigame Assets/keyGame/keyGreenSquare.png" id="25_yv2bt"]
+
+[node name="Control" type="Control" unique_id=890363438]
+custom_minimum_size = Vector2(480, 270)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 476.0
+offset_bottom = 269.0
+script = ExtResource("1_u6l7k")
+lockImages = Array[Texture2D]([ExtResource("2_evagc"), ExtResource("3_2n73a"), ExtResource("4_mv28v"), ExtResource("5_8crfu"), ExtResource("6_d6hgk"), ExtResource("7_1d731"), ExtResource("8_mfh2u"), ExtResource("9_0a0wl"), ExtResource("10_nhc67"), ExtResource("11_p76fc"), ExtResource("12_2vey5"), ExtResource("13_xrygd")])
+keyImages = Array[Texture2D]([ExtResource("14_nhc67"), ExtResource("15_p76fc"), ExtResource("16_2vey5"), ExtResource("17_xrygd"), ExtResource("18_hf0hf"), ExtResource("19_08tnq"), ExtResource("20_e8xgk"), ExtResource("21_08tnq"), ExtResource("22_e8xgk"), ExtResource("23_rwcjw"), ExtResource("24_yvpne"), ExtResource("25_yv2bt")])
+
+[node name="LockImage" type="TextureRect" parent="." unique_id=1966660243]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 97.0
+offset_right = 436.0
+offset_bottom = 158.0
+
+[node name="Chest" type="TextureRect" parent="." unique_id=671746857]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 14.999999
+offset_top = -80.0
+offset_right = 79.0
+offset_bottom = -16.0
+grow_vertical = 2
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_2om38")
+
+[node name="TopDrawer" type="TextureButton" parent="Chest" unique_id=1307070208]
+layout_mode = 0
+offset_left = 10.799999
+offset_top = 12.800001
+offset_right = 51.8
+offset_bottom = 24.800001
+texture_normal = ExtResource("2_u6l7k")
+
+[node name="MiddleDrawer" type="TextureButton" parent="Chest" unique_id=808619010]
+layout_mode = 0
+offset_left = 10.799999
+offset_top = 26.399998
+offset_right = 51.8
+offset_bottom = 39.399998
+texture_normal = ExtResource("3_sq6ap")
+
+[node name="BottomDrawer" type="TextureButton" parent="Chest" unique_id=1576843730]
+layout_mode = 0
+offset_left = 11.2000065
+offset_top = 39.6
+offset_right = 52.200005
+offset_bottom = 52.8
+texture_normal = ExtResource("4_qmnyn")
+
+[node name="OpenDrawers" type="Control" parent="." unique_id=184945114]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Drawer1" type="TextureRect" parent="OpenDrawers" unique_id=1439559736]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = -101.5
+offset_right = 133.0
+offset_bottom = 163.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("18_2n73a")
+metadata/_edit_group_ = true
+
+[node name="Key1" type="TextureButton" parent="OpenDrawers/Drawer1" unique_id=1891686024]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 45.0
+offset_right = 97.0
+offset_bottom = 101.5
+stretch_mode = 0
+
+[node name="Key2" type="TextureButton" parent="OpenDrawers/Drawer1" unique_id=674743140]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 45.0
+offset_right = 165.0
+offset_bottom = 104.5
+stretch_mode = 0
+
+[node name="Key3" type="TextureButton" parent="OpenDrawers/Drawer1" unique_id=2040119373]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 45.0
+offset_right = 221.0
+offset_bottom = 100.5
+stretch_mode = 0
+
+[node name="Key4" type="TextureButton" parent="OpenDrawers/Drawer1" unique_id=141467939]
+layout_mode = 0
+offset_left = 164.38
+offset_top = 107.66
+offset_right = 218.34662
+offset_bottom = 175.99335
+rotation = 1.5707964
+stretch_mode = 0
+
+[node name="Drawer2" type="TextureRect" parent="OpenDrawers" unique_id=510977354]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = -101.5
+offset_right = 133.0
+offset_bottom = 163.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("18_2n73a")
+metadata/_edit_group_ = true
+
+[node name="Key5" type="TextureButton" parent="OpenDrawers/Drawer2" unique_id=1438424292]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 45.0
+offset_right = 97.0
+offset_bottom = 101.5
+stretch_mode = 0
+
+[node name="Key6" type="TextureButton" parent="OpenDrawers/Drawer2" unique_id=887175692]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 45.0
+offset_right = 165.0
+offset_bottom = 104.5
+stretch_mode = 0
+
+[node name="Key7" type="TextureButton" parent="OpenDrawers/Drawer2" unique_id=517945300]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 45.0
+offset_right = 221.0
+offset_bottom = 100.5
+stretch_mode = 0
+
+[node name="Key8" type="TextureButton" parent="OpenDrawers/Drawer2" unique_id=884327304]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 107.5
+offset_right = 223.96661
+offset_bottom = 175.83334
+rotation = 1.5707964
+stretch_mode = 0
+
+[node name="Drawer3" type="TextureRect" parent="OpenDrawers" unique_id=930580080]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = -101.5
+offset_right = 133.0
+offset_bottom = 163.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("18_2n73a")
+metadata/_edit_group_ = true
+
+[node name="Key9" type="TextureButton" parent="OpenDrawers/Drawer3" unique_id=660738219]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 45.0
+offset_right = 97.0
+offset_bottom = 101.5
+stretch_mode = 0
+
+[node name="Key10" type="TextureButton" parent="OpenDrawers/Drawer3" unique_id=454466535]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 45.0
+offset_right = 165.0
+offset_bottom = 104.5
+stretch_mode = 0
+
+[node name="Key11" type="TextureButton" parent="OpenDrawers/Drawer3" unique_id=705801748]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 45.0
+offset_right = 221.0
+offset_bottom = 100.5
+stretch_mode = 0
+
+[node name="Key12" type="TextureButton" parent="OpenDrawers/Drawer3" unique_id=1541236660]
+layout_mode = 0
+offset_left = 171.0
+offset_top = 102.5
+offset_right = 224.96661
+offset_bottom = 170.83334
+rotation = 1.5707964
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="." unique_id=1312063166]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_top = 35.0
+offset_right = 50.0
+offset_bottom = 58.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 12
+text = "Find the Key!"
+horizontal_alignment = 1
+
+[node name="WinOutput" type="Label" parent="." unique_id=125434134]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Chest/TopDrawer" to="." method="_on_top_drawer_pressed"]
+[connection signal="pressed" from="Chest/MiddleDrawer" to="." method="_on_middle_drawer_pressed"]
+[connection signal="pressed" from="Chest/BottomDrawer" to="." method="_on_bottom_drawer_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer1/Key1" to="." method="_on_key_1_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer1/Key2" to="." method="_on_key_2_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer1/Key3" to="." method="_on_key_3_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer1/Key4" to="." method="_on_key_4_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer2/Key5" to="." method="_on_key_5_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer2/Key6" to="." method="_on_key_6_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer2/Key7" to="." method="_on_key_7_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer2/Key8" to="." method="_on_key_8_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer3/Key9" to="." method="_on_key_9_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer3/Key10" to="." method="_on_key_10_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer3/Key11" to="." method="_on_key_11_pressed"]
+[connection signal="pressed" from="OpenDrawers/Drawer3/Key12" to="." method="_on_key_12_pressed"]

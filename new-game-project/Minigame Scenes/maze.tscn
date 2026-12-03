@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://cj28fbq7t22gw"]
 
+[ext_resource type="Script" uid="uid://wx1ewhysiprq" path="res://Minigame Scripts/maze.gd" id="1_2v24g"]
 [ext_resource type="Script" uid="uid://c75vg3fls8cfj" path="res://Minigame Scripts/maze_generator.gd" id="1_7cc2s"]
 [ext_resource type="Texture2D" uid="uid://cpbnwgs1rivgd" path="res://assets/tiles/floor_tileset.png" id="2_2v24g"]
+[ext_resource type="Script" path="res://Minigame Scripts/maze_game.gd" id="2_ps4g7"]
 [ext_resource type="Texture2D" uid="uid://deuqtvh76dlj6" path="res://assets/tiles/walls_tileset.png" id="3_ps4g7"]
 [ext_resource type="Script" uid="uid://crxufgybltmac" path="res://Minigame Scripts/mazeplayer.gd" id="4_7cc2s"]
 [ext_resource type="Texture2D" uid="uid://bh6732ht5fdne" path="res://Minigame Assets/maze_character_left.png" id="5_ibhb8"]
@@ -79,13 +81,16 @@ radius = 4.0
 height = 8.0
 
 [node name="Control" type="Control" unique_id=2135215241]
+custom_minimum_size = Vector2(480, 270)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 482.0
-offset_bottom = 271.0
+offset_right = 480.0
+offset_bottom = 270.0
+script = ExtResource("1_2v24g")
 
 [node name="MazeGame" type="Node2D" parent="." unique_id=812995541]
 position = Vector2(75, 0)
+script = ExtResource("2_ps4g7")
 
 [node name="MazeGenerator" type="Node2D" parent="MazeGame" unique_id=1226674180 node_paths=PackedStringArray("player", "exit")]
 script = ExtResource("1_7cc2s")

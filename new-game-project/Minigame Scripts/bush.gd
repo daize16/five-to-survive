@@ -1,4 +1,4 @@
-extends Control
+extends Minigame
 
 var count = 0
 @onready var thorn1 = $Node2D/Thorn1
@@ -18,7 +18,7 @@ var count = 0
 @onready var visibleThorns = randi_range(8,10)
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func _start() -> void:
 	thorns.shuffle()
 	for x in range(thorns.size()):
 		var curThorn = thorns[x]
@@ -36,6 +36,7 @@ func removeThorn(event, thorn):
 			count += 1
 	if count > visibleThorns:
 		label.text = "Won!"
+		win()
 
 func _on_thorn_1_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	removeThorn(event, thorn1)

@@ -9,8 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://player.tscn" id="6_dg77c"]
 [ext_resource type="PackedScene" uid="uid://y8nt7o43sy40" path="res://cupboard.tscn" id="7_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://cn3o73rqr1fmj" path="res://cupboard_popup.tscn" id="8_5vw27"]
+[ext_resource type="Texture2D" uid="uid://thhl3o6veakq" path="res://assets/star.png" id="8_w48qg"]
 [ext_resource type="PackedScene" uid="uid://c8qh4ne2048hx" path="res://book.tscn" id="9_book"]
-[ext_resource type="PackedScene" path="res://book_lectern.tscn" id="10_lectern"]
+[ext_resource type="PackedScene" uid="uid://dtqctuemy54lo" path="res://book_lectern.tscn" id="10_lectern"]
 [ext_resource type="Texture2D" uid="uid://dflh3630rhvyv" path="res://assets/cauldron_refined.png" id="11_cauldron"]
 [ext_resource type="Script" uid="uid://divm8452tggru" path="res://scripts/symptom_effects.gd" id="12_symptom_effects"]
 
@@ -95,7 +96,7 @@ size = Vector2(24, 12)
 
 [node name="Main" type="Node2D" unique_id=1600516240]
 script = ExtResource("1_272bh")
-test_illness_name = "Shiverrot"
+test_illness_name = "Aloria"
 
 [node name="tintlayer" type="CanvasLayer" parent="." unique_id=94441962]
 layer = 0
@@ -139,6 +140,21 @@ scale = Vector2(0.6, 0.6)
 texture = ExtResource("11_cauldron")
 centered = false
 offset = Vector2(-57, -78)
+
+[node name="PotionStars" type="CPUParticles2D" parent="Actors/Cauldron" unique_id=1820879460]
+texture_filter = 1
+position = Vector2(-6, -50)
+emitting = false
+texture = ExtResource("8_w48qg")
+lifetime = 0.75
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 35.0
+gravity = Vector2(0, 25)
+initial_velocity_min = 30.0
+initial_velocity_max = 55.0
+color = Color(0.9529412, 0.83137256, 0.47843137, 1)
 
 [node name="CauldronArea" type="Area2D" parent="Actors" unique_id=190412364]
 position = Vector2(346, 83)
@@ -201,16 +217,26 @@ shape = SubResource("RectangleShape2D_furniture_blocker")
 [node name="CupboardPopup" parent="." unique_id=647663135 instance=ExtResource("8_5vw27")]
 
 [node name="Book" parent="." unique_id=529358681 instance=ExtResource("9_book")]
-visible = false
 
 [node name="SymptomEffects" type="Camera2D" parent="." unique_id=1668557637]
 process_mode = 3
 anchor_mode = 0
 script = ExtResource("12_symptom_effects")
 
+[node name="FaintingTimer" type="Timer" parent="SymptomEffects" unique_id=610080940]
+one_shot = true
+
+[node name="DizzinessTimer" type="Timer" parent="SymptomEffects" unique_id=1073316115]
+one_shot = true
+
 [node name="RunTimer" type="Timer" parent="." unique_id=37649228]
 process_mode = 3
 wait_time = 300.0
+one_shot = true
+
+[node name="BrewMessageTimer" type="Timer" parent="." unique_id=1791110425]
+process_mode = 3
+wait_time = 4.0
 one_shot = true
 
 [node name="ResultUI" type="CanvasLayer" parent="." unique_id=2059464790]
@@ -254,5 +280,8 @@ layout_mode = 2
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=1576622185]
 
+[connection signal="timeout" from="SymptomEffects/FaintingTimer" to="SymptomEffects" method="_on_fainting_timer_timeout"]
+[connection signal="timeout" from="SymptomEffects/DizzinessTimer" to="SymptomEffects" method="_on_dizziness_timer_timeout"]
 [connection signal="timeout" from="RunTimer" to="." method="_on_run_timer_timeout"]
+[connection signal="timeout" from="BrewMessageTimer" to="." method="_on_brew_message_timer_timeout"]
 [connection signal="pressed" from="ResultUI/ResultPanel/Box/RestartButton" to="." method="_on_restart_button_pressed"]

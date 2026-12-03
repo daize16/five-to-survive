@@ -19,7 +19,6 @@ func _ready() -> void:
 	slot.texture = null
 	_refresh()
 
-# What the hint says when no temporary message is showing
 func _refresh() -> void:
 	if GameState.held_item != "":
 		hint.text = HINT_CARRY
@@ -34,7 +33,6 @@ func _on_held_changed(id: String) -> void:
 	slot.texture = IngredientDB.get_texture(id) if id != "" else null
 	_refresh()
 
-# Temporary message, then back to the normal hint
 func flash(text: String, seconds := 3.0) -> void:
 	hint.text = text
 	if _flash_tween:
@@ -43,7 +41,6 @@ func flash(text: String, seconds := 3.0) -> void:
 	_flash_tween.tween_interval(seconds)
 	_flash_tween.tween_callback(_refresh)
 
-# Progress events, called from other scripts
 func book_opened() -> void:
 	_book_opened = true
 	_refresh()
@@ -51,6 +48,9 @@ func book_opened() -> void:
 func ingredient_added() -> void:
 	_brewed_any = true
 	_refresh()
+
+func faint_player() -> void:
+	$"../Actors/Player".fall_over()
 
 func _process(_delta: float) -> void:
 	if timer == null or timer.is_stopped():

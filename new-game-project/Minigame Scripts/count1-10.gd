@@ -1,5 +1,4 @@
-extends Control
-
+extends Minigame
 var numArray: Array = ["1","2","3","4","5","6","7","8","9","10"]
 var count: int = 1
 @onready var button1 = $GridContainer/Button1 
@@ -15,7 +14,7 @@ var count: int = 1
 @onready var winLabel = $Label
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func _start() -> void:
 	numArray.shuffle()
 	button1.text = numArray[0]
 	button2.text = numArray[1]
@@ -56,7 +55,7 @@ func check_button(button):
 		
 	if count == 11:
 		winLabel.text = "Won!"
-
+		win()
 
 func _on_button_1_pressed() -> void:
 	check_button(button1)

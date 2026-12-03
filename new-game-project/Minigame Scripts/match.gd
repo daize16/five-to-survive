@@ -1,4 +1,4 @@
-extends Control
+extends Minigame
 
 @onready var buttons =  $GridContainer.get_children()
 var checkingSame = false;
@@ -6,7 +6,7 @@ var curMatch;
 var count: int = 0;
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func _start() -> void:
 	for i in range(buttons.size()):
 		buttons[i].set_meta("image_id", (i / 2))
 		buttons[i].set_meta("matched", false)
@@ -28,21 +28,29 @@ func checkMatch(newMatch):
 		curMatch.modulate = Color(1.4, 1.4, 1.4)
 		checkingSame = true
 	elif newMatch == curMatch:
-		pass
+		curMatch.modulate = Color(1,1,1)
+		checkingSame = false
+		curMatch = null
 	else:
 		var curImageID = curMatch.get_meta("image_id")
 		var newImageID = newMatch.get_meta("image_id")
 		if curImageID == newImageID:
-			curMatch.texture_normal = preload("res://temporaryImages/greySquare.png");
-			newMatch.texture_normal = preload("res://temporaryImages/greySquare.png");
+			curMatch.modulate = 0
+			newMatch.modulate = 0
 			curMatch.set_meta("matched", true)
 			newMatch.set_meta("matched", true)
 			curMatch.disabled = true
 			newMatch.disabled = true
 			count += 1
+		else:
+			$Label.text = "Wrong!"
+			get_tree().paused = true
+			await get_tree().create_timer(1).timeout
+			get_tree().paused = false
+			$Label.text = ""
+			curMatch.modulate = Color(1, 1, 1)
 		if count == 8:
 			$Label.text = "Won"
-		curMatch.modulate = Color(1, 1, 1)
 		curMatch = null
 		checkingSame = false
 

@@ -72,7 +72,7 @@ var current_ailment_index = -1
 @onready var left_header = $Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout/LeftHeader
 @onready var index_left = $Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout/IndexColumnLeft
 @onready var symptoms_text = $Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout/SymptomsText
-@onready var ailment_title = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/RightHeader/AilmentTitle
+@onready var right_title = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/RightHeader/AilmentTitle
 @onready var index_right = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/IndexColumnRight
 @onready var cure_heading = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/CureHeading
 @onready var cure_text = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/CureText
@@ -96,14 +96,25 @@ func _ready():
 	next_button.pressed.connect(next_page)
 	close_button.pressed.connect(close_book)
 
+	cure_heading.hide()
 	show_index()
 	overlay.hide()
 
 
-func _unhandled_input(event):
-	if event.is_action_pressed("ui_cancel") and overlay.visible:
+func _input(event):
+	if not overlay.visible:
+		return
+
+	if event.is_action_pressed("ui_left"):
+		previous_page()
+	elif event.is_action_pressed("ui_right"):
+		next_page()
+	elif event.is_action_pressed("ui_cancel") or event.is_action_pressed("interact"):
 		close_book()
-		get_viewport().set_input_as_handled()
+	else:
+		return
+
+	get_viewport().set_input_as_handled()
 
 
 func fill_index(column, start):
@@ -125,13 +136,12 @@ func fill_index(column, start):
 func show_index():
 	current_ailment_index = -1
 
-	left_header.text = "BOOK OF COMMON AILMENTS"
-	ailment_title.text = "INDEX • CONTINUED"
+	left_header.text = "Book of Common Ailments"
+	right_title.text = "Index"
 
 	index_left.show()
 	index_right.show()
 	symptoms_text.hide()
-	cure_heading.hide()
 	cure_text.hide()
 
 	left_page_number.text = "— 01 —"
@@ -148,13 +158,10 @@ func show_ailment(index):
 	index_left.hide()
 	index_right.hide()
 
-	left_header.text = "SYMPTOMS"
+	left_header.text = ailment["name"]
+	right_title.text = "Antidote"
 	symptoms_text.text = "• " + "\n• ".join(ailment["symptoms"])
 	symptoms_text.show()
-
-	ailment_title.text = ailment["name"]
-	cure_heading.text = "CURE INGREDIENTS"
-	cure_heading.show()
 
 	var cure_names = []
 	for ingredient_id in ailment["cure"]:

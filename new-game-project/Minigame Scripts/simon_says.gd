@@ -1,4 +1,4 @@
-extends Control
+extends Minigame
 
 var simonSaysOrder = [0,0,0,0]
 var round = 1
@@ -13,7 +13,7 @@ var pressButAllow
 @onready var label3 = $Label3
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func _start() -> void:
 	pressButAllow = false
 	for x in range(0,4):
 		simonSaysOrder[x] = randi_range(1,4)
@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 	
 func playRound():
 	if round == 5:
-		label3.text = "Won!"
+		win()
 		return
 	await get_tree().create_timer(1.0).timeout
 	for x in range(0, round):
