@@ -25,27 +25,25 @@ color = Color(0, 0, 0, 1)
 
 [node name="Title" type="Label" parent="." unique_id=1492256957]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.49800003
-anchor_top = 0.21800001
+anchors_preset = 5
+anchor_left = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.22100002
-offset_left = -40.04001
-offset_top = -37.860004
-offset_right = 39.0
-offset_bottom = -13.670006
+offset_left = -39.520004
+offset_right = 39.520004
+offset_bottom = 24.189999
+grow_horizontal = 2
 
 [node name="Story" type="Label" parent="." unique_id=196569543]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.526
-anchor_top = 0.50200003
-anchor_right = 0.526
-anchor_bottom = 0.50200003
-offset_left = -163.48001
-offset_top = -7.5400085
-offset_right = 168.51999
-offset_bottom = 9.459991
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -166.0
+offset_top = -8.5
+offset_right = 166.0
+offset_bottom = 8.5
 grow_horizontal = 2
 grow_vertical = 2
 horizontal_alignment = 1
@@ -54,15 +52,14 @@ autowrap_mode = 3
 
 [node name="PlayButton" type="Button" parent="." unique_id=1277790315]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.86100006
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.86100006
+anchor_bottom = 1.0
 offset_left = -42.0
-offset_top = -12.4700165
+offset_top = -25.0
 offset_right = 42.0
-offset_bottom = 12.5299835
 grow_horizontal = 2
 grow_vertical = 0
 text = "Start game"

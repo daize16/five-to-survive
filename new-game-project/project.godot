@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Five-To-Survive"
-run/main_scene="uid://cqow47bch5ocs"
+run/main_scene="uid://bf6nxotsvlc5b"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -27,6 +27,7 @@ window/size/viewport_height=270
 window/size/window_width_override=964
 window/size/window_height_override=544
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 window/stretch/scale_mode="integer"
 
 [gui]
