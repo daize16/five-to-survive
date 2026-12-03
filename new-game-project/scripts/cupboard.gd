@@ -84,7 +84,10 @@ func _on_body_exited(body: Node) -> void:
 		_player_near = false
 		prompt.hide()
 
+
 func interact() -> void:
-	is_open = true            # stays open so you can see what you've searched
+	opened.emit(self)          # main.gd decides what happens next
+
+func mark_open() -> void:
+	is_open = true
 	_update_sprite()
-	opened.emit(self)         # main script connects this to the popup

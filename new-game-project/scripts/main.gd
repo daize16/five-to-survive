@@ -60,21 +60,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		add_to_cauldron()
 
 func add_to_cauldron() -> void:
-	var brew_label = $HUD/BrewLabel
-
 	if GameState.held_item == "":
-		brew_label.text = "Bring an ingredient first."
+		$HUD.flash("Bring an ingredient first")
 		return
 
 	var ingredient = GameState.use_held_item()
 	var recipe: Array = current_illness["cure"]
 
 	if not recipe.has(ingredient) or added_ingredients.has(ingredient):
-		brew_label.text = "That ingredient didn't help..."
+		$HUD.flash("That ingredient didn't help. Check the book again")
 		return
 
 	added_ingredients.append(ingredient)
-	brew_label.text = "The potion bubbles!"
+	$HUD.ingredient_added()
+	$HUD.flash("The potion bubbles!", 2.0)
 
 	if added_ingredients.size() == recipe.size():
 		finish_run(true)
@@ -87,13 +86,17 @@ func finish_run(won: bool) -> void:
 	start_symptoms([])
 	symptom_effects.offset = Vector2.ZERO
 
-	var result_label = $ResultUI/ResultPanel/ResultLabel
+	var title: Label = $ResultUI/ResultPanel/Box/TitleLabel
+	var result: Label = $ResultUI/ResultPanel/Box/ResultLabel
+
 	if won:
 		run_state = "won"
-		result_label.text = "You made the antidote!"
+		title.text = "You're cured!"
+		result.text = "The antidote works. You live to brew another day."
 	else:
 		run_state = "lost"
-		result_label.text = "Time ran out :("
+		title.text = "Game over"
+		result.text = "The poison got you before the antidote was ready."
 
 	if book.overlay.visible:
 		book.close_book()
@@ -101,6 +104,7 @@ func finish_run(won: bool) -> void:
 		popup.close()
 
 	$ResultUI/ResultPanel.show()
+	$ResultUI/ResultPanel/Box/RestartButton.grab_focus()
 	get_tree().paused = true
 
 func _on_run_timer_timeout() -> void:

@@ -30,6 +30,10 @@ window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 window/stretch/scale_mode="integer"
 
+[gui]
+
+theme/custom="uid://c51g4dtwb2amo"
+
 [input]
 
 walk_left={
