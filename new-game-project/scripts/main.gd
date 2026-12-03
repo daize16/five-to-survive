@@ -46,7 +46,10 @@ func start_symptoms(symptoms: Array) -> void:
 	symptom_effects.freezing_enabled = symptoms.has("Freezing")
 	symptom_effects.fainting_enabled = symptoms.has("Fainting")
 	symptom_effects.dizziness_enabled = symptoms.has("Dizziness")
-
+	symptom_effects.twitching_enabled = symptoms.has("Twitching")
+	symptom_effects.weakness_enabled = symptoms.has("Weakness")
+	$HUD.weakness_enabled = symptom_effects.weakness_enabled
+	
 # ---------- Cupboards + minigames ----------
 
 func _get_minigame_paths() -> Array[String]:
@@ -105,24 +108,20 @@ func _unhandled_input(event: InputEvent) -> void:
 	if run_state != "playing" or _minigame_active:
 		return
 
-	var interact_pressed := event.is_action_pressed("interact")
-	if interact_pressed and $Actors/BookLectern.try_read_book():
-		get_viewport().set_input_as_handled()
+	if not (event is InputEventMouseButton and event.pressed
+			and event.button_index == MOUSE_BUTTON_LEFT):
 		return
 
-	var use_cauldron := interact_pressed
-	if event is InputEventMouseButton and event.pressed \
-			and event.button_index == MOUSE_BUTTON_LEFT:
-		var cauldron = $Actors/Cauldron
-		var click = cauldron.make_input_local(event)
-		use_cauldron = cauldron.is_pixel_opaque(click.position)
+	var cauldron = $Actors/Cauldron
+	var click = cauldron.make_input_local(event)
+	if not cauldron.is_pixel_opaque(click.position):
+		return
 
-	if use_cauldron:
-		if $Actors/CauldronArea.overlaps_body($Actors/Player):
-			get_viewport().set_input_as_handled()
-			add_to_cauldron()
-		elif event is InputEventMouseButton:
-			$HUD.flash("Walk closer to the cauldron", 2.0)
+	get_viewport().set_input_as_handled()
+	if $Actors/CauldronArea.overlaps_body($Actors/Player):
+		add_to_cauldron()
+	else:
+		$HUD.flash("Walk closer to the cauldron", 2.0)
 
 func add_to_cauldron() -> void:
 	if GameState.held_item == "":
@@ -133,12 +132,12 @@ func add_to_cauldron() -> void:
 	var recipe: Array = current_illness["cure"]
 
 	if not recipe.has(ingredient) or added_ingredients.has(ingredient):
-		$HUD.flash("That ingredient didn't help. Check the book again")
+		$HUD.flash("That ingredient didn't help. Check the book again", 4.0, true)
 		return
 
 	added_ingredients.append(ingredient)
 	$HUD.ingredient_added()
-	$HUD.flash("The potion bubbles!", 2.0)
+	$HUD.flash("The potion bubbles!", 4.0, true)
 	$Actors/Cauldron/PotionStars.restart()
 
 	if added_ingredients.size() == recipe.size():

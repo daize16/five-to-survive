@@ -14,7 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://c8qh4ne2048hx" path="res://book.tscn" id="9_book"]
 [ext_resource type="PackedScene" uid="uid://dtqctuemy54lo" path="res://book_lectern.tscn" id="10_lectern"]
 [ext_resource type="Texture2D" uid="uid://dflh3630rhvyv" path="res://assets/cauldron_refined.png" id="11_cauldron"]
+[ext_resource type="PackedScene" uid="uid://cdjxutj5wm8cw" path="res://stethoscope_table.tscn" id="12_2cqfq"]
 [ext_resource type="Script" uid="uid://divm8452tggru" path="res://scripts/symptom_effects.gd" id="12_symptom_effects"]
+[ext_resource type="PackedScene" path="res://thermometer_table.tscn" id="13_thermometer_table"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_q05pr"]
 shader = ExtResource("2_w48qg")
@@ -101,7 +103,7 @@ size = Vector2(24, 12)
 
 [node name="Main" type="Node2D" unique_id=1600516240]
 script = ExtResource("1_272bh")
-test_illness_name = "Aloria"
+test_illness_name = "Banshee's Breath"
 
 [node name="tintlayer" type="CanvasLayer" parent="." unique_id=94441962]
 layer = 0
@@ -169,7 +171,7 @@ position = Vector2(-51, 129)
 shape = SubResource("CircleShape2D_cauldron")
 
 [node name="Cupboard" parent="Actors" unique_id=667304056 instance=ExtResource("7_ycdy4")]
-position = Vector2(64, 44)
+position = Vector2(88, 44)
 physics_material_override = SubResource("PhysicsMaterial_5vw27")
 
 [node name="Cupboard2" parent="Actors" unique_id=1766143368 instance=ExtResource("7_ycdy4")]
@@ -229,6 +231,12 @@ position = Vector2(240, 106)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Actors/LecternBlocker" unique_id=673553090]
 shape = SubResource("RectangleShape2D_furniture_blocker")
 
+[node name="StethoscopeTable" parent="Actors" unique_id=534765653 instance=ExtResource("12_2cqfq")]
+position = Vector2(280, 66)
+
+[node name="ThermometerTable" parent="Actors" instance=ExtResource("13_thermometer_table")]
+position = Vector2(220, 66)
+
 [node name="HUD" parent="." unique_id=699566821 instance=ExtResource("5_efxa6")]
 
 [node name="CupboardPopup" parent="." unique_id=647663135 instance=ExtResource("8_5vw27")]
@@ -246,14 +254,21 @@ one_shot = true
 [node name="DizzinessTimer" type="Timer" parent="SymptomEffects" unique_id=1073316115]
 one_shot = true
 
+[node name="TwitchTimer" type="Timer" parent="SymptomEffects" unique_id=1861055817]
+process_mode = 1
+one_shot = true
+
+[node name="SlothGapTimer" type="Timer" parent="SymptomEffects" unique_id=172368192]
+wait_time = 8.0
+one_shot = true
+
+[node name="SlothSlowTimer" type="Timer" parent="SymptomEffects" unique_id=1121943789]
+wait_time = 3.0
+one_shot = true
+
 [node name="RunTimer" type="Timer" parent="." unique_id=37649228]
 process_mode = 3
 wait_time = 300.0
-one_shot = true
-
-[node name="BrewMessageTimer" type="Timer" parent="." unique_id=1791110425]
-process_mode = 3
-wait_time = 4.0
 one_shot = true
 
 [node name="ResultUI" type="CanvasLayer" parent="." unique_id=2059464790]
@@ -299,6 +314,7 @@ layout_mode = 2
 
 [connection signal="timeout" from="SymptomEffects/FaintingTimer" to="SymptomEffects" method="_on_fainting_timer_timeout"]
 [connection signal="timeout" from="SymptomEffects/DizzinessTimer" to="SymptomEffects" method="_on_dizziness_timer_timeout"]
+[connection signal="timeout" from="SymptomEffects/TwitchTimer" to="SymptomEffects" method="_on_twitch_timer_timeout"]
+[connection signal="timeout" from="SymptomEffects/SlothGapTimer" to="SymptomEffects" method="_on_sloth_gap_timer_timeout"]
 [connection signal="timeout" from="RunTimer" to="." method="_on_run_timer_timeout"]
-[connection signal="timeout" from="BrewMessageTimer" to="." method="_on_brew_message_timer_timeout"]
 [connection signal="pressed" from="ResultUI/ResultPanel/Box/RestartButton" to="." method="_on_restart_button_pressed"]

@@ -3,10 +3,18 @@ extends Camera2D
 @export var shakiness_enabled := false
 @export var max_shake := 5.0
 @export var start_at := 0.2
+@export_range(0.05, 1.0, 0.05) var sloth_speed := 0.35
+@export_range(0.1, 30.0, 0.1) var sloth_end_gap := 4.0
 var sloth_enabled := false
 var freezing_enabled := false
 var fainting_enabled := false
+var twitching_enabled := false
+var weakness_enabled := false
 
+@onready var twitch_timer: Timer = $TwitchTimer
+@onready var sloth_gap_timer: Timer = $SlothGapTimer
+@onready var sloth_slow_timer: Timer = $SlothSlowTimer
+@onready var sloth_start_gap := sloth_gap_timer.wait_time
 @onready var run_timer: Timer = $"../RunTimer"
 @onready var cupboard_popup: CanvasLayer = $"../CupboardPopup"
 @onready var nausea_tint: ColorRect = $"../HUD/NauseaTint"
@@ -37,17 +45,31 @@ func _process(_delta: float) -> void:
 		var gap = randf_range(12.0, 18.0) - intensity * 6.0
 		fainting_timer.start(gap)
 
+	if not twitching_enabled or intensity <= 0.0:
+		twitch_timer.stop()
+	elif twitch_timer.is_stopped():
+		var gap = randf_range(4.0, 7.0) - intensity * 2.0
+		twitch_timer.start(gap)
+
 	var snowflakes = get_node_or_null("../HUD/FreezingSnowflakes")
 	if snowflakes != null:
 		snowflakes.update_freezing(freezing_enabled, intensity)
 
-	#sloth symptomxw
 	var movement_multiplier = 1.0
-	if sloth_enabled:
-		var sloth_intensity = sqrt(intensity)
-		movement_multiplier = 1.0 - sloth_intensity * 0.55
-	elif freezing_enabled:
+	if freezing_enabled:
 		movement_multiplier = 1.0 - intensity * 0.20
+
+	if not sloth_enabled:
+		sloth_gap_timer.stop()
+		sloth_slow_timer.stop()
+	elif not sloth_slow_timer.is_stopped():
+		movement_multiplier = sloth_speed
+	elif sloth_gap_timer.is_stopped():
+		var gap = sloth_start_gap - (sloth_start_gap - sloth_end_gap) * intensity
+		sloth_gap_timer.start(gap)
+		
+	if weakness_enabled and GameState.held_item != "":
+		movement_multiplier = movement_multiplier * 0.65
 
 	var player = get_node_or_null("../Actors/Player")
 	if player != null:
@@ -97,6 +119,11 @@ func _on_fainting_timer_timeout() -> void:
 		fainting_animation.play("fainting")
 
 
+func _on_sloth_gap_timer_timeout() -> void:
+	if sloth_enabled:
+		sloth_slow_timer.start()
+
+
 func _on_dizziness_timer_timeout() -> void:
 	var player = $"../Actors/Player"
 	if not dizziness_enabled or player.controls_reversed:
@@ -105,3 +132,8 @@ func _on_dizziness_timer_timeout() -> void:
 		player.controls_reversed = true
 		dizziness_timer.start(3.0) #maybe i will change this length after testing
 	
+
+
+func _on_twitch_timer_timeout() -> void:
+	if twitching_enabled:
+		$"../Actors/Player/TwitchAnimation".play("twitch")

@@ -2,10 +2,15 @@
 
 [ext_resource type="Script" uid="uid://6ap1imm8b53x" path="res://scripts/book.gd" id="1_book"]
 [ext_resource type="Script" uid="uid://bmb2516vwu0h6" path="res://scripts/book_page.gd" id="2_page_art"]
+[ext_resource type="FontFile" uid="uid://gwkvhflb4lac" path="res://Pix32.ttf" id="3_heading_font"]
 
 [sub_resource type="Theme" id="Theme_book"]
 default_font_size = 12
 Label/colors/font_color = Color(0.26, 0.18, 0.12, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_heading"]
+base_font = ExtResource("3_heading_font")
+variation_embolden = 0.75
 
 [node name="Book" type="CanvasLayer" unique_id=183388082]
 layer = 2
@@ -67,6 +72,7 @@ theme_override_constants/separation = 3
 [node name="LeftHeader" type="Label" parent="Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout" unique_id=495175717]
 custom_minimum_size = Vector2(0, 21)
 layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_heading")
 text = "Book of Ilnesses and Common Ailments"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -132,6 +138,7 @@ theme_override_constants/separation = 4
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_fonts/font = SubResource("FontVariation_heading")
 text = "INDEX • CONTINUED"
 vertical_alignment = 1
 autowrap_mode = 3

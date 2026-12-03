@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://wx1ewhysiprq" path="res://Minigame Scripts/maze.gd" id="1_2v24g"]
 [ext_resource type="Script" uid="uid://c75vg3fls8cfj" path="res://Minigame Scripts/maze_generator.gd" id="1_7cc2s"]
 [ext_resource type="Texture2D" uid="uid://cpbnwgs1rivgd" path="res://assets/tiles/floor_tileset.png" id="2_2v24g"]
-[ext_resource type="Script" path="res://Minigame Scripts/maze_game.gd" id="2_ps4g7"]
 [ext_resource type="Texture2D" uid="uid://deuqtvh76dlj6" path="res://assets/tiles/walls_tileset.png" id="3_ps4g7"]
 [ext_resource type="Script" uid="uid://crxufgybltmac" path="res://Minigame Scripts/mazeplayer.gd" id="4_7cc2s"]
 [ext_resource type="Texture2D" uid="uid://bh6732ht5fdne" path="res://Minigame Assets/maze_character_left.png" id="5_ibhb8"]
@@ -90,7 +89,6 @@ script = ExtResource("1_2v24g")
 
 [node name="MazeGame" type="Node2D" parent="." unique_id=812995541]
 position = Vector2(75, 0)
-script = ExtResource("2_ps4g7")
 
 [node name="MazeGenerator" type="Node2D" parent="MazeGame" unique_id=1226674180 node_paths=PackedStringArray("player", "exit")]
 script = ExtResource("1_7cc2s")
@@ -118,11 +116,10 @@ animation = &"walk_right"
 position = Vector2(-2.1457672e-06, 1.4285709)
 shape = SubResource("CapsuleShape2D_0m5fb")
 
-[node name="Goal" type="Area2D" parent="." unique_id=1219531513 node_paths=PackedStringArray("player", "label")]
+[node name="Goal" type="Area2D" parent="." unique_id=1219531513 node_paths=PackedStringArray("player")]
 position = Vector2(9, 4)
 script = ExtResource("11_ps4g7")
 player = NodePath("../MazeGame/Player")
-label = NodePath("../Label")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Goal" unique_id=73625735]

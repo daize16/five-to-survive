@@ -45,9 +45,9 @@ func _rebuild() -> void:
 	stage.add_child(bg)
 
 	# Labels under the cupboard
-	name_label.custom_minimum_size = Vector2(art_size.x, 16)
-	name_label.size = Vector2(art_size.x, 16)
-	name_label.position = stage.position + Vector2(0, art_size.y + 4)
+	name_label.size = Vector2(vp.x - 16.0, 24.0)
+	var label_y = minf(stage.position.y + art_size.y + 4.0, vp.y - name_label.size.y - 8.0)
+	name_label.position = Vector2(8.0, label_y)
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.size = Vector2(vp.x, 16)
 	hint.position = Vector2(0, vp.y - 20)
@@ -85,6 +85,6 @@ func _on_item_pressed(id: String) -> void:
 		name_label.text = "Your hands are full."
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("interact")):
+	if visible and event.is_action_pressed("ui_cancel"):
 		close()
 		get_viewport().set_input_as_handled()

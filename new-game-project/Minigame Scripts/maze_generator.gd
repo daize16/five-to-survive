@@ -13,7 +13,7 @@ var goal_cell: Vector2i = Vector2i(1, 1)
 var dead_ends: Array[Vector2i] = []
 
 # Called when the node enters the scene tree for the first time.
-func _start() -> void:
+func _ready() -> void:
 	generateMaze()
 	var start_cell = Vector2i(1, 1)
 	player.global_position = wall_layer.to_global(

@@ -44,7 +44,7 @@ const AILMENTS := [
 	{
 		"name": "Banshee's Breath",
 		"symptoms": ["Paranoia", "Hallucinations (ghosts)", "Blindness", "Weakness"],
-		"cure": ["frozen_flame", "grave_moss", "mushrooms", "well_water"]
+		"cure": ["frozen_flame", "gravemoss", "mushrooms", "well_water"]
 	},
 	{
 		"name": "Foxglove Fever",
@@ -54,12 +54,12 @@ const AILMENTS := [
 	{
 		"name": "Hollow Heart",
 		"symptoms": ["Fainting", "Sloth", "Blindness", "Overheating"],
-		"cure": ["widows_tears", "spider_silk", "crushed_beetles", "grave_moss"]
+		"cure": ["widows_tears", "spider_silk", "crushed_beetles", "gravemoss"]
 	},
 	{
 		"name": "Necrosis of the Night",
 		"symptoms": ["Vomiting", "Sloth", "Blindness", "Fainting"],
-		"cure": ["grave_moss", "bat_wings", "belladonna_berries", "crushed_beetles"]
+		"cure": ["gravemoss", "bat_wings", "belladonna_berries", "crushed_beetles"]
 	}
 ]
 
@@ -109,7 +109,7 @@ func _input(event):
 		previous_page()
 	elif event.is_action_pressed("ui_right"):
 		next_page()
-	elif event.is_action_pressed("ui_cancel") or event.is_action_pressed("interact"):
+	elif event.is_action_pressed("ui_cancel"):
 		close_book()
 	else:
 		return

@@ -50,8 +50,7 @@ func _ready() -> void:
 	zone_shape.shape = area
 	zone_shape.position = Vector2.ZERO
 
-	prompt.text = "E / click: open"
-	prompt.position = Vector2(-40, -size.y - 14)
+	prompt.text = "Click to open"
 	prompt.hide()
 
 	_update_sprite()
@@ -64,7 +63,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if require_nearby and not _player_near:
 		return
-	if sprite.get_rect().has_point(sprite.get_local_mouse_position()):
+	var click = sprite.make_input_local(event)
+	if sprite.get_rect().has_point(click.position):
 		get_viewport().set_input_as_handled()
 		interact()
 
@@ -77,13 +77,23 @@ func _update_sprite() -> void:
 
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
-		body.nearby = self
 		_player_near = true
-		prompt.show()
+		_show_prompt()
+
+func _show_prompt() -> void:
+	var view = get_viewport_rect().grow(-10.0)
+	var to_screen = get_global_transform_with_canvas()
+	prompt.position = Vector2(-prompt.size.x / 2.0, sprite.position.y - prompt.size.y - 2.0)
+	if (to_screen * prompt.position).y < view.position.y:
+		prompt.position.y = sprite.position.y + sprite.get_rect().size.y + 2.0
+
+	var screen_rect = to_screen * Rect2(prompt.position, prompt.size)
+	var screen_position = screen_rect.position.clamp(view.position, view.end - screen_rect.size)
+	prompt.position = to_screen.affine_inverse() * screen_position
+	prompt.show()
 
 func _on_body_exited(body: Node) -> void:
-	if body.is_in_group("player") and body.nearby == self:
-		body.nearby = null
+	if body.is_in_group("player"):
 		_player_near = false
 		prompt.hide()
 
