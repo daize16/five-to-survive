@@ -2,70 +2,86 @@ extends Node
 
 signal held_changed(id: String)
 
-const ITEMS_PER_CUPBOARD := 3
+const MAX_SLOTS := 3
+const INTERACT_DISTANCE := 36.0
 
-var contents := {}          # container id -> Array of ingredient ids
-var held_item := ""         # "" means hands are empty
+const INSIDE_INGREDIENTS := [
+	"bat_wings", "beeswax", "eye_of_newt", "widows_tears",
+	"shattered_mirror", "crushed_beetles"
+]
 
-# containers: container id -> area ("cabin" or "garden")
-# required:   ingredients the antidote needs (guaranteed to appear somewhere)
-func new_run(containers: Dictionary, required: Array = [], fixed: Dictionary = {}) -> void:
+const OUTSIDE_INGREDIENTS := [
+	"frog_legs", "raven_feather", "belladonna_berries",
+	"mushrooms", "glow_worms", "ghost_orchid"
+]
+
+var contents := {}
+var held_item := ""
+
+
+func new_run(locations: Array) -> void:
 	contents.clear()
 	held_item = ""
 	held_changed.emit("")
 
-	var ids: Array = containers.keys()
-	ids.shuffle()
-	for cid in ids:
-		contents[cid] = []
+	var inside := []
+	var outside := []
 
-	# 0. Fixed containers hold only their own ingredient
-	var reserved: Array = fixed.values()
-	for cid in fixed:
-		if contents.has(cid):
-			contents[cid].append(fixed[cid])
+	for location in locations:
+		var id: String = location.cupboard_id
 
-	# Containers that random items may use (everything except the fixed ones)
-	var open_ids: Array = ids.filter(func(cid): return not fixed.has(cid))
+		if location.fixed_ingredient != "":
+			contents[id] = [location.fixed_ingredient]
+		else:
+			contents[id] = []
+			if location.ingredient_area == "outside":
+				outside.append(location)
+			else:
+				inside.append(location)
 
-	# 1. Required ingredients that aren't fixed go in a random open container
-	for r in required:
-		if reserved.has(r):
-			continue
-		var spots: Array = open_ids.filter(func(cid):
-			return _fits(r, containers[cid]) \
-				and contents[cid].size() < ITEMS_PER_CUPBOARD \
-				and not contents[cid].has(r))
-		if spots.is_empty():
-			spots = open_ids.filter(func(cid): return contents[cid].size() < ITEMS_PER_CUPBOARD)
-		if not spots.is_empty():
-			contents[spots.pick_random()].append(r)
-
-	# 2. Decoys for open containers only, never a reserved ingredient
-	for cid in open_ids:
-		var bag: Array = contents[cid]
-		var pool: Array = IngredientDB.all_ids().filter(func(x):
-			return not required.has(x) and not reserved.has(x) \
-				and _fits(x, containers[cid]) and not bag.has(x))
-		pool.shuffle()
-		for d in pool:
-			if bag.size() >= ITEMS_PER_CUPBOARD:
-				break
-			bag.append(d)
-		bag.shuffle()
+	fill_locations(INSIDE_INGREDIENTS, inside)
+	fill_locations(OUTSIDE_INGREDIENTS, outside)
 
 
-func _fits(ingredient_id: String, area: String) -> bool:
-	var habitat: String = IngredientDB.DATA.get(ingredient_id, {}).get("habitat", "any")
-	return habitat == "any" or habitat == area
+func fill_locations(ingredient_ids: Array, locations: Array) -> void:
+	var ingredients := ingredient_ids.duplicate()
+	ingredients.shuffle()
+	locations.shuffle()
+
+	var slots := make_slot_list(locations)
+	if ingredients.size() > slots.size():
+		push_error("Too many ingredients for the available slots.")
+		return
+
+	for i in range(ingredients.size()):
+		contents[slots[i]].append(ingredients[i])
+
+
+func make_slot_list(locations: Array) -> Array:
+	var slots := []
+
+	for slot_number in range(MAX_SLOTS):
+		for location in locations:
+			if slot_number < location.ingredient_slots().size():
+				slots.append(location.cupboard_id)
+
+	return slots
+
+
+func player_is_near(location: Vector2) -> bool:
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	return player != null and player.global_position.distance_to(location) <= INTERACT_DISTANCE
+
 
 func take_item(container_id: String, item_id: String) -> bool:
 	if held_item != "":
 		return false
+
 	contents[container_id].erase(item_id)
 	held_item = item_id
 	held_changed.emit(item_id)
 	return true
+
 
 func use_held_item() -> String:
 	var item := held_item

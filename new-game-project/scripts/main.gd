@@ -10,17 +10,13 @@ const MINIGAME_DIR := "res://Minigame Scenes/"
 
 var run_state := "ready"
 var current_illness: Dictionary = {}
-var cupboard_areas := {}      # container id -> "cabin" or "garden"
 var added_ingredients: Array = []
-var fixed_ingredients := {}   # container id -> ingredient id
 var _minigame_active := false
 
 func _ready() -> void:
 	for c: Cupboard in get_tree().get_nodes_in_group("cupboards"):
-		cupboard_areas[c.cupboard_id] = "garden" if c.global_position.x >= 480.0 else "cabin"
-		if c.fixed_ingredient != "":
-			fixed_ingredients[c.cupboard_id] = c.fixed_ingredient
 		c.opened.connect(_on_cupboard_opened)
+	$Actors/BookLectern.clicked.connect(_on_book_clicked)
 	start_game()
 
 func start_game() -> void:
@@ -32,7 +28,7 @@ func start_game() -> void:
 				break
 
 	print("Illness: ", current_illness["name"])
-	GameState.new_run(cupboard_areas, current_illness["cure"], fixed_ingredients)
+	GameState.new_run(get_tree().get_nodes_in_group("cupboards"))	
 	start_symptoms(current_illness["symptoms"])
 	added_ingredients.clear()
 	run_state = "playing"
@@ -61,14 +57,19 @@ func _get_minigame_paths() -> Array[String]:
 	return paths
 
 func _on_cupboard_opened(cupboard: Cupboard) -> void:
-	if _minigame_active or run_state != "playing":
+	var location_name := cupboard.interaction_name
+	if location_name == "":
+		location_name = cupboard.variant.replace("_", " ")
+	if not _can_interact(cupboard.global_position, location_name):
 		return
 
 	if cupboard.is_open:
 		popup.open_for(cupboard)
 		return
 
-	var paths := _get_minigame_paths()
+	var paths: Array[String] = []
+	if cupboard.drawer_popup == null:
+		paths = _get_minigame_paths()
 	if paths.is_empty():
 		cupboard.mark_open()
 		popup.open_for(cupboard)
@@ -100,12 +101,23 @@ func _on_cupboard_opened(cupboard: Cupboard) -> void:
 
 # ---------- Input / cauldron ----------
 
+func _can_interact(location: Vector2, location_name: String) -> bool:
+	if run_state != "playing" or _minigame_active:
+		return false
+
+	if GameState.player_is_near(location):
+		return true
+
+	$HUD.flash("Walk closer to the " + location_name, 2.0)
+	return false
+
+func _on_book_clicked() -> void:
+	if _can_interact($Actors/BookLectern.global_position, "book"):
+		book.open_book()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("restart"):
 		get_tree().reload_current_scene()
-		return
-
-	if run_state != "playing" or _minigame_active:
 		return
 
 	if not (event is InputEventMouseButton and event.pressed
@@ -118,10 +130,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	get_viewport().set_input_as_handled()
-	if $Actors/CauldronArea.overlaps_body($Actors/Player):
+	if _can_interact(cauldron.global_position, "cauldron"):
 		add_to_cauldron()
-	else:
-		$HUD.flash("Walk closer to the cauldron", 2.0)
 
 func add_to_cauldron() -> void:
 	if GameState.held_item == "":
@@ -170,7 +180,7 @@ func finish_run(won: bool) -> void:
 	if popup.visible:
 		popup.close()
 
-	$ResultUI/ResultPanel.show()
+	$ResultUI.show()
 	$ResultUI/ResultPanel/Box/RestartButton.grab_focus()
 	get_tree().paused = true
 

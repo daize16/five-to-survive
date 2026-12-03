@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cn3o73rqr1fmj"]
 
 [ext_resource type="Script" uid="uid://dcbwidhrdur7j" path="res://scripts/cupboard_popup.gd" id="1_gsvj5"]
+[ext_resource type="PackedScene" path="res://minigame_close_button.tscn" id="2_close_button"]
 
 [node name="CupboardPopup" type="CanvasLayer" unique_id=647663135]
 script = ExtResource("1_gsvj5")
@@ -18,3 +19,8 @@ offset_bottom = 23.0
 [node name="Hint" type="Label" parent="." unique_id=1553884533]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="CloseButton" parent="." instance=ExtResource("2_close_button")]
+tooltip_text = "Close (Esc)"
+
+[connection signal="pressed" from="CloseButton" to="." method="close"]
