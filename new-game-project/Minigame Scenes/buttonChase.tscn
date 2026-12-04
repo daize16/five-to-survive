@@ -69,7 +69,7 @@ offset_top = 34.0
 offset_right = 292.0
 offset_bottom = 57.0
 theme_override_font_sizes/font_size = 12
-text = "Catch the rasberry!"
+text = "Catch the ingredient!"
 
 [node name="PopNoise" type="AudioStreamPlayer" parent="." unique_id=1556781118]
 stream = ExtResource("6_velpy")
