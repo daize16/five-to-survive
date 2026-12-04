@@ -29,7 +29,9 @@ func _rebuild() -> void:
 	name_label.text = ""
 
 	var vp: Vector2 = get_viewport().get_visible_rect().size
-	var art: Texture2D = load(POPUP_ART % _cupboard.variant)
+	var art := _cupboard.drawer_popup
+	if art == null:
+		art = load(POPUP_ART % _cupboard.variant)
 	var art_size := Vector2(art.get_size()) * SCALE
 
 	# Centre the open cupboard on screen
@@ -45,9 +47,9 @@ func _rebuild() -> void:
 	stage.add_child(bg)
 
 	# Labels under the cupboard
-	name_label.custom_minimum_size = Vector2(art_size.x, 16)
-	name_label.size = Vector2(art_size.x, 16)
-	name_label.position = stage.position + Vector2(0, art_size.y + 4)
+	name_label.size = Vector2(vp.x - 16.0, 24.0)
+	var label_y = minf(stage.position.y + art_size.y + 4.0, vp.y - name_label.size.y - 8.0)
+	name_label.position = Vector2(8.0, label_y)
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.size = Vector2(vp.x, 16)
 	hint.position = Vector2(0, vp.y - 20)
@@ -55,10 +57,7 @@ func _rebuild() -> void:
 
 	# Place this cupboard's ingredients into its shelf slots
 	var ids: Array = GameState.contents[_cupboard.cupboard_id]
-	var slots: Array = Cupboard.VARIANTS[_cupboard.variant]["slots"]
-	if ids.is_empty():
-		name_label.text = "Empty."
-		return
+	var slots := _cupboard.ingredient_slots()
 
 	for i in mini(ids.size(), slots.size()):
 		var id: String = ids[i]
@@ -83,8 +82,3 @@ func _on_item_pressed(id: String) -> void:
 		close()
 	else:
 		name_label.text = "Your hands are full."
-
-func _unhandled_input(event: InputEvent) -> void:
-	if visible and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("interact")):
-		close()
-		get_viewport().set_input_as_handled()

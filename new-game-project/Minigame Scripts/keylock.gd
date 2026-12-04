@@ -28,16 +28,12 @@ func _start() -> void:
 	keys.append_array($OpenDrawers/Drawer2.get_children())
 	keys.append_array($OpenDrawers/Drawer3.get_children())
 	
+	var shuffledIDs = range(keyImages.size())
+	shuffledIDs.shuffle()
 	for i in range(keys.size()):
-		keyImages[i].set_meta("id", (i))
-		lockImages[i].set_meta("id", (i))
-	
-	keyImages.shuffle()
-	var counter = 1
-	
-	for i in range(keys.size()):
-		keys[i].texture_normal = keyImages[i]
-		keys[i].set_meta("id", keyImages[i].get_meta("id"))
+		var id = shuffledIDs[i]
+		keys[i].texture_normal = keyImages[id]
+		keys[i].set_meta("id", id)
 	
 
 
@@ -62,16 +58,19 @@ func _on_bottom_drawer_pressed() -> void:
 	middleDrawer.modulate = Color(1,1,1)
 	bottomDrawer.modulate = Color(1.4,1.4,1.4)
 	drawer1.hide()
-	drawer1.hide()
+	drawer2.hide()
 	drawer3.show()
 
 func key_pressed(key):
+	if _done or key.disabled:
+		return
+
 	if key.get_meta("id") == correctKeyID:
 		winLabel.text = "Correct!"
 		win()
 	else:
 		winLabel.text = "Incorrect! Time Penalty"
-		get_tree().paused = true
+		set_buttons_disabled(true)
 		await get_tree().create_timer(1.0).timeout
 		winLabel.text = "3"
 		await get_tree().create_timer(1.0).timeout
@@ -80,10 +79,14 @@ func key_pressed(key):
 		winLabel.text = "1"
 		await get_tree().create_timer(1.0).timeout
 		winLabel.text = "Go!"
-		get_tree().paused = false
+		set_buttons_disabled(false)
 		await get_tree().create_timer(0.5).timeout
-		winLabel.text = ""
-		
+		if winLabel.text == "Go!":
+			winLabel.text = ""
+
+func set_buttons_disabled(disabled: bool) -> void:
+	for button in keys + [topDrawer, middleDrawer, bottomDrawer]:
+		button.disabled = disabled
 
 
 func _on_key_1_pressed() -> void:

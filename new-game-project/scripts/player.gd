@@ -5,18 +5,12 @@ var symptom_speed_multiplier := 1.0
 var controls_reversed := false
 var screen_size: Vector2
 var facing := "right"
-var nearby: Cupboard = null
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
 	add_to_group("player")
 	screen_size = get_viewport_rect().size
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and nearby:
-		get_viewport().set_input_as_handled()
-		nearby.interact()
 
 func _physics_process(_delta: float) -> void:
 	var direction := Input.get_vector("walk_left", "walk_right", "walk_up", "walk_down")

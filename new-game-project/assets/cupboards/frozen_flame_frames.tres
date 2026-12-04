@@ -1,0 +1,72 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://8drvq1ck8iaq"]
+
+[ext_resource type="Texture2D" uid="uid://bodccnc4ux8hq" path="res://assets/cupboards/frozen_flame_flicker.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_closed_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_closed_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_closed_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_closed_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_open_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_open_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_open_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_open_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(96, 32, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_closed_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_closed_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_closed_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_closed_4")
+}],
+"loop": 1,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_open_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_open_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_open_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_open_4")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}]

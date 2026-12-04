@@ -17,7 +17,6 @@ Find them all before time runs out."""
 var _tween: Tween
 
 func _ready() -> void:
-	$Title.text = "Five to Survive"
 	story.text = STORY
 	story.visible_ratio = 0.0          # start with nothing shown
 	play_button.hide()

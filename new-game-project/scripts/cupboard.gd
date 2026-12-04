@@ -20,19 +20,24 @@ const VARIANTS := {
 @export_enum("cabinet", "dresser", "wardrobe", "bush", "berry_bush", "hedge", "grave", "well") var variant: String = "cabinet"
 @export var cupboard_id := "cupboard_1"      # must be unique per cupboard
 @export var fixed_ingredient := ""           # always inside this container, and nowhere else
-@export var require_nearby := false          # true = player must be close to click
+@export_enum("inside", "outside") var ingredient_area: String = "inside" #dropdown for inspecotr
+@export var interaction_name := ""
+@export var drawer_popup: Texture2D
+@export var drawer_hitbox := Rect2(-16, -32, 32, 32)
+@export var drawer_slot := Vector2(32, 30)
 
 var is_open := false
-var _player_near := false
 
-@onready var sprite: Sprite2D = $Sprite2D
-@onready var prompt: Label = $Prompt
+@onready var sprite := get_node_or_null("Sprite2D") as Sprite2D
+@onready var prompt := get_node_or_null("Prompt") as Label
 @onready var body_shape: CollisionShape2D = $CollisionShape2D
-@onready var zone: Area2D = $InteractArea
-@onready var zone_shape: CollisionShape2D = $InteractArea/CollisionShape2D
 
 func _ready() -> void:
 	add_to_group("cupboards")
+	if drawer_popup != null:
+		set_process(false)
+		return
+
 	var size: Vector2 = VARIANTS[variant]["size"]
 
 	# Sprite sits above the origin, which is the cupboard's feet.
@@ -45,48 +50,60 @@ func _ready() -> void:
 	body_shape.shape = solid
 	body_shape.position = Vector2(0, -FOOT_H / 2.0)
 
-	var area := RectangleShape2D.new()
-	area.size = Vector2(size.x + 24, 48)
-	zone_shape.shape = area
-	zone_shape.position = Vector2.ZERO
-
-	prompt.text = "E / click: open"
-	prompt.position = Vector2(-40, -size.y - 14)
+	prompt.text = "Click to open"
 	prompt.hide()
 
 	_update_sprite()
-	zone.body_entered.connect(_on_body_entered)
-	zone.body_exited.connect(_on_body_exited)
+
+func _process(_delta: float) -> void:
+	if GameState.player_is_near(global_position):
+		if not prompt.visible:
+			_show_prompt()
+	else:
+		prompt.hide()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventMouseButton and event.pressed
 			and event.button_index == MOUSE_BUTTON_LEFT):
 		return
-	if require_nearby and not _player_near:
+	if drawer_popup != null:
+		if not drawer_hitbox.has_point(make_input_local(event).position):
+			return
+	elif not sprite.get_rect().has_point(sprite.make_input_local(event).position):
 		return
-	if sprite.get_rect().has_point(sprite.get_local_mouse_position()):
-		get_viewport().set_input_as_handled()
-		interact()
+
+	get_viewport().set_input_as_handled()
+	interact()
+
+func ingredient_slots() -> Array:
+	if drawer_popup != null:
+		return [drawer_slot]
+	return VARIANTS[variant]["slots"]
 
 func _update_sprite() -> void:
+	if drawer_popup != null:
+		var flame := get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+		if flame != null:
+			flame.play("open" if is_open else "closed")
+		return
+
 	var path: String = ART % [variant, "open" if is_open else "closed"]
 	if ResourceLoader.exists(path):
 		sprite.texture = load(path)
 	else:
 		push_warning("Missing cupboard art: " + path)
 
-func _on_body_entered(body: Node) -> void:
-	if body.is_in_group("player"):
-		body.nearby = self
-		_player_near = true
-		prompt.show()
+func _show_prompt() -> void:
+	var view = get_viewport_rect().grow(-10.0)
+	var to_screen = get_global_transform_with_canvas()
+	prompt.position = Vector2(-prompt.size.x / 2.0, sprite.position.y - prompt.size.y - 2.0)
+	if (to_screen * prompt.position).y < view.position.y:
+		prompt.position.y = sprite.position.y + sprite.get_rect().size.y + 2.0
 
-func _on_body_exited(body: Node) -> void:
-	if body.is_in_group("player") and body.nearby == self:
-		body.nearby = null
-		_player_near = false
-		prompt.hide()
-
+	var screen_rect = to_screen * Rect2(prompt.position, prompt.size)
+	var screen_position = screen_rect.position.clamp(view.position, view.end - screen_rect.size)
+	prompt.position = to_screen.affine_inverse() * screen_position
+	prompt.show()
 
 func interact() -> void:
 	opened.emit(self)          # main.gd decides what happens next

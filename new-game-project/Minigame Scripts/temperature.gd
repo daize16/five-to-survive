@@ -1,0 +1,85 @@
+extends Control
+
+@onready var thermometer = $Node2D/AnimatedSprite2D
+@onready var winLabel = $WinLabel
+@export var hightemp: bool
+@export var lowtemp: bool
+
+var target_temperature: float
+var temp_options: Array
+
+func _ready():
+	randomize()
+	if hightemp:
+		target_temperature = randi_range(38, 42) / 2.0
+	elif lowtemp:
+		target_temperature = randi_range(4, 14) / 2.0
+	else:
+		target_temperature = randi_range(29, 37) / 2.0
+	temp_options = [target_temperature]
+	
+	while temp_options.size() < 4:
+		var new_temp = randi_range(24, 42) / 2.0
+		if new_temp not in temp_options:
+			temp_options.append(new_temp)
+	
+	var buttons = $GridContainer.get_children()
+	temp_options.shuffle()
+	
+	for x in range(0,4):
+		buttons[x].text = str(temp_options[x]) + "°C"
+		buttons[x].disabled = true
+	
+	if lowtemp:
+		thermometer.play("temp_low")
+		var target_frame = int((target_temperature) * 2)
+		while thermometer.frame < target_frame:
+			await get_tree().process_frame
+		thermometer.pause()
+	else:
+		thermometer.play("temp_always")
+		await thermometer.animation_finished
+		
+		thermometer.play("temp_dep")
+		
+		var target_frame = int((target_temperature - 12) * 2)
+		
+		while thermometer.frame < target_frame:
+			await get_tree().process_frame
+		
+		thermometer.pause()
+	
+	for button in buttons:
+		button.disabled = false
+
+func checkAnswer(button):
+	if button.text == str(target_temperature) + "°C":
+		winLabel.text = "Correct"
+	else:
+		winLabel.text = "Incorrect! Time Penalty"
+		get_tree().paused = true
+		await get_tree().create_timer(1.0).timeout
+		winLabel.text = "3"
+		await get_tree().create_timer(1.0).timeout
+		winLabel.text = "2"
+		await get_tree().create_timer(1.0).timeout
+		winLabel.text = "1"
+		await get_tree().create_timer(1.0).timeout
+		winLabel.text = "Go!"
+		get_tree().paused = false
+		await get_tree().create_timer(0.5).timeout
+		winLabel.text = ""
+
+
+func _on_button_1_pressed() -> void:
+	checkAnswer($GridContainer/Button1)
+
+func _on_button_2_pressed() -> void:
+	checkAnswer($GridContainer/Button2)
+
+func _on_button_3_pressed() -> void:
+	
+	checkAnswer($GridContainer/Button3)
+
+func _on_button_4_pressed() -> void:
+	checkAnswer($GridContainer/Button4)

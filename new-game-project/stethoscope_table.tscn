@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cdjxutj5wm8cw"]
+
+[ext_resource type="Texture2D" uid="uid://cu5bih3gb4b51" path="res://assets/furniture/stethoscope_table.png" id="1_table"]
+[ext_resource type="Script" path="res://scripts/cupboard.gd" id="2_cupboard"]
+[ext_resource type="Texture2D" path="res://assets/cupboards/table_drawer.tres" id="3_drawer"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table"]
+size = Vector2(39, 8)
+
+[node name="StethoscopeTable" type="StaticBody2D" unique_id=534765653]
+script = ExtResource("2_cupboard")
+cupboard_id = "stethoscope_table"
+interaction_name = "stethoscope table"
+drawer_popup = ExtResource("3_drawer")
+drawer_hitbox = Rect2(-22, -30, 44, 31)
+drawer_slot = Vector2(32, 13)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=63034857]
+texture_filter = 1
+position = Vector2(0, -15)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_table")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=77486158]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_table")

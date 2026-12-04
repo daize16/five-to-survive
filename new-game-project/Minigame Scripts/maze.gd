@@ -1,7 +1,7 @@
 extends Minigame
-
+ 
 @onready var goal: Area2D = $Goal
-@onready var label: Label = get_node_or_null("Label")
+@onready var label: Label = $Label
 
 func _start() -> void:
 	goal.reached.connect(_on_reached)
