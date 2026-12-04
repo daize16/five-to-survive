@@ -270,9 +270,11 @@ height = 66.0
 [node name="Control" type="Control" unique_id=1795689582]
 custom_minimum_size = Vector2(480, 270)
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_2ti1o")
 
 [node name="Node2D" type="CharacterBody2D" parent="." unique_id=919106961]

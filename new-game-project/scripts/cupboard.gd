@@ -22,6 +22,7 @@ const VARIANTS := {
 @export var fixed_ingredient := ""           # always inside this container, and nowhere else
 @export_enum("inside", "outside") var ingredient_area: String = "inside" #dropdown for inspecotr
 @export var interaction_name := ""
+@export var minigame_scene: PackedScene
 @export var drawer_popup: Texture2D
 @export var drawer_hitbox := Rect2(-16, -32, 32, 32)
 @export var drawer_slot := Vector2(32, 30)
