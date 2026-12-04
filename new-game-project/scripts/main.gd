@@ -40,11 +40,10 @@ func start_symptoms(symptoms: Array) -> void:
 	$HUD/BlindnessTint.visible = symptoms.has("Blindness")
 	symptom_effects.sloth_enabled = symptoms.has("Sloth")
 	symptom_effects.freezing_enabled = symptoms.has("Freezing")
-	#added for minigame testing kits
+	# Testing kit results
 	GameState.lowtemp = symptoms.has("Freezing")
-	#idk if you've implemented these as symptoms yet so they're commented out for now.
-	#GameState.hightemp = symptoms.has("Overheating")
-	#GameState.racingHeart = symptoms.has("Racing Heart")
+	GameState.hightemp = symptoms.has("Overheating")
+	GameState.racingHeart = symptoms.has("Elevated Heartbeat")
 	symptom_effects.fainting_enabled = symptoms.has("Fainting")
 	symptom_effects.dizziness_enabled = symptoms.has("Dizziness")
 	symptom_effects.twitching_enabled = symptoms.has("Twitching")
@@ -57,6 +56,8 @@ func _get_minigame_paths() -> Array[String]:
 	var paths: Array[String] = []
 	for file in DirAccess.get_files_at(MINIGAME_DIR):
 		var clean := file.trim_suffix(".remap")
+		if clean == "temperature.tscn" or clean == "heartbeat.tscn":
+			continue
 		if clean.ends_with(".tscn"):
 			paths.append(MINIGAME_DIR + clean)
 	return paths
@@ -72,16 +73,19 @@ func _on_cupboard_opened(cupboard: Cupboard) -> void:
 		popup.open_for(cupboard)
 		return
 
-	var paths: Array[String] = []
-	if cupboard.drawer_popup == null:
-		paths = _get_minigame_paths()
-	if paths.is_empty():
+	var minigame_scene := cupboard.minigame_scene
+	if minigame_scene == null and cupboard.drawer_popup == null:
+		var paths := _get_minigame_paths()
+		if not paths.is_empty():
+			minigame_scene = load(paths.pick_random())
+
+	if minigame_scene == null:
 		cupboard.mark_open()
 		popup.open_for(cupboard)
 		return
 
 	_minigame_active = true
-	var mg = load(paths.pick_random()).instantiate()
+	var mg = minigame_scene.instantiate()
 	var layer := CanvasLayer.new()
 	layer.layer = 15
 	layer.process_mode = Node.PROCESS_MODE_ALWAYS

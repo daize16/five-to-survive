@@ -1,4 +1,4 @@
-extends Control
+extends Minigame
 
 @onready var thermometer = $Node2D/AnimatedSprite2D
 @onready var winLabel = $WinLabel
@@ -8,7 +8,7 @@ var lowtemp: bool
 var target_temperature: float
 var temp_options: Array
 
-func _ready():
+func _start() -> void:
 	hightemp = GameState.hightemp
 	lowtemp = GameState.lowtemp
 	randomize()
@@ -32,7 +32,7 @@ func _ready():
 		buttons[x].text = str(temp_options[x]) + "°C"
 		buttons[x].disabled = true
 	
-	if lowtemp:
+	if lowtemp and not hightemp:
 		thermometer.play("temp_low")
 		var target_frame = int((target_temperature) * 2)
 		while thermometer.frame < target_frame:
@@ -55,11 +55,16 @@ func _ready():
 		button.disabled = false
 
 func checkAnswer(button):
+	if _done or button.disabled:
+		return
 	if button.text == str(target_temperature) + "°C":
 		winLabel.text = "Correct"
+		win(1.0)
 	else:
+		var buttons = $GridContainer.get_children()
+		for option in buttons:
+			option.disabled = true
 		winLabel.text = "Incorrect! Time Penalty"
-		get_tree().paused = true
 		await get_tree().create_timer(1.0).timeout
 		winLabel.text = "3"
 		await get_tree().create_timer(1.0).timeout
@@ -68,9 +73,10 @@ func checkAnswer(button):
 		winLabel.text = "1"
 		await get_tree().create_timer(1.0).timeout
 		winLabel.text = "Go!"
-		get_tree().paused = false
 		await get_tree().create_timer(0.5).timeout
 		winLabel.text = ""
+		for option in buttons:
+			option.disabled = false
 
 
 func _on_button_1_pressed() -> void:

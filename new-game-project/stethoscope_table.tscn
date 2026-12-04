@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cu5bih3gb4b51" path="res://assets/furniture/stethoscope_table.png" id="1_table"]
 [ext_resource type="Script" path="res://scripts/cupboard.gd" id="2_cupboard"]
 [ext_resource type="Texture2D" path="res://assets/cupboards/table_drawer.tres" id="3_drawer"]
+[ext_resource type="PackedScene" path="res://Minigame Scenes/heartbeat.tscn" id="4_test"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_table"]
 size = Vector2(39, 8)
@@ -11,6 +12,7 @@ size = Vector2(39, 8)
 script = ExtResource("2_cupboard")
 cupboard_id = "stethoscope_table"
 interaction_name = "stethoscope table"
+minigame_scene = ExtResource("4_test")
 drawer_popup = ExtResource("3_drawer")
 drawer_hitbox = Rect2(-22, -30, 44, 31)
 drawer_slot = Vector2(32, 13)

@@ -8,12 +8,12 @@ const AILMENTS := [
 	},
 	{
 		"name": "Crimson Pox",
-		"symptoms": ["Vomiting", "Nausea", "Shakiness", "Dizziness"],
+		"symptoms": ["Elevated Heartbeat", "Nausea", "Shakiness", "Dizziness"],
 		"cure": ["shattered_mirror", "ghost_orchid", "eye_of_newt", "mushrooms"]
 	},
 	{
 		"name": "Arsenic Poisoning",
-		"symptoms": ["Nausea", "Vomiting", "Paranoia"],
+		"symptoms": ["Nausea", "Elevated Heartbeat", "Paranoia"],
 		"cure": ["eye_of_newt", "bat_wings", "beeswax", "glow_worms"]
 	},
 	{
@@ -23,7 +23,7 @@ const AILMENTS := [
 	},
 	{
 		"name": "Shadowlung",
-		"symptoms": ["Vomiting", "Twitching", "Dizziness"],
+		"symptoms": ["Elevated Heartbeat", "Twitching", "Dizziness"],
 		"cure": ["mushrooms", "bat_wings", "frozen_flame", "raven_feather"]
 	},
 	{
@@ -58,7 +58,7 @@ const AILMENTS := [
 	},
 	{
 		"name": "Necrosis of the Night",
-		"symptoms": ["Vomiting", "Sloth", "Blindness", "Fainting"],
+		"symptoms": ["Elevated Heartbeat", "Sloth", "Blindness", "Fainting"],
 		"cure": ["gravemoss", "bat_wings", "belladonna_berries", "crushed_beetles"]
 	}
 ]

@@ -103,6 +103,9 @@ sources/0 = SubResource("TileSetAtlasSource_yaehf")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_furniture_blocker"]
 size = Vector2(24, 12)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lectern_blocker"]
+size = Vector2(24, 6)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_frozen_flame_stand"]
 size = Vector2(22, 6)
 
@@ -120,7 +123,7 @@ border_color = Color(0.42, 0.32, 0.29, 1)
 
 [node name="Main" type="Node2D" unique_id=1600516240]
 script = ExtResource("1_272bh")
-test_illness_name = "Banshee's Breath"
+test_illness_name = "Arsenic Poisoning"
 
 [node name="tintlayer" type="CanvasLayer" parent="." unique_id=94441962]
 layer = 0
@@ -241,10 +244,10 @@ position = Vector2(-58, 134)
 shape = SubResource("RectangleShape2D_furniture_blocker")
 
 [node name="LecternBlocker" type="StaticBody2D" parent="Actors" unique_id=1585765084]
-position = Vector2(240, 106)
+position = Vector2(240, 115)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Actors/LecternBlocker" unique_id=673553090]
-shape = SubResource("RectangleShape2D_furniture_blocker")
+shape = SubResource("RectangleShape2D_lectern_blocker")
 
 [node name="StethoscopeTable" parent="Actors" unique_id=534765653 instance=ExtResource("12_2cqfq")]
 position = Vector2(280, 66)

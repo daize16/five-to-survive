@@ -1,4 +1,4 @@
-extends Control
+extends Minigame
 
 var racingHeart: bool
 
@@ -15,8 +15,7 @@ var totalBeats: int
 var canTap: bool
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func _start() -> void:
 	await get_tree().create_timer(2).timeout
 	racingHeart = GameState.racingHeart
 	
@@ -67,9 +66,10 @@ func startGame():
 	if accuracy >= passmark:
 		countDown.text = "Passed with an accuracy of " + str(accuracy) + "%!"
 		if racingHeart:
-			subTitle.text = "Your heart is racing!"
+			subTitle.text = "Your heartbeat is elevated!"
 		else:
 			subTitle.text = "Your heartrate is normal"
+		win(2.5)
 	else:
 		countDown.text = "Failed! You were only " + str(accuracy) + "% accurate. Try again :("
 		subTitle.text = "Watch Carefully"
@@ -89,6 +89,7 @@ func heartBeats():
 	heart.texture = preload("res://Minigame Assets/heartbeat/heart_normal.png")
 
 func _input(event: InputEvent):
+	super._input(event)
 	if event.is_action_pressed("heartBeatTap") and not event.is_echo() and canTap and playing:
 		taps += 1
 		canTap = false
