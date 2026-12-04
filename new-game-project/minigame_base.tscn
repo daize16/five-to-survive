@@ -3,17 +3,21 @@
 [ext_resource type="Script" uid="uid://c1row88nmoe7" path="res://scripts/minigame.gd" id="1_q05pr"]
 
 [node name="MinigameBase" type="CanvasLayer" unique_id=861606912]
-script = ExtResource("1_q05pr")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1522462558]
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
 
 [node name="Panel" type="Control" parent="." unique_id=1345828406]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("1_q05pr")
 
 [node name="Content" type="Control" parent="Panel" unique_id=1773765933]
 anchors_preset = 0

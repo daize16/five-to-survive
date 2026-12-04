@@ -1,7 +1,7 @@
 extends Area2D
 @export var player: Node2D
 @export var label: Label
-
+signal reached
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -17,4 +17,4 @@ func _on_body_entered(body: Node2D) -> void:
 	if body == player:
 		label.text = "won!"
 		player.hide()
-		win()
+		reached.emit()
