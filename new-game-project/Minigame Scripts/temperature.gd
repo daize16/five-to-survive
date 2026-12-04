@@ -2,13 +2,15 @@ extends Control
 
 @onready var thermometer = $Node2D/AnimatedSprite2D
 @onready var winLabel = $WinLabel
-@export var hightemp: bool
-@export var lowtemp: bool
+var hightemp: bool
+var lowtemp: bool
 
 var target_temperature: float
 var temp_options: Array
 
 func _ready():
+	hightemp = GameState.hightemp
+	lowtemp = GameState.lowtemp
 	randomize()
 	if hightemp:
 		target_temperature = randi_range(38, 42) / 2.0

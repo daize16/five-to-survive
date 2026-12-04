@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://65va2pp3hdgg" path="res://Minigame Scripts/heartbeat.gd" id="1_wfqs6"]
 [ext_resource type="Texture2D" uid="uid://djel6k6xd4awh" path="res://Minigame Assets/heartbeat/heart_normal.png" id="2_8a7n2"]
+[ext_resource type="AudioStream" uid="uid://52vecgnlawfq" path="res://audio/HeartBeatSound.mp3" id="3_8a7n2"]
 
 [node name="Control" type="Control" unique_id=505533862]
 layout_mode = 3
@@ -10,7 +11,6 @@ offset_left = 140.0
 offset_right = 180.0
 offset_bottom = 40.0
 script = ExtResource("1_wfqs6")
-racingHeart = true
 
 [node name="Heart" type="TextureRect" parent="." unique_id=540203510]
 layout_mode = 0
@@ -47,3 +47,6 @@ offset_bottom = 63.0
 theme_override_font_sizes/font_size = 11
 text = "Press SPACE or LEFT CLICK"
 horizontal_alignment = 1
+
+[node name="HeartBeatSound" type="AudioStreamPlayer" parent="." unique_id=568513351]
+stream = ExtResource("3_8a7n2")

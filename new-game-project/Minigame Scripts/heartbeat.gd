@@ -1,11 +1,12 @@
 extends Control
 
-@export var racingHeart: bool
+var racingHeart: bool
 
 @onready var countDown = $CountDownLabel
 @onready var title = $Title
 @onready var heart = $Heart
 @onready var subTitle = $SubTitle
+@onready var heartBeatSound = $HeartBeatSound
 
 var beatSpeed: float
 var playing: bool
@@ -17,10 +18,11 @@ var canTap: bool
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	await get_tree().create_timer(2).timeout
+	racingHeart = GameState.racingHeart
 	
 	heart.pivot_offset = heart.size / 2
 	if racingHeart:
-		beatSpeed = randf_range(0.35,0.5)
+		beatSpeed = randf_range(0.3,0.5)
 	else:
 		beatSpeed = randf_range(0.5,1)
 
@@ -77,10 +79,12 @@ func startGame():
 
 
 func heartBeats():
+	heartBeatSound.play(0.15)
 	heart.texture = preload("res://Minigame Assets/heartbeat/heart_beat.png")
 	heart.scale = Vector2(1.1,1.1)
 	
 	await get_tree().create_timer(0.2).timeout
+	#heartBeatSound.stop()
 	heart.scale = Vector2(1,1)
 	heart.texture = preload("res://Minigame Assets/heartbeat/heart_normal.png")
 

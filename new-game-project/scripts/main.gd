@@ -40,6 +40,11 @@ func start_symptoms(symptoms: Array) -> void:
 	$HUD/BlindnessTint.visible = symptoms.has("Blindness")
 	symptom_effects.sloth_enabled = symptoms.has("Sloth")
 	symptom_effects.freezing_enabled = symptoms.has("Freezing")
+	#added for minigame testing kits
+	GameState.lowtemp = symptoms.has("Freezing")
+	#idk if you've implemented these as symptoms yet so they're commented out for now.
+	#GameState.hightemp = symptoms.has("Overheating")
+	#GameState.racingHeart = symptoms.has("Racing Heart")
 	symptom_effects.fainting_enabled = symptoms.has("Fainting")
 	symptom_effects.dizziness_enabled = symptoms.has("Dizziness")
 	symptom_effects.twitching_enabled = symptoms.has("Twitching")

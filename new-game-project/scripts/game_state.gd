@@ -5,6 +5,7 @@ signal held_changed(id: String)
 const MAX_SLOTS := 3
 const INTERACT_DISTANCE := 36.0
 
+
 const INSIDE_INGREDIENTS := [
 	"bat_wings", "beeswax", "eye_of_newt", "widows_tears",
 	"shattered_mirror", "crushed_beetles"
@@ -17,9 +18,17 @@ const OUTSIDE_INGREDIENTS := [
 
 var contents := {}
 var held_item := ""
+var lowtemp: bool = false
+var hightemp: bool = false
+var racingHeart: bool = false
 
 
 func new_run(locations: Array) -> void:
+	#minigame test kit data. Don't change their names unless u go follow through the name changes in heartbeat.gd and temperature.gd
+	lowtemp = false
+	hightemp = false
+	racingHeart = false
+
 	contents.clear()
 	held_item = ""
 	held_changed.emit("")
