@@ -7,9 +7,8 @@ extends Minigame
 @onready var startLabel = $StartLabel
 
 var word_bank = [
-	"ORACLE", "CANDLE", "ZOMBIE", "CREEPY", "SPIDER",
-	"SHADOW", "WRAITH", "CURSED", "RIDDLE", "MYSTIC",
-	"CIPHER", "SPELLS", "WITCHY"
+	"EERIE", "SLIMY", "SCARY", "WORMS", "WEIRD",
+	"SPELL", "WITCH", "TEARS", "WINGS", "GHOST",
 ]
 
 var code_bank = [
@@ -63,7 +62,7 @@ func flashMorse():
 				beep.stop()
 				flasher.modulate = Color(1,1,1,1)
 			else:
-				await get_tree().create_timer(1).timeout
+				await get_tree().create_timer(2).timeout
 			await get_tree().create_timer(0.3).timeout
 
 

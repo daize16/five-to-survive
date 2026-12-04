@@ -1,6 +1,8 @@
 extends Minigame
 
 @onready var buttons =  $GridContainer.get_children()
+@onready var jigsawClick = $JigsawClick
+
 var checkingSame = false;
 var curMatch;
 var count: int = 0;
@@ -18,9 +20,6 @@ func _start() -> void:
 		$GridContainer.add_child(button)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 func checkMatch(newMatch):
 	if checkingSame == false:
@@ -32,6 +31,7 @@ func checkMatch(newMatch):
 		checkingSame = false
 		curMatch = null
 	else:
+		playSound()
 		var curImageID = curMatch.get_meta("image_id")
 		var newImageID = newMatch.get_meta("image_id")
 		if curImageID == newImageID:
@@ -44,9 +44,13 @@ func checkMatch(newMatch):
 			count += 1
 		else:
 			$Label.text = "Wrong!"
+			newMatch.disabled = true
+			curMatch.disabled = true
 			get_tree().paused = true
 			await get_tree().create_timer(1).timeout
 			get_tree().paused = false
+			newMatch.disabled = false
+			curMatch.disabled = false
 			$Label.text = ""
 			curMatch.modulate = Color(1, 1, 1)
 		if count == 8:
@@ -55,6 +59,10 @@ func checkMatch(newMatch):
 		curMatch = null
 		checkingSame = false
 
+func playSound():
+	jigsawClick.play()
+	await get_tree().create_timer(0.3).timeout
+	jigsawClick.stop()
 
 func _on_button_1_pressed() -> void:
 	checkMatch($GridContainer/Button1)
