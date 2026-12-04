@@ -4,6 +4,7 @@ extends Minigame
 @onready var answer_input = $InputText
 @onready var submitMessage = $Label
 @onready var beep = $Beep
+@onready var startLabel = $StartLabel
 
 var word_bank = [
 	"ORACLE", "CANDLE", "ZOMBIE", "CREEPY", "SPIDER",
@@ -38,12 +39,14 @@ func _start() -> void:
 	chosen_word = word_bank[randomInt]
 	print(code_bank[randomInt])
 	chosen_morse = code_bank[randomInt]
-	await get_tree().create_timer(3).timeout
 	flashMorse()
 
 
 func flashMorse():
 	while playing == true:
+		await startMessage("Loop Starting...")
+		await get_tree().create_timer(2).timeout
+		startLabel.text = ""
 		for letter in chosen_morse:
 			if playing == false:
 				break
@@ -62,12 +65,12 @@ func flashMorse():
 			else:
 				await get_tree().create_timer(1).timeout
 			await get_tree().create_timer(0.3).timeout
-		await get_tree().create_timer(2).timeout
+
 
 
 func _on_button_pressed() -> void:
 	var playerAnswer = answer_input.text
-	if playerAnswer.to_upper() == chosen_word:
+	if playerAnswer == chosen_word:
 		submitMessage.text = "Correct!"
 		playing = false
 		win()
@@ -75,3 +78,19 @@ func _on_button_pressed() -> void:
 		submitMessage.text = "Wrong!"
 		await get_tree().create_timer(1.0).timeout
 		submitMessage.text = ""
+
+func startMessage(message):
+	startLabel.text = ""
+
+	for letter in message:
+		startLabel.text += letter
+		await get_tree().create_timer(0.1).timeout
+
+
+func _on_input_text_text_changed(new_text: String) -> void:
+	var filtered_text = ""
+	for character in new_text.to_upper():
+		if character >= "A" and character <= "Z":
+			filtered_text += character
+	answer_input.text = filtered_text
+	answer_input.caret_column = filtered_text.length()

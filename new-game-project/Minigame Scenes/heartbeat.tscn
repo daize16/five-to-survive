@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://65va2pp3hdgg" path="res://Minigame Scripts/heartbeat.gd" id="1_wfqs6"]
 [ext_resource type="Texture2D" uid="uid://djel6k6xd4awh" path="res://Minigame Assets/heartbeat/heart_normal.png" id="2_8a7n2"]
-[ext_resource type="AudioStream" uid="uid://52vecgnlawfq" path="res://audio/HeartBeatSound.mp3" id="3_8a7n2"]
+[ext_resource type="AudioStream" uid="uid://52vecgnlawfq" path="res://audio/minigames/HeartBeatSound.mp3" id="3_8a7n2"]
 
 [node name="Control" type="Control" unique_id=505533862]
 layout_mode = 3

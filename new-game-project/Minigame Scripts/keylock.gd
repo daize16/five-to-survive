@@ -11,6 +11,8 @@ extends Minigame
 @onready var topDrawer = $Chest/TopDrawer
 @onready var middleDrawer = $Chest/MiddleDrawer
 @onready var bottomDrawer = $Chest/BottomDrawer
+@onready var keyClick = $KeyClick
+@onready var drawerOpen = $DrawerOpen
 
 
 var correctKeyID
@@ -38,6 +40,7 @@ func _start() -> void:
 
 
 func _on_top_drawer_pressed() -> void:
+	playDrawerSound()
 	topDrawer.modulate = Color(1.4,1.4,1.4)
 	middleDrawer.modulate = Color(1,1,1)
 	bottomDrawer.modulate = Color(1,1,1)
@@ -46,6 +49,7 @@ func _on_top_drawer_pressed() -> void:
 	drawer3.hide()
 
 func _on_middle_drawer_pressed() -> void:
+	playDrawerSound()
 	topDrawer.modulate = Color(1,1,1)
 	middleDrawer.modulate = Color(1.4,1.4,1.4)
 	bottomDrawer.modulate = Color(1,1,1)
@@ -54,6 +58,7 @@ func _on_middle_drawer_pressed() -> void:
 	drawer3.hide() 
 
 func _on_bottom_drawer_pressed() -> void:
+	playDrawerSound()
 	topDrawer.modulate = Color(1,1,1)
 	middleDrawer.modulate = Color(1,1,1)
 	bottomDrawer.modulate = Color(1.4,1.4,1.4)
@@ -66,6 +71,7 @@ func key_pressed(key):
 		return
 
 	if key.get_meta("id") == correctKeyID:
+		playKeySound()
 		winLabel.text = "Correct!"
 		win()
 	else:
@@ -88,6 +94,15 @@ func set_buttons_disabled(disabled: bool) -> void:
 	for button in keys + [topDrawer, middleDrawer, bottomDrawer]:
 		button.disabled = disabled
 
+func playDrawerSound():
+	drawerOpen.play()
+	await get_tree().create_timer(0.5).timeout
+	drawerOpen.stop()
+
+func playKeySound():
+	keyClick.play()
+	await get_tree().create_timer(0.5).timeout
+	keyClick.stop()
 
 func _on_key_1_pressed() -> void:
 	key_pressed($OpenDrawers/Drawer1/Key1)

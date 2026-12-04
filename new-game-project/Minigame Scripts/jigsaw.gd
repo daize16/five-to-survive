@@ -3,6 +3,7 @@ extends Minigame
 @onready var grid: GridContainer = $Puzzleboard/GridContainer
 @onready var boardbackground = $Puzzleboard/BoardBackground
 @onready var label = $Label
+@onready var jigsawClick = $JigsawClick
 
 @export var puzzleImages: Array[Texture2D] = []
 var imageToSwap: TextureButton = null
@@ -99,7 +100,8 @@ func buttonsPressed(button: TextureButton):
 func swapButtons(image1, image2):
 	var index1 = image1.get_index()
 	var index2 = image2.get_index()
-
+	
+	playSound()
 	grid.move_child(image1, index2)
 	grid.move_child(image2, index1)
 	return
@@ -110,6 +112,11 @@ func checkCorrect() -> bool:
 		if (i + 1) != buttons[i].get_meta("image_id"):
 			return false
 	return true
+
+func playSound():
+	jigsawClick.play()
+	await get_tree().create_timer(0.3).timeout
+	jigsawClick.stop()
 
 func _on_piece_1_pressed() -> void:
 	buttonsPressed($Puzzleboard/GridContainer/Piece1)

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bynphg6u647tc" path="res://Minigame Scripts/morsecodelooper.gd" id="1_0dws1"]
 [ext_resource type="Texture2D" uid="uid://gpl2pp26aban" path="res://Minigame Assets/morseBlinker.png" id="1_m8o3j"]
-[ext_resource type="AudioStream" uid="uid://dl0mh020lcsew" path="res://audio/morse_code_beep.mp3" id="3_jif8g"]
+[ext_resource type="AudioStream" uid="uid://dl0mh020lcsew" path="res://audio/minigames/morse_code_beep.mp3" id="3_jif8g"]
 
 [node name="Control" type="Control" unique_id=1322699571]
 custom_minimum_size = Vector2(480, 270)
@@ -27,7 +27,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Light" type="Node2D" parent="." unique_id=1550061425]
-position = Vector2(292, 88)
+position = Vector2(292, 99)
 metadata/_edit_group_ = true
 
 [node name="ColorRect" type="ColorRect" parent="Light" unique_id=2073477983]
@@ -120,7 +120,17 @@ offset_right = 277.0
 offset_bottom = 207.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 
+[node name="StartLabel" type="Label" parent="." unique_id=68733832]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 56.0
+offset_right = 334.0
+offset_bottom = 73.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 13
+
 [node name="Beep" type="AudioStreamPlayer" parent="." unique_id=1926884049]
 stream = ExtResource("3_jif8g")
 
+[connection signal="text_changed" from="InputText" to="." method="_on_input_text_text_changed"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

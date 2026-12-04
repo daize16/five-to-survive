@@ -17,7 +17,6 @@ func _start() -> void:
 	pressButAllow = false
 	for x in range(0,4):
 		simonSaysOrder[x] = randi_range(1,4)
-	label.text = str(simonSaysOrder)
 	playRound()
 	
 

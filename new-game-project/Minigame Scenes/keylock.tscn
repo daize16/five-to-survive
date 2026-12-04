@@ -30,6 +30,8 @@
 [ext_resource type="Texture2D" uid="uid://f7j4bivalcm3" path="res://Minigame Assets/keyGame/keyGreenCircle.png" id="23_rwcjw"]
 [ext_resource type="Texture2D" uid="uid://dconlrj2bln2x" path="res://Minigame Assets/keyGame/keyGreenHeart.png" id="24_yvpne"]
 [ext_resource type="Texture2D" uid="uid://b8olxrhckvtcd" path="res://Minigame Assets/keyGame/keyGreenSquare.png" id="25_yv2bt"]
+[ext_resource type="AudioStream" uid="uid://cxufratqqnw48" path="res://audio/minigames/keyClick.mp3" id="31_e8xgk"]
+[ext_resource type="AudioStream" uid="uid://ck1chojx7lmnb" path="res://audio/minigames/openDrawer.mp3" id="32_rwcjw"]
 
 [node name="Control" type="Control" unique_id=890363438]
 custom_minimum_size = Vector2(480, 270)
@@ -278,6 +280,12 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
+
+[node name="KeyClick" type="AudioStreamPlayer" parent="." unique_id=428893349]
+stream = ExtResource("31_e8xgk")
+
+[node name="DrawerOpen" type="AudioStreamPlayer" parent="." unique_id=74239549]
+stream = ExtResource("32_rwcjw")
 
 [connection signal="pressed" from="Chest/TopDrawer" to="." method="_on_top_drawer_pressed"]
 [connection signal="pressed" from="Chest/MiddleDrawer" to="." method="_on_middle_drawer_pressed"]

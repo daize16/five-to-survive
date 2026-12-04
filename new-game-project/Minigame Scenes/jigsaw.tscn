@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dsbb7atw5bame" path="res://Minigame Assets/jigsawOptions/cauldron_refined.png" id="2_uqc47"]
 [ext_resource type="Texture2D" uid="uid://54usn8fcbdpr" path="res://Minigame Assets/jigsawOptions/ghost_orchid.png" id="4_rletn"]
 [ext_resource type="Texture2D" uid="uid://cekh4g186ejc8" path="res://Minigame Assets/jigsawOptions/shattered_mirror.png" id="6_tapva"]
+[ext_resource type="AudioStream" uid="uid://c5hho2d3ttfcy" path="res://audio/minigames/jigsawSwap.mp3" id="6_uqc47"]
 
 [node name="Jigsaw" type="Control" unique_id=1834519839]
 custom_minimum_size = Vector2(480, 270)
@@ -136,6 +137,9 @@ custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 0
+
+[node name="JigsawClick" type="AudioStreamPlayer" parent="." unique_id=688694270]
+stream = ExtResource("6_uqc47")
 
 [connection signal="pressed" from="Puzzleboard/GridContainer/Piece1" to="." method="_on_piece_1_pressed"]
 [connection signal="pressed" from="Puzzleboard/GridContainer/Piece2" to="." method="_on_piece_2_pressed"]

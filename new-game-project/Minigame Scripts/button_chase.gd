@@ -4,6 +4,7 @@ extends Minigame
 @onready var progressBar = $ProgressBar
 @onready var resultLabel = $Label
 @onready var buttonToChase = $ColorRect/ButtonChased
+@onready var popNoise = $PopNoise
 var clicksNeeded = 10
 var clicksAt = 0
 
@@ -21,6 +22,7 @@ func _process(delta: float) -> void:
 
 
 func _on_button_chased_pressed() -> void:
+	playSound()
 	clicksAt += 1
 	progressBar.value = float(clicksAt) / clicksNeeded * 100
 	if clicksAt < clicksNeeded:
@@ -28,6 +30,11 @@ func _on_button_chased_pressed() -> void:
 	else:
 		resultLabel.text = "Won!"
 		win()
+		
+func playSound():
+	popNoise.play()
+	await get_tree().create_timer(0.3).timeout
+	popNoise.stop()
 
 
 func move_button() -> void:
