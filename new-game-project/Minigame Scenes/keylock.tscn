@@ -32,6 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://b8olxrhckvtcd" path="res://Minigame Assets/keyGame/keyGreenSquare.png" id="25_yv2bt"]
 [ext_resource type="AudioStream" uid="uid://cxufratqqnw48" path="res://audio/minigames/keyClick.mp3" id="31_e8xgk"]
 [ext_resource type="AudioStream" uid="uid://ck1chojx7lmnb" path="res://audio/minigames/openDrawer.mp3" id="32_rwcjw"]
+[ext_resource type="AudioStream" uid="uid://dxe1v3k3g3a04" path="res://audio/minigames/incorrect.mp3" id="32_yvpne"]
 
 [node name="Control" type="Control" unique_id=890363438]
 custom_minimum_size = Vector2(480, 270)
@@ -49,43 +50,6 @@ offset_left = 373.0
 offset_top = 97.0
 offset_right = 436.0
 offset_bottom = 158.0
-
-[node name="Chest" type="TextureRect" parent="." unique_id=671746857]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 14.999999
-offset_top = -80.0
-offset_right = 79.0
-offset_bottom = -16.0
-grow_vertical = 2
-scale = Vector2(2.5, 2.5)
-texture = ExtResource("1_2om38")
-
-[node name="TopDrawer" type="TextureButton" parent="Chest" unique_id=1307070208]
-layout_mode = 0
-offset_left = 10.799999
-offset_top = 12.800001
-offset_right = 51.8
-offset_bottom = 24.800001
-texture_normal = ExtResource("2_u6l7k")
-
-[node name="MiddleDrawer" type="TextureButton" parent="Chest" unique_id=808619010]
-layout_mode = 0
-offset_left = 10.799999
-offset_top = 26.399998
-offset_right = 51.8
-offset_bottom = 39.399998
-texture_normal = ExtResource("3_sq6ap")
-
-[node name="BottomDrawer" type="TextureButton" parent="Chest" unique_id=1576843730]
-layout_mode = 0
-offset_left = 11.2000065
-offset_top = 39.6
-offset_right = 52.200005
-offset_bottom = 52.8
-texture_normal = ExtResource("4_qmnyn")
 
 [node name="OpenDrawers" type="Control" parent="." unique_id=184945114]
 layout_mode = 1
@@ -109,10 +73,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -135.0
-offset_top = -101.5
-offset_right = 133.0
-offset_bottom = 163.5
+offset_left = -108.0
+offset_top = -103.5
+offset_right = 160.0
+offset_bottom = 161.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("18_2n73a")
@@ -159,10 +123,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -135.0
-offset_top = -101.5
-offset_right = 133.0
-offset_bottom = 163.5
+offset_left = -108.0
+offset_top = -103.5
+offset_right = 160.0
+offset_bottom = 161.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("18_2n73a")
@@ -209,10 +173,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -135.0
-offset_top = -101.5
-offset_right = 133.0
-offset_bottom = 163.5
+offset_left = -108.0
+offset_top = -103.5
+offset_right = 160.0
+offset_bottom = 161.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("18_2n73a")
@@ -251,6 +215,43 @@ offset_bottom = 170.83334
 rotation = 1.5707964
 stretch_mode = 0
 
+[node name="Chest" type="TextureRect" parent="." unique_id=671746857]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 11.999998
+offset_top = -80.0
+offset_right = 76.0
+offset_bottom = -16.0
+grow_vertical = 2
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_2om38")
+
+[node name="TopDrawer" type="TextureButton" parent="Chest" unique_id=1307070208]
+layout_mode = 0
+offset_left = 10.799999
+offset_top = 12.800001
+offset_right = 51.8
+offset_bottom = 24.800001
+texture_normal = ExtResource("2_u6l7k")
+
+[node name="MiddleDrawer" type="TextureButton" parent="Chest" unique_id=808619010]
+layout_mode = 0
+offset_left = 10.799999
+offset_top = 26.399998
+offset_right = 51.8
+offset_bottom = 39.399998
+texture_normal = ExtResource("3_sq6ap")
+
+[node name="BottomDrawer" type="TextureButton" parent="Chest" unique_id=1576843730]
+layout_mode = 0
+offset_left = 11.2000065
+offset_top = 39.6
+offset_right = 52.200005
+offset_bottom = 52.8
+texture_normal = ExtResource("4_qmnyn")
+
 [node name="Label" type="Label" parent="." unique_id=1312063166]
 layout_mode = 1
 anchors_preset = 5
@@ -284,12 +285,12 @@ horizontal_alignment = 1
 [node name="KeyClick" type="AudioStreamPlayer" parent="." unique_id=428893349]
 stream = ExtResource("31_e8xgk")
 
+[node name="IncorrectInput" type="AudioStreamPlayer" parent="." unique_id=760227896]
+stream = ExtResource("32_yvpne")
+
 [node name="DrawerOpen" type="AudioStreamPlayer" parent="." unique_id=74239549]
 stream = ExtResource("32_rwcjw")
 
-[connection signal="pressed" from="Chest/TopDrawer" to="." method="_on_top_drawer_pressed"]
-[connection signal="pressed" from="Chest/MiddleDrawer" to="." method="_on_middle_drawer_pressed"]
-[connection signal="pressed" from="Chest/BottomDrawer" to="." method="_on_bottom_drawer_pressed"]
 [connection signal="pressed" from="OpenDrawers/Drawer1/Key1" to="." method="_on_key_1_pressed"]
 [connection signal="pressed" from="OpenDrawers/Drawer1/Key2" to="." method="_on_key_2_pressed"]
 [connection signal="pressed" from="OpenDrawers/Drawer1/Key3" to="." method="_on_key_3_pressed"]
@@ -302,3 +303,6 @@ stream = ExtResource("32_rwcjw")
 [connection signal="pressed" from="OpenDrawers/Drawer3/Key10" to="." method="_on_key_10_pressed"]
 [connection signal="pressed" from="OpenDrawers/Drawer3/Key11" to="." method="_on_key_11_pressed"]
 [connection signal="pressed" from="OpenDrawers/Drawer3/Key12" to="." method="_on_key_12_pressed"]
+[connection signal="pressed" from="Chest/TopDrawer" to="." method="_on_top_drawer_pressed"]
+[connection signal="pressed" from="Chest/MiddleDrawer" to="." method="_on_middle_drawer_pressed"]
+[connection signal="pressed" from="Chest/BottomDrawer" to="." method="_on_bottom_drawer_pressed"]

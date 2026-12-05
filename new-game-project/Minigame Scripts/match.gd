@@ -1,7 +1,8 @@
 extends Minigame
 
 @onready var buttons =  $GridContainer.get_children()
-@onready var jigsawClick = $JigsawClick
+@onready var click = $Click
+@onready var incorrectInput = $IncorrectInput
 
 var checkingSame = false;
 var curMatch;
@@ -31,10 +32,10 @@ func checkMatch(newMatch):
 		checkingSame = false
 		curMatch = null
 	else:
-		playSound()
 		var curImageID = curMatch.get_meta("image_id")
 		var newImageID = newMatch.get_meta("image_id")
 		if curImageID == newImageID:
+			playClickSound()
 			curMatch.modulate = 0
 			newMatch.modulate = 0
 			curMatch.set_meta("matched", true)
@@ -43,6 +44,7 @@ func checkMatch(newMatch):
 			newMatch.disabled = true
 			count += 1
 		else:
+			playIncorrectSound()
 			$Label.text = "Wrong!"
 			newMatch.disabled = true
 			curMatch.disabled = true
@@ -59,10 +61,15 @@ func checkMatch(newMatch):
 		curMatch = null
 		checkingSame = false
 
-func playSound():
-	jigsawClick.play()
+func playClickSound():
+	click.play()
 	await get_tree().create_timer(0.3).timeout
-	jigsawClick.stop()
+	click.stop()
+
+func playIncorrectSound():
+	incorrectInput.play()
+	await get_tree().create_timer(0.3).timeout
+	incorrectInput.stop()
 
 func _on_button_1_pressed() -> void:
 	checkMatch($GridContainer/Button1)

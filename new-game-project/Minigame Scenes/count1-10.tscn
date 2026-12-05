@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://k0l5rudqt7ni"]
 
 [ext_resource type="Script" uid="uid://cg52ogmn25pvw" path="res://Minigame Scripts/count1-10.gd" id="1_tktaa"]
+[ext_resource type="AudioStream" uid="uid://dsu1v0lm6k7c" path="res://audio/minigames/buttonPress.mp3" id="2_mcd85"]
+[ext_resource type="AudioStream" uid="uid://dxe1v3k3g3a04" path="res://audio/minigames/incorrect.mp3" id="3_a0mw5"]
 
 [node name="Control" type="Control" unique_id=545705467]
 custom_minimum_size = Vector2(480, 270)
@@ -105,6 +107,12 @@ offset_left = 224.0
 offset_top = 200.0
 offset_right = 264.0
 offset_bottom = 223.0
+
+[node name="ButtonPress" type="AudioStreamPlayer" parent="." unique_id=1812973550]
+stream = ExtResource("2_mcd85")
+
+[node name="IncorrectInput" type="AudioStreamPlayer" parent="." unique_id=1678952731]
+stream = ExtResource("3_a0mw5")
 
 [connection signal="pressed" from="GridContainer/Button1" to="." method="_on_button_1_pressed"]
 [connection signal="pressed" from="GridContainer/Button2" to="." method="_on_button_2_pressed"]

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cyp6nghgchcca" path="res://Minigame Scripts/bush.gd" id="1_1jnia"]
 [ext_resource type="Texture2D" uid="uid://6oa1k67s82ed" path="res://Minigame Assets/pixil-frame-0 (6).png" id="2_rk4di"]
 [ext_resource type="Texture2D" uid="uid://d3uh5i42u3ajg" path="res://Minigame Assets/pixil-frame-0 (4).png" id="3_5oknv"]
+[ext_resource type="AudioStream" uid="uid://xmf6uiqmgr3i" path="res://audio/minigames/thorn_prick.mp3" id="4_rk4di"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_st8ct"]
 radius = 2.0
@@ -228,6 +229,9 @@ texture = ExtResource("3_5oknv")
 position = Vector2(-0.9570236, -1.5875778)
 rotation = -1.293289
 shape = SubResource("CapsuleShape2D_st8ct")
+
+[node name="ThornPrick" type="AudioStreamPlayer" parent="." unique_id=846068806]
+stream = ExtResource("4_rk4di")
 
 [connection signal="input_event" from="Node2D/Thorn1" to="." method="_on_thorn_1_input_event"]
 [connection signal="mouse_entered" from="Node2D/Thorn1" to="." method="_on_thorn_1_mouse_entered"]

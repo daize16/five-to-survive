@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://l42b2xymc15l" path="res://assets/ingredients/widows_tears.png" id="8_lbck4"]
 [ext_resource type="Texture2D" uid="uid://b656eh0g7an76" path="res://assets/ingredients/belladonna_berries.png" id="9_5xue8"]
 [ext_resource type="AudioStream" uid="uid://c5hho2d3ttfcy" path="res://audio/minigames/jigsawSwap.mp3" id="10_vdkyq"]
+[ext_resource type="AudioStream" uid="uid://dxe1v3k3g3a04" path="res://audio/minigames/incorrect.mp3" id="11_prces"]
 
 [node name="Control" type="Control" unique_id=916363332]
 custom_minimum_size = Vector2(480, 270)
@@ -185,8 +186,11 @@ offset_top = 5.0
 offset_right = 88.0
 offset_bottom = 28.0
 
-[node name="JigsawClick" type="AudioStreamPlayer" parent="." unique_id=1499323964]
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=1499323964]
 stream = ExtResource("10_vdkyq")
+
+[node name="IncorrectInput" type="AudioStreamPlayer" parent="." unique_id=1794027711]
+stream = ExtResource("11_prces")
 
 [connection signal="pressed" from="GridContainer/Button1" to="." method="_on_button_1_pressed"]
 [connection signal="pressed" from="GridContainer/Button2" to="." method="_on_button_2_pressed"]

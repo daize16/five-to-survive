@@ -13,6 +13,7 @@ extends Minigame
 @onready var bottomDrawer = $Chest/BottomDrawer
 @onready var keyClick = $KeyClick
 @onready var drawerOpen = $DrawerOpen
+@onready var incorrectInput = $IncorrectInput
 
 
 var correctKeyID
@@ -75,6 +76,7 @@ func key_pressed(key):
 		winLabel.text = "Correct!"
 		win()
 	else:
+		playIncorrectSound()
 		winLabel.text = "Incorrect! Time Penalty"
 		set_buttons_disabled(true)
 		await get_tree().create_timer(1.0).timeout
@@ -96,13 +98,18 @@ func set_buttons_disabled(disabled: bool) -> void:
 
 func playDrawerSound():
 	drawerOpen.play()
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.7).timeout
 	drawerOpen.stop()
 
 func playKeySound():
 	keyClick.play()
 	await get_tree().create_timer(0.5).timeout
 	keyClick.stop()
+
+func playIncorrectSound():
+	incorrectInput.play()
+	await get_tree().create_timer(0.3).timeout
+	incorrectInput.stop()
 
 func _on_key_1_pressed() -> void:
 	key_pressed($OpenDrawers/Drawer1/Key1)

@@ -115,7 +115,7 @@ func checkCorrect() -> bool:
 
 func playSound():
 	jigsawClick.play()
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.05).timeout
 	jigsawClick.stop()
 
 func _on_piece_1_pressed() -> void:

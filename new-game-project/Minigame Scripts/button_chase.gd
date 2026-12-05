@@ -11,7 +11,7 @@ var clicksAt = 0
 # Called when the node enters the scene tree for the first time.
 func _start() -> void:
 	progressBar.value = 0
-	buttonToChase.texture_normal = buttonOptions[randi_range(0, buttonOptions3.size()-1)]
+	buttonToChase.texture_normal = buttonOptions[randi_range(0, buttonOptions.size()-1)]
 	
 	move_button()
 
@@ -32,7 +32,7 @@ func _on_button_chased_pressed() -> void:
 		win()
 		
 func playSound():
-	popNoise.play()
+	popNoise.play(0.1)
 	await get_tree().create_timer(0.3).timeout
 	popNoise.stop()
 

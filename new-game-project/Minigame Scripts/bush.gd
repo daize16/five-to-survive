@@ -14,11 +14,17 @@ var count = 0
 @onready var thorn11 = $Node2D/Thorn11
 @onready var thorn12 = $Node2D/Thorn12
 @onready var label = $Label
-@onready var thorns = [thorn1, thorn2, thorn3, thorn4, thorn5, thorn6, thorn7, thorn8, thorn9, thorn10, thorn11, thorn12]
-@onready var visibleThorns = randi_range(8,10)
+@onready var thornPrick = $ThornPrick
+
+var thorns: Array
+var visibleThorns: int
+
 
 # Called when the node enters the scene tree for the first time.
 func _start() -> void:
+	thorns = [thorn1, thorn2, thorn3, thorn4, thorn5, thorn6, thorn7, thorn8, thorn9, thorn10, thorn11, thorn12]
+	visibleThorns = randi_range(8,10)
+	
 	thorns.shuffle()
 	for x in range(thorns.size()):
 		var curThorn = thorns[x]
@@ -32,11 +38,17 @@ func _process(_delta: float) -> void:
 func removeThorn(event, thorn):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			playSound()
 			thorn.hide()
 			count += 1
 	if count > visibleThorns:
 		label.text = "Won!"
 		win()
+
+func playSound():
+	thornPrick.play(0.8)
+	await get_tree().create_timer(0.2).timeout
+	thornPrick.stop()
 
 func _on_thorn_1_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	removeThorn(event, thorn1)

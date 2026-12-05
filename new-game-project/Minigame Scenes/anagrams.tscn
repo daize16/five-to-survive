@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://ccjhg3j1e6y8p"]
 
 [ext_resource type="Script" uid="uid://dd4dq3m3w7ex2" path="res://Minigame Scripts/anagrams.gd" id="1_nyweq"]
+[ext_resource type="AudioStream" uid="uid://crxqm2803q1s6" path="res://audio/minigames/keyboardClick.mp3" id="2_d4jg0"]
+[ext_resource type="AudioStream" uid="uid://dsu1v0lm6k7c" path="res://audio/minigames/buttonPress.mp3" id="3_h0i0a"]
 
 [node name="Control" type="Control" unique_id=843861175]
 custom_minimum_size = Vector2(480, 270)
@@ -66,6 +68,14 @@ offset_right = 305.0
 offset_bottom = 82.0
 theme_override_font_sizes/font_size = 12
 text = "Unscramble the Word!"
+
+[node name="KeyboardClick" type="AudioStreamPlayer" parent="." unique_id=962095155]
+stream = ExtResource("2_d4jg0")
+volume_db = -0.5
+pitch_scale = 0.88
+
+[node name="ButtonPress" type="AudioStreamPlayer" parent="." unique_id=1570993980]
+stream = ExtResource("3_h0i0a")
 
 [connection signal="text_changed" from="ColorRect/InputText" to="." method="_on_input_text_text_changed"]
 [connection signal="pressed" from="ColorRect/Button" to="." method="_on_button_pressed"]
