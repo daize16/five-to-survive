@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cp72xthtm7bkg"
-path="res://.godot/imported/maze_character.png-11653c00fb6b2a175a27d1b583204b31.ctex"
+uid="uid://clwsdosm8o6gf"
+path="res://.godot/imported/maze_character_left.png-fbfffb2ac9f7b1ded39f1f09c65e8054.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Minigame Assets/maze_character.png"
-dest_files=["res://.godot/imported/maze_character.png-11653c00fb6b2a175a27d1b583204b31.ctex"]
+source_file="res://Minigame Assets/maze/maze_character_left.png"
+dest_files=["res://.godot/imported/maze_character_left.png-fbfffb2ac9f7b1ded39f1f09c65e8054.ctex"]
 
 [params]
 
