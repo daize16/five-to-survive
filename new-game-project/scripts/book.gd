@@ -13,7 +13,7 @@ const AILMENTS := [
 	},
 	{
 		"name": "Arsenic Poisoning",
-		"symptoms": ["Nausea", "Elevated Heartbeat", "Paranoia"],
+		"symptoms": ["Nausea", "Elevated Heartbeat", "Hearing Voices"],
 		"cure": ["eye_of_newt", "bat_wings", "beeswax", "glow_worms"]
 	},
 	{
@@ -28,7 +28,7 @@ const AILMENTS := [
 	},
 	{
 		"name": "Nightshade's Kiss",
-		"symptoms": ["Hallucinations (lover)", "Fainting", "Shakiness"],
+		"symptoms": ["Hallucinations", "Fainting", "Shakiness"],
 		"cure": ["ghost_orchid", "widows_tears", "belladonna_berries", "frog_legs"]
 	},
 	{
@@ -38,12 +38,12 @@ const AILMENTS := [
 	},
 	{
 		"name": "Wolfsbane's Bite",
-		"symptoms": ["Nausea", "Hallucinations (wolf)", "Paranoia"],
+		"symptoms": ["Nausea", "Hallucinations", "Hearing Voices"],
 		"cure": ["bat_wings", "well_water", "widows_tears", "frozen_flame"]
 	},
 	{
 		"name": "Banshee's Breath",
-		"symptoms": ["Paranoia", "Hallucinations (ghosts)", "Fainting", "Dizziness"],
+		"symptoms": ["Hearing Voices", "Hallucinations (ghosts)", "Fainting", "Dizziness"],
 		"cure": ["frozen_flame", "gravemoss", "mushrooms", "well_water"]
 	},
 	{
