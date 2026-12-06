@@ -3,22 +3,19 @@ extends Camera2D
 @export var shakiness_enabled := false
 @export var max_shake := 5.0
 @export var start_at := 0.2
-@export_range(0.05, 1.0, 0.05) var sloth_speed := 0.35
-@export_range(0.1, 30.0, 0.1) var sloth_end_gap := 4.0
-var sloth_enabled := false
+@export_range(0.05, 1.0, 0.05) var freezing_slow_speed := 0.35
+@export_range(0.1, 30.0, 0.1) var freezing_end_gap := 4.0
 var freezing_enabled := false
 var fainting_enabled := false
 var twitching_enabled := false
-var weakness_enabled := false
 
 @onready var twitch_timer: Timer = $TwitchTimer
-@onready var sloth_gap_timer: Timer = $SlothGapTimer
-@onready var sloth_slow_timer: Timer = $SlothSlowTimer
-@onready var sloth_start_gap := sloth_gap_timer.wait_time
+@onready var freezing_gap_timer: Timer = $FreezingGapTimer
+@onready var freezing_slow_timer: Timer = $FreezingSlowTimer
+@onready var freezing_start_gap := freezing_gap_timer.wait_time
 @onready var run_timer: Timer = $"../RunTimer"
 @onready var cupboard_popup: CanvasLayer = $"../CupboardPopup"
 @onready var nausea_tint: ColorRect = $"../HUD/NauseaTint"
-@onready var blindness_tint: ColorRect = $"../HUD/BlindnessTint"
 @onready var fainting_blackout: ColorRect = $"../HUD/FaintingBlackout"
 @onready var fainting_blur: ColorRect = $"../HUD/FaintingBlur"
 @onready var fainting_animation: AnimationPlayer = $"../HUD/FaintingAnimation"
@@ -31,10 +28,6 @@ func _process(_delta: float) -> void:
 	var intensity = symptom_intensity(progress) #general variable i made to scale the effects customised over time!
 	if nausea_tint.visible:
 		nausea_tint.color.a = intensity * 0.28
-	if blindness_tint.visible:
-		var blindness_material = blindness_tint.material as ShaderMaterial
-		blindness_material.set_shader_parameter("intensity", intensity * 0.95)
-		blindness_material.set_shader_parameter("radius", 0.65 - intensity * 0.40)
 
 	if not fainting_enabled or intensity <= 0.0:
 		fainting_timer.stop()
@@ -58,18 +51,13 @@ func _process(_delta: float) -> void:
 	var movement_multiplier = 1.0
 	if freezing_enabled:
 		movement_multiplier = 1.0 - intensity * 0.20
-
-	if not sloth_enabled:
-		sloth_gap_timer.stop()
-		sloth_slow_timer.stop()
-	elif not sloth_slow_timer.is_stopped():
-		movement_multiplier = sloth_speed
-	elif sloth_gap_timer.is_stopped():
-		var gap = sloth_start_gap - (sloth_start_gap - sloth_end_gap) * intensity
-		sloth_gap_timer.start(gap)
-		
-	if weakness_enabled and GameState.held_item != "":
-		movement_multiplier = movement_multiplier * 0.65
+		if not freezing_slow_timer.is_stopped():
+			movement_multiplier = minf(movement_multiplier, freezing_slow_speed)
+		elif freezing_gap_timer.is_stopped():
+			freezing_gap_timer.start(lerpf(freezing_start_gap, freezing_end_gap, intensity))
+	else:
+		freezing_gap_timer.stop()
+		freezing_slow_timer.stop()
 
 	var player = get_node_or_null("../Actors/Player")
 	if player != null:
@@ -119,19 +107,21 @@ func _on_fainting_timer_timeout() -> void:
 		fainting_animation.play("fainting")
 
 
-func _on_sloth_gap_timer_timeout() -> void:
-	if sloth_enabled:
-		sloth_slow_timer.start()
+func _on_freezing_gap_timer_timeout() -> void:
+	if freezing_enabled:
+		freezing_slow_timer.start()
 
 
 func _on_dizziness_timer_timeout() -> void:
 	var player = $"../Actors/Player"
-	if not dizziness_enabled or player.controls_reversed:
+	if not dizziness_enabled:
 		player.controls_reversed = false
-	else:
-		player.controls_reversed = true
-		dizziness_timer.start(3.0) #maybe i will change this length after testing
-	
+		return
+
+	player.controls_reversed = not player.controls_reversed
+	$"../HUD".show_dizziness()
+	if player.controls_reversed:
+		dizziness_timer.start(3.0)
 
 
 func _on_twitch_timer_timeout() -> void:

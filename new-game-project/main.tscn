@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://thhl3o6veakq" path="res://assets/star.png" id="8_w48qg"]
 [ext_resource type="PackedScene" uid="uid://c8qh4ne2048hx" path="res://book.tscn" id="9_book"]
 [ext_resource type="PackedScene" uid="uid://dtqctuemy54lo" path="res://book_lectern.tscn" id="10_lectern"]
+[ext_resource type="AudioStream" uid="uid://c5jophdjo2i7s" path="res://audio/cupboard opening.mp3" id="11_1u8w0"]
 [ext_resource type="Texture2D" uid="uid://dflh3630rhvyv" path="res://assets/cauldron_refined.png" id="11_cauldron"]
 [ext_resource type="PackedScene" uid="uid://cdjxutj5wm8cw" path="res://stethoscope_table.tscn" id="12_2cqfq"]
 [ext_resource type="Script" uid="uid://divm8452tggru" path="res://scripts/symptom_effects.gd" id="12_symptom_effects"]
@@ -22,6 +23,7 @@
 [ext_resource type="Texture2D" path="res://assets/cupboards/table_drawer.tres" id="16_flame_drawer"]
 [ext_resource type="Texture2D" uid="uid://3dkt0wmbyolr" path="res://assets/cupboards/spider_web.png" id="17_spider_web"]
 [ext_resource type="Texture2D" uid="uid://86mkm041i51q" path="res://assets/cupboards/spider_web_popup.png" id="18_spider_web_popup"]
+[ext_resource type="Shader" uid="uid://klxugp6p5pey" path="res://assets/spider_web_glow.gdshader" id="19_spider_web_glow"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_q05pr"]
 shader = ExtResource("2_w48qg")
@@ -109,6 +111,14 @@ size = Vector2(24, 6)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_frozen_flame_stand"]
 size = Vector2(22, 6)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_spider_web_glow"]
+resource_name = "Spider Web Glow"
+shader = ExtResource("19_spider_web_glow")
+shader_parameter/web_color = Color(1, 1, 1, 1)
+shader_parameter/glow_color = Color(1, 0.76, 0.36, 1)
+shader_parameter/glow_strength = 0.55
+shader_parameter/pulse_speed = 2.4
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_result"]
 content_margin_left = 16.0
 content_margin_top = 12.0
@@ -123,7 +133,6 @@ border_color = Color(0.42, 0.32, 0.29, 1)
 
 [node name="Main" type="Node2D" unique_id=1600516240]
 script = ExtResource("1_272bh")
-test_illness_name = "Arsenic Poisoning"
 
 [node name="tintlayer" type="CanvasLayer" parent="." unique_id=94441962]
 layer = 0
@@ -186,6 +195,9 @@ color = Color(0.9529412, 0.83137256, 0.47843137, 1)
 [node name="Cupboard" parent="Actors" unique_id=667304056 instance=ExtResource("7_ycdy4")]
 position = Vector2(88, 44)
 physics_material_override = SubResource("PhysicsMaterial_5vw27")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Actors/Cupboard" unique_id=229987163]
+stream = ExtResource("11_1u8w0")
 
 [node name="Cupboard2" parent="Actors" unique_id=1766143368 instance=ExtResource("7_ycdy4")]
 position = Vector2(160, 44)
@@ -289,9 +301,19 @@ drawer_slot = Vector2(24, 24)
 
 [node name="Sprite2D" type="Sprite2D" parent="Actors/SpiderWeb" unique_id=1239559659]
 texture_filter = 1
+material = SubResource("ShaderMaterial_spider_web_glow")
 position = Vector2(0, -31)
 texture = ExtResource("17_spider_web")
 centered = false
+
+[node name="Prompt" type="Label" parent="Actors/SpiderWeb" unique_id=47211109]
+visible = false
+z_index = 1
+theme_override_colors/font_color = Color(1, 0.86, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.09, 0.18, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+text = "Click the web"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Actors/SpiderWeb" unique_id=1557597003]
 shape = SubResource("RectangleShape2D_furniture_blocker")
@@ -318,11 +340,11 @@ one_shot = true
 process_mode = 1
 one_shot = true
 
-[node name="SlothGapTimer" type="Timer" parent="SymptomEffects" unique_id=172368192]
+[node name="FreezingGapTimer" type="Timer" parent="SymptomEffects" unique_id=172368192]
 wait_time = 8.0
 one_shot = true
 
-[node name="SlothSlowTimer" type="Timer" parent="SymptomEffects" unique_id=1121943789]
+[node name="FreezingSlowTimer" type="Timer" parent="SymptomEffects" unique_id=1121943789]
 wait_time = 3.0
 one_shot = true
 
@@ -387,6 +409,6 @@ text = "Restart"
 [connection signal="timeout" from="SymptomEffects/FaintingTimer" to="SymptomEffects" method="_on_fainting_timer_timeout"]
 [connection signal="timeout" from="SymptomEffects/DizzinessTimer" to="SymptomEffects" method="_on_dizziness_timer_timeout"]
 [connection signal="timeout" from="SymptomEffects/TwitchTimer" to="SymptomEffects" method="_on_twitch_timer_timeout"]
-[connection signal="timeout" from="SymptomEffects/SlothGapTimer" to="SymptomEffects" method="_on_sloth_gap_timer_timeout"]
+[connection signal="timeout" from="SymptomEffects/FreezingGapTimer" to="SymptomEffects" method="_on_freezing_gap_timer_timeout"]
 [connection signal="timeout" from="RunTimer" to="." method="_on_run_timer_timeout"]
 [connection signal="pressed" from="ResultUI/ResultPanel/Box/RestartButton" to="." method="_on_restart_button_pressed"]

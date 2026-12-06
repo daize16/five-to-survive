@@ -18,7 +18,7 @@ const AILMENTS := [
 	},
 	{
 		"name": "Shiverrot",
-		"symptoms": ["Twitching", "Freezing", "Weakness"],
+		"symptoms": ["Freezing", "Twitching", "Fainting"],
 		"cure": ["glow_worms", "beeswax", "crushed_beetles", "eye_of_newt"]
 	},
 	{
@@ -28,7 +28,7 @@ const AILMENTS := [
 	},
 	{
 		"name": "Nightshade's Kiss",
-		"symptoms": ["Hallucinations (lover)", "Fainting", "Blindness"],
+		"symptoms": ["Hallucinations (lover)", "Fainting", "Shakiness"],
 		"cure": ["ghost_orchid", "widows_tears", "belladonna_berries", "frog_legs"]
 	},
 	{
@@ -43,22 +43,22 @@ const AILMENTS := [
 	},
 	{
 		"name": "Banshee's Breath",
-		"symptoms": ["Paranoia", "Hallucinations (ghosts)", "Blindness", "Weakness"],
+		"symptoms": ["Paranoia", "Hallucinations (ghosts)", "Fainting", "Dizziness"],
 		"cure": ["frozen_flame", "gravemoss", "mushrooms", "well_water"]
 	},
 	{
 		"name": "Foxglove Fever",
-		"symptoms": ["Overheating", "Freezing", "Weakness", "Fainting"],
+		"symptoms": ["Overheating", "Fainting", "Nausea"],
 		"cure": ["frozen_flame", "well_water", "spider_silk", "eye_of_newt"]
 	},
 	{
 		"name": "Hollow Heart",
-		"symptoms": ["Fainting", "Sloth", "Blindness", "Overheating"],
+		"symptoms": ["Freezing", "Fainting", "Shakiness"],
 		"cure": ["widows_tears", "spider_silk", "crushed_beetles", "gravemoss"]
 	},
 	{
 		"name": "Necrosis of the Night",
-		"symptoms": ["Elevated Heartbeat", "Sloth", "Blindness", "Fainting"],
+		"symptoms": ["Elevated Heartbeat", "Freezing", "Fainting"],
 		"cure": ["gravemoss", "bat_wings", "belladonna_berries", "crushed_beetles"]
 	}
 ]

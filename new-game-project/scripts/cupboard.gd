@@ -27,6 +27,8 @@ const VARIANTS := {
 @export var drawer_hitbox := Rect2(-16, -32, 32, 32)
 @export var drawer_slot := Vector2(32, 30)
 
+@export var opening_sound: AudioStreamPlayer2D
+
 var is_open := false
 
 @onready var sprite := get_node_or_null("Sprite2D") as Sprite2D
@@ -36,7 +38,7 @@ var is_open := false
 func _ready() -> void:
 	add_to_group("cupboards")
 	if drawer_popup != null:
-		set_process(false)
+		set_process(prompt != null and sprite != null)
 		return
 
 	var size: Vector2 = VARIANTS[variant]["size"]
@@ -97,9 +99,13 @@ func _update_sprite() -> void:
 func _show_prompt() -> void:
 	var view = get_viewport_rect().grow(-10.0)
 	var to_screen = get_global_transform_with_canvas()
-	prompt.position = Vector2(-prompt.size.x / 2.0, sprite.position.y - prompt.size.y - 2.0)
+	var sprite_rect := sprite.get_rect()
+	prompt.position = sprite.position + Vector2(
+		sprite_rect.get_center().x - prompt.size.x / 2.0,
+		sprite_rect.position.y - prompt.size.y - 2.0
+	)
 	if (to_screen * prompt.position).y < view.position.y:
-		prompt.position.y = sprite.position.y + sprite.get_rect().size.y + 2.0
+		prompt.position.y = sprite.position.y + sprite_rect.end.y + 2.0
 
 	var screen_rect = to_screen * Rect2(prompt.position, prompt.size)
 	var screen_position = screen_rect.position.clamp(view.position, view.end - screen_rect.size)

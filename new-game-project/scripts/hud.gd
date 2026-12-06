@@ -14,7 +14,7 @@ var _book_opened := false
 var _brewed_any := false
 var _flash_tween: Tween
 var _showing_brew_result := false
-var weakness_enabled := false
+var _showing_dizziness := false
 
 func _ready() -> void:
 	GameState.held_changed.connect(_on_held_changed)
@@ -22,7 +22,7 @@ func _ready() -> void:
 	_refresh()
 
 func _refresh() -> void:
-	if _showing_brew_result:
+	if _showing_brew_result or _showing_dizziness:
 		return
 
 	if GameState.held_item != "":
@@ -33,22 +33,33 @@ func _refresh() -> void:
 		hint.text = HINT_SEARCH
 	else:
 		hint.text = HINT_KEEP
-	
-	if GameState.held_item != "":
-		if weakness_enabled:
-			hint.text = "You feel weak.\nThis ingredient is heavy!"
-		else:
-			hint.text = HINT_CARRY
 
 func _on_held_changed(id: String) -> void:
 	slot.texture = IngredientDB.get_texture(id) if id != "" else null
-	_refresh()
+	if _showing_dizziness:
+		clear_dizziness()
+	else:
+		_refresh()
 
 func flash(text: String, seconds := 3.0, brew_result := false) -> void:
 	if _showing_brew_result and not brew_result:
 		return
 
 	_showing_brew_result = brew_result
+	_showing_dizziness = false
+	_start_flash(text, seconds)
+
+func show_dizziness() -> void:
+	_showing_brew_result = false
+	_showing_dizziness = true
+	_start_flash("I'm feeling dizzy", 3.0)
+
+func clear_dizziness() -> void:
+	if _showing_dizziness:
+		_flash_tween.kill()
+		_finish_flash()
+
+func _start_flash(text: String, seconds: float) -> void:
 	hint.text = text
 	if _flash_tween:
 		_flash_tween.kill()
@@ -58,6 +69,7 @@ func flash(text: String, seconds := 3.0, brew_result := false) -> void:
 
 func _finish_flash() -> void:
 	_showing_brew_result = false
+	_showing_dizziness = false
 	_refresh()
 
 func book_opened() -> void:

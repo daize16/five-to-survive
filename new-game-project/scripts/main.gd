@@ -37,8 +37,6 @@ func start_game() -> void:
 func start_symptoms(symptoms: Array) -> void:
 	symptom_effects.shakiness_enabled = symptoms.has("Shakiness")
 	$HUD/NauseaTint.visible = symptoms.has("Nausea")
-	$HUD/BlindnessTint.visible = symptoms.has("Blindness")
-	symptom_effects.sloth_enabled = symptoms.has("Sloth")
 	symptom_effects.freezing_enabled = symptoms.has("Freezing")
 	# Testing kit results
 	GameState.lowtemp = symptoms.has("Freezing")
@@ -47,8 +45,6 @@ func start_symptoms(symptoms: Array) -> void:
 	symptom_effects.fainting_enabled = symptoms.has("Fainting")
 	symptom_effects.dizziness_enabled = symptoms.has("Dizziness")
 	symptom_effects.twitching_enabled = symptoms.has("Twitching")
-	symptom_effects.weakness_enabled = symptoms.has("Weakness")
-	$HUD.weakness_enabled = symptom_effects.weakness_enabled
 	
 # ---------- Cupboards + minigames ----------
 
@@ -115,6 +111,7 @@ func _can_interact(location: Vector2, location_name: String) -> bool:
 		return false
 
 	if GameState.player_is_near(location):
+		$HUD.clear_dizziness()
 		return true
 
 	$HUD.flash("Walk closer to the " + location_name, 2.0)

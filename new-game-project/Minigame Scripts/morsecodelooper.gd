@@ -1,31 +1,23 @@
 extends Minigame
 
+const MORSE_WORDS := {
+	"EERIE": "././.-./../.",
+	"SLIMY": ".../.-../../--/-.--",
+	"SCARY": ".../-.-./.-/.-./-.--",
+	"WORMS": ".--/---/.-./--/...",
+	"WEIRD": ".--/./../.-./-..",
+	"SPELL": ".../.--././.-../.-..",
+	"WITCH": ".--/../-/-.-./....",
+	"TEARS": "-/./.-/.-./...",
+	"WINGS": ".--/../-./--./...",
+	"GHOST": "--./..../---/.../-",
+}
+
 @onready var flasher = $Light/Sprite2D
 @onready var answer_input = $InputText
 @onready var submitMessage = $Label
 @onready var beep = $Beep
 @onready var startLabel = $StartLabel
-
-var word_bank = [
-	"EERIE", "SLIMY", "SCARY", "WORMS", "WEIRD",
-	"SPELL", "WITCH", "TEARS", "WINGS", "GHOST",
-]
-
-var code_bank = [
-	"---/.-./.-/-.-./.-../.", #oracle
-	"-.-./.-/-/-.../.-../.", #candle
-	"--../---/--/-.../../.", #zombie
-	"-.-./.-./././.--./-.--", #creepy
-	".../.--./../-.././.-.", #spider
-	".../..../.-/-../---/.--", #shadow
-	".--/.-./.-/../-/....", #wraith
-	"-.-./..-/.-./..././-..", #cursed
-	".-./../-../-../.-../.", #riddle
-	"--/-.--/.../-/../-.-.", #mystic
-	"-.-./../.--./...././.-.", #cipher
-	".../.--././.-../.-../...", #spells
-	".--/../-/-.-./..../-.--" #witchy
-]
 
 var chosen_word
 var chosen_morse
@@ -33,11 +25,8 @@ var playing = true
 
 # Called when the node enters the scene tree for the first time.
 func _start() -> void:
-	var randomInt = randi_range(0, code_bank.size()-1)
-	print(word_bank[randomInt])
-	chosen_word = word_bank[randomInt]
-	print(code_bank[randomInt])
-	chosen_morse = code_bank[randomInt]
+	chosen_word = MORSE_WORDS.keys().pick_random()
+	chosen_morse = MORSE_WORDS[chosen_word]
 	flashMorse()
 
 

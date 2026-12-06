@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c5jophdjo2i7s"
+path="res://.godot/imported/cupboard opening.mp3-1ae63e4ff13e2953227af629f9dc0169.mp3str"
+
+[deps]
+
+source_file="res://audio/cupboard opening.mp3"
+dest_files=["res://.godot/imported/cupboard opening.mp3-1ae63e4ff13e2953227af629f9dc0169.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
