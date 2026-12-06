@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bp5o4xsqt1ogi"
+path="res://.godot/imported/cobweb opening.mp3-9cb101dd966a74b94aaa7001ca896d6f.mp3str"
+
+[deps]
+
+source_file="res://audio/cobweb opening.mp3"
+dest_files=["res://.godot/imported/cobweb opening.mp3-9cb101dd966a74b94aaa7001ca896d6f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

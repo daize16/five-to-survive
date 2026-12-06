@@ -3,6 +3,8 @@ extends Node2D
 const MINIGAME_DIR := "res://Minigame Scenes/"
 
 @export var test_illness_name := ""
+@export var cauldron_sparkle_start_seconds := 0.09
+@export var cauldron_smoke_start_seconds := 0.23
 
 @onready var popup = $CupboardPopup
 @onready var book = $Book
@@ -75,6 +77,8 @@ func _on_cupboard_opened(cupboard: Cupboard) -> void:
 	# show the ingredients as soon as the cupboard is opened
 	if not cupboard.is_open:
 		cupboard.mark_open()
+		if cupboard.opening_sound != null:
+			cupboard.opening_sound.play(cupboard.opening_sound_start_seconds)
 	popup.open_for(cupboard)
 
 
@@ -186,12 +190,14 @@ func add_to_cauldron() -> void:
 
 	if not recipe.has(ingredient) or added_ingredients.has(ingredient):
 		$HUD.flash("That ingredient didn't help. Check the book again", 4.0, true)
+		$Actors/Cauldron/SmokeSound.play(cauldron_smoke_start_seconds)
 		return
 
 	added_ingredients.append(ingredient)
 	$HUD.ingredient_added()
 	$HUD.flash("The potion bubbles!", 4.0, true)
 	$Actors/Cauldron/PotionStars.restart()
+	$Actors/Cauldron/SparkleSound.play(cauldron_sparkle_start_seconds)
 
 	if added_ingredients.size() == recipe.size():
 		finish_run(true)

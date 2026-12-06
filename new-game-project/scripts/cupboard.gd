@@ -28,6 +28,7 @@ const VARIANTS := {
 @export var drawer_slot := Vector2(32, 30)
 
 @export var opening_sound: AudioStreamPlayer2D
+@export var opening_sound_start_seconds := 0.0
 
 var is_open := false
 

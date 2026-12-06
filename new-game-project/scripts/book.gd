@@ -78,6 +78,7 @@ var current_ailment_index = -1
 @onready var cure_text = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/CureText
 @onready var left_page_number = $Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout/LeftPageNumber
 @onready var right_page_number = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/RightPageNumber
+@onready var contents_button: Button = $Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout/ContentsButton
 @onready var close_button = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/RightHeader/CloseButton
 @onready var previous_button = $Overlay/BookSpread/PreviousButton
 @onready var next_button = $Overlay/BookSpread/NextButton
@@ -94,6 +95,7 @@ func _ready():
 
 	previous_button.pressed.connect(previous_page)
 	next_button.pressed.connect(next_page)
+	contents_button.pressed.connect(show_index)
 	close_button.pressed.connect(close_book)
 
 	cure_heading.hide()
@@ -149,6 +151,7 @@ func show_index():
 
 	previous_button.disabled = true
 	next_button.disabled = false
+	contents_button.disabled = true
 
 
 func show_ailment(index):
@@ -176,6 +179,7 @@ func show_ailment(index):
 
 	previous_button.disabled = false
 	next_button.disabled = index == sorted_ailments.size() - 1
+	contents_button.disabled = false
 
 
 func previous_page():
@@ -200,7 +204,6 @@ func open_book():
 	if cupboard and cupboard.visible:
 		cupboard.close()
 
-	show_index()
 	overlay.show()
 	get_tree().paused = true
 

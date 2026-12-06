@@ -14,7 +14,13 @@
 [ext_resource type="PackedScene" uid="uid://c8qh4ne2048hx" path="res://book.tscn" id="9_book"]
 [ext_resource type="PackedScene" uid="uid://dtqctuemy54lo" path="res://book_lectern.tscn" id="10_lectern"]
 [ext_resource type="AudioStream" uid="uid://c5jophdjo2i7s" path="res://audio/cupboard opening.mp3" id="11_1u8w0"]
+[ext_resource type="AudioStream" uid="uid://bnxtt0djvm3us" path="res://audio/bush rustle.mp3" id="11_bush_rustle"]
 [ext_resource type="Texture2D" uid="uid://dflh3630rhvyv" path="res://assets/cauldron_refined.png" id="11_cauldron"]
+[ext_resource type="AudioStream" uid="uid://cki110h205el5" path="res://audio/cauldron smoke.mp3" id="11_cauldron_smoke"]
+[ext_resource type="AudioStream" uid="uid://cd24w5pqjxwj4" path="res://audio/cauldron sparkle.mp3" id="11_cauldron_sparkle"]
+[ext_resource type="AudioStream" uid="uid://bp5o4xsqt1ogi" path="res://audio/cobweb opening.mp3" id="11_cobweb_opening"]
+[ext_resource type="AudioStream" uid="uid://bl08jv5f7kuod" path="res://audio/drawer opening.mp3" id="11_drawer_opening"]
+[ext_resource type="AudioStream" uid="uid://7qxwf846nrhs" path="res://audio/well splash.mp3" id="11_well_splash"]
 [ext_resource type="PackedScene" uid="uid://cdjxutj5wm8cw" path="res://stethoscope_table.tscn" id="12_2cqfq"]
 [ext_resource type="Script" uid="uid://divm8452tggru" path="res://scripts/symptom_effects.gd" id="12_symptom_effects"]
 [ext_resource type="PackedScene" path="res://thermometer_table.tscn" id="13_thermometer_table"]
@@ -192,58 +198,111 @@ initial_velocity_min = 30.0
 initial_velocity_max = 55.0
 color = Color(0.9529412, 0.83137256, 0.47843137, 1)
 
-[node name="Cupboard" parent="Actors" unique_id=667304056 instance=ExtResource("7_ycdy4")]
+[node name="SparkleSound" type="AudioStreamPlayer2D" parent="Actors/Cauldron" unique_id=1648223381]
+process_mode = 3
+stream = ExtResource("11_cauldron_sparkle")
+
+[node name="SmokeSound" type="AudioStreamPlayer2D" parent="Actors/Cauldron" unique_id=13762545]
+process_mode = 3
+stream = ExtResource("11_cauldron_smoke")
+
+[node name="Cupboard" parent="Actors" unique_id=667304056 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
 position = Vector2(88, 44)
 physics_material_override = SubResource("PhysicsMaterial_5vw27")
+opening_sound = NodePath("openingSound")
+opening_sound_start_seconds = 0.23
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Actors/Cupboard" unique_id=229987163]
+[node name="openingSound" type="AudioStreamPlayer2D" parent="Actors/Cupboard" unique_id=229987163]
+process_mode = 3
 stream = ExtResource("11_1u8w0")
 
-[node name="Cupboard2" parent="Actors" unique_id=1766143368 instance=ExtResource("7_ycdy4")]
+[node name="Cupboard2" parent="Actors" unique_id=1766143368 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
 position = Vector2(160, 44)
 variant = "dresser"
 cupboard_id = "cupboard_2"
+opening_sound = NodePath("openingSound")
 
-[node name="Cupboard3" parent="Actors" unique_id=2023528564 instance=ExtResource("7_ycdy4")]
+[node name="openingSound" type="AudioStreamPlayer2D" parent="Actors/Cupboard2" unique_id=116099539]
+process_mode = 3
+stream = ExtResource("11_drawer_opening")
+
+[node name="Cupboard3" parent="Actors" unique_id=2023528564 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
 position = Vector2(32, 128)
 variant = "wardrobe"
 cupboard_id = "cupboard_3"
+opening_sound = NodePath("openingSound")
+opening_sound_start_seconds = 0.23
 
-[node name="Cupboard4" parent="Actors" unique_id=73816681 instance=ExtResource("7_ycdy4")]
+[node name="openingSound" type="AudioStreamPlayer2D" parent="Actors/Cupboard3" unique_id=1649893674]
+process_mode = 3
+stream = ExtResource("11_1u8w0")
+
+[node name="Cupboard4" parent="Actors" unique_id=73816681 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
 position = Vector2(198, 252)
 cupboard_id = "cupboard_4"
+opening_sound = NodePath("openingSound")
+opening_sound_start_seconds = 0.23
 
-[node name="Cupboard5" parent="Actors" unique_id=2103474610 instance=ExtResource("7_ycdy4")]
+[node name="openingSound" type="AudioStreamPlayer2D" parent="Actors/Cupboard4" unique_id=1349220699]
+process_mode = 3
+stream = ExtResource("11_1u8w0")
+
+[node name="Cupboard5" parent="Actors" unique_id=2103474610 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
 position = Vector2(391, 240.00002)
 variant = "bush"
 cupboard_id = "bush"
 ingredient_area = "outside"
+opening_sound = NodePath("openingSound")
 
-[node name="Cupboard6" parent="Actors" unique_id=511120284 instance=ExtResource("7_ycdy4")]
+[node name="openingSound" type="AudioStreamPlayer2D" parent="Actors/Cupboard5" unique_id=1436337791]
+process_mode = 3
+stream = ExtResource("11_bush_rustle")
+
+[node name="Cupboard6" parent="Actors" unique_id=511120284 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
 position = Vector2(444.00003, 98)
 variant = "berry_bush"
 cupboard_id = "berry_bush"
 ingredient_area = "outside"
+opening_sound = NodePath("openingSound")
 
-[node name="Cupboard7" parent="Actors" unique_id=1679615271 instance=ExtResource("7_ycdy4")]
+[node name="openingSound" type="AudioStreamPlayer2D" parent="Actors/Cupboard6" unique_id=1057518754]
+process_mode = 3
+stream = ExtResource("11_bush_rustle")
+
+[node name="Cupboard7" parent="Actors" unique_id=1679615271 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
 position = Vector2(364, 35.000015)
 variant = "hedge"
 cupboard_id = "hedge"
 ingredient_area = "outside"
+opening_sound = NodePath("openingSound")
 
-[node name="Cupboard8" parent="Actors" unique_id=992110784 instance=ExtResource("7_ycdy4")]
+[node name="openingSound" type="AudioStreamPlayer2D" parent="Actors/Cupboard7" unique_id=1601648939]
+process_mode = 3
+stream = ExtResource("11_bush_rustle")
+
+[node name="Cupboard8" parent="Actors" unique_id=992110784 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
 position = Vector2(427, 55)
 variant = "well"
 cupboard_id = "well"
 fixed_ingredient = "well_water"
 ingredient_area = "outside"
+opening_sound = NodePath("openingSound")
 
-[node name="Cupboard9" parent="Actors" unique_id=1852522267 instance=ExtResource("7_ycdy4")]
+[node name="openingSound" type="AudioStreamPlayer2D" parent="Actors/Cupboard8" unique_id=1725550983]
+process_mode = 3
+stream = ExtResource("11_well_splash")
+
+[node name="Cupboard9" parent="Actors" unique_id=1852522267 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
 position = Vector2(428, 193)
 variant = "grave"
 cupboard_id = "grave"
 fixed_ingredient = "gravemoss"
 ingredient_area = "outside"
+opening_sound = NodePath("openingSound")
+
+[node name="openingSound" type="AudioStreamPlayer2D" parent="Actors/Cupboard9" unique_id=1558333469]
+process_mode = 3
+stream = ExtResource("11_bush_rustle")
 
 [node name="BookLectern" parent="Actors" unique_id=623972100 instance=ExtResource("10_lectern")]
 position = Vector2(240, 120)
@@ -267,7 +326,7 @@ position = Vector2(280, 66)
 [node name="ThermometerTable" parent="Actors" unique_id=178362457 instance=ExtResource("13_thermometer_table")]
 position = Vector2(220, 66)
 
-[node name="FrozenFlameStand" type="StaticBody2D" parent="Actors" unique_id=118671024]
+[node name="FrozenFlameStand" type="StaticBody2D" parent="Actors" unique_id=118671024 node_paths=PackedStringArray("opening_sound")]
 position = Vector2(38, 182)
 script = ExtResource("15_cupboard")
 cupboard_id = "frozen_flame_stand"
@@ -276,6 +335,11 @@ interaction_name = "candle stand"
 drawer_popup = ExtResource("16_flame_drawer")
 drawer_hitbox = Rect2(-13, -32, 26, 33)
 drawer_slot = Vector2(32, 13)
+opening_sound = NodePath("openingSound")
+
+[node name="openingSound" type="AudioStreamPlayer2D" parent="Actors/FrozenFlameStand" unique_id=36378327]
+process_mode = 3
+stream = ExtResource("11_drawer_opening")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Actors/FrozenFlameStand" unique_id=894962729]
 process_mode = 3
@@ -289,7 +353,7 @@ offset = Vector2(0, -16)
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_frozen_flame_stand")
 
-[node name="SpiderWeb" type="StaticBody2D" parent="Actors" unique_id=212328763]
+[node name="SpiderWeb" type="StaticBody2D" parent="Actors" unique_id=212328763 node_paths=PackedStringArray("opening_sound")]
 position = Vector2(16, 218)
 script = ExtResource("15_cupboard")
 cupboard_id = "spider_web"
@@ -298,6 +362,11 @@ interaction_name = "spider web"
 drawer_popup = ExtResource("18_spider_web_popup")
 drawer_hitbox = Rect2(1, -27, 30, 27)
 drawer_slot = Vector2(24, 24)
+opening_sound = NodePath("openingSound")
+
+[node name="openingSound" type="AudioStreamPlayer2D" parent="Actors/SpiderWeb" unique_id=804088344]
+process_mode = 3
+stream = ExtResource("11_cobweb_opening")
 
 [node name="Sprite2D" type="Sprite2D" parent="Actors/SpiderWeb" unique_id=1239559659]
 texture_filter = 1

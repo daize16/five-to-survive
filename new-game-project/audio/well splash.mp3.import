@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://7qxwf846nrhs"
+path="res://.godot/imported/well splash.mp3-0ff81df2386745bf9e43b56df7a3a9a7.mp3str"
+
+[deps]
+
+source_file="res://audio/well splash.mp3"
+dest_files=["res://.godot/imported/well splash.mp3-0ff81df2386745bf9e43b56df7a3a9a7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

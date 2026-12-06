@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cd24w5pqjxwj4"
+path="res://.godot/imported/cauldron sparkle.mp3-eb07252b72630e32d11e98bf13c9645b.mp3str"
+
+[deps]
+
+source_file="res://audio/cauldron sparkle.mp3"
+dest_files=["res://.godot/imported/cauldron sparkle.mp3-eb07252b72630e32d11e98bf13c9645b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
