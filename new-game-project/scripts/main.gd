@@ -17,6 +17,8 @@ func _ready() -> void:
 	for c: Cupboard in get_tree().get_nodes_in_group("cupboards"):
 		c.opened.connect(_on_cupboard_opened)
 	$Actors/BookLectern.clicked.connect(_on_book_clicked)
+	# handle ingredient clicks reported by the cupboard popup
+	popup.ingredient_selected.connect(_on_ingredient_selected)
 	start_game()
 
 func start_game() -> void:
@@ -28,7 +30,7 @@ func start_game() -> void:
 				break
 
 	print("Illness: ", current_illness["name"])
-	GameState.new_run(get_tree().get_nodes_in_group("cupboards"))	
+	GameState.new_run(get_tree().get_nodes_in_group("cupboards"), _get_minigame_paths())
 	start_symptoms(current_illness["symptoms"])
 	added_ingredients.clear()
 	run_state = "playing"
@@ -65,44 +67,79 @@ func _on_cupboard_opened(cupboard: Cupboard) -> void:
 	if not _can_interact(cupboard.global_position, location_name):
 		return
 
-	if cupboard.is_open:
-		popup.open_for(cupboard)
+	# the thermometer and stethoscope still start their tests directly.
+	if cupboard.minigame_scene != null:
+		await _play_minigame(cupboard.minigame_scene)
 		return
 
-	var minigame_scene := cupboard.minigame_scene
-	if minigame_scene == null and cupboard.drawer_popup == null:
-		var paths := _get_minigame_paths()
-		if not paths.is_empty():
-			minigame_scene = load(paths.pick_random())
-
-	if minigame_scene == null:
+	# show the ingredients as soon as the cupboard is opened
+	if not cupboard.is_open:
 		cupboard.mark_open()
-		popup.open_for(cupboard)
+	popup.open_for(cupboard)
+
+
+func _on_ingredient_selected(cupboard: Cupboard, ingredient_id: String) -> void:
+	if run_state != "playing" or _minigame_active:
 		return
 
+	# check the player's hand before starting a minigame
+	if GameState.held_item != "":
+		popup.name_label.text = "Your hands are full."
+		return
+
+	# well water and spider silk items skip the minigame and go straight to pickup
+	if ingredient_id not in GameState.FREE_PICKUPS:
+		# read the assignment saved at the start of the run
+		var game_path: String = GameState.ingredient_minigames.get(ingredient_id, "")
+		if game_path == "":
+			push_error("Missing minigame for " + ingredient_id)
+			return
+
+		# hide the popup while keeping the world paused
+		popup.hide()
+		var won := await _play_minigame(load(game_path))
+
+		# the main timer can expire while the minigame is open
+		if run_state != "playing":
+			return
+
+		# esc or a loss puts you back in the cupboard, the ingredient is
+		# still there so clicking it again looks up the same minigame
+		if not won:
+			popup.open_for(cupboard)
+			return
+
+	# minigame win or a free pickup moves the ingredient into the player's hand
+	if GameState.take_item(cupboard.cupboard_id, ingredient_id):
+		popup.close()
+	else:
+		popup.open_for(cupboard)
+
+
+func _play_minigame(scene: PackedScene) -> bool:
+	# a cupboard popup already pauses the world. A testing station doesn't.
+	var was_paused := get_tree().paused
 	_minigame_active = true
-	var mg = minigame_scene.instantiate()
+
+	# minigame above the world and let it run while paused
 	var layer := CanvasLayer.new()
 	layer.layer = 15
 	layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(layer)
-	layer.add_child(mg)
-	get_tree().paused = true
 
-	var success: bool = await mg.finished
+	var game := scene.instantiate() as Minigame
+	get_tree().paused = true
+	layer.add_child(game)
+
+	# minigame sends true for a win and false for a loss or esc
+	var won: bool = await game.finished
 	layer.queue_free()
 	_minigame_active = false
 
-	# The run may have ended while the minigame was open
-	if run_state != "playing":
-		return
-	get_tree().paused = false
+	if run_state == "playing":
+		get_tree().paused = was_paused
+	return won
 
-	if success:
-		cupboard.mark_open()
-		popup.open_for(cupboard)
-	else:
-		$HUD.flash("You failed. Try again")
 
 # ---------- Input / cauldron ----------
 

@@ -1,55 +1,94 @@
 extends Node
 
-signal held_changed(id: String)
+signal held_changed(ingredient_id: String)
 
 const MAX_SLOTS := 3
 const INTERACT_DISTANCE := 36.0
 
-
+#shuffled in inside locations
 const INSIDE_INGREDIENTS := [
 	"bat_wings", "beeswax", "eye_of_newt", "widows_tears",
 	"shattered_mirror", "crushed_beetles"
 ]
 
+#shuffled in outside locations
 const OUTSIDE_INGREDIENTS := [
 	"frog_legs", "raven_feather", "belladonna_berries",
 	"mushrooms", "glow_worms", "ghost_orchid"
 ]
 
+#no minigame for these ones
+const FREE_PICKUPS := ["well_water", "spider_silk"]
+
+#grave moss is assigned a set location, but isn't a free pickup!
+
 var contents := {}
 var held_item := ""
+
+#tracking whether player has temperature symptoms
 var lowtemp: bool = false
 var hightemp: bool = false
+#tracking whether player has racing heart symptom
 var racingHeart: bool = false
 
+#assigning a minigame to each ingredient at the start of a playthrough
+var ingredient_minigames: Dictionary[String, String] = {}
 
-func new_run(locations: Array) -> void:
-	#minigame test kit data. Don't change their names unless u go follow through the name changes in heartbeat.gd and temperature.gd
+
+func new_run(locations: Array, minigame_paths: Array[String]) -> void:
 	lowtemp = false
 	hightemp = false
 	racingHeart = false
-
+	
+	#reset ingredients, assingments and held item from previous runs
 	contents.clear()
+	ingredient_minigames.clear()
 	held_item = ""
 	held_changed.emit("")
-
-	var inside := []
-	var outside := []
-
+	
+	var random_locations := []
 	for location in locations:
-		var id: String = location.cupboard_id
+		var cupboard_id: String = location.cupboard_id
+		contents[cupboard_id] = []
+			
+		# the thermometer and stethoscope tables have their own tests, leave ingredients lists empty
+		if location.minigame_scene != null:
+			continue 
 
+		# the well, web, flame stand and grave have fixed ingredients
 		if location.fixed_ingredient != "":
-			contents[id] = [location.fixed_ingredient]
+			contents[cupboard_id].append(location.fixed_ingredient)
 		else:
-			contents[id] = []
-			if location.ingredient_area == "outside":
-				outside.append(location)
-			else:
-				inside.append(location)
+			random_locations.append(location)
 
-	fill_locations(INSIDE_INGREDIENTS, inside)
-	fill_locations(OUTSIDE_INGREDIENTS, outside)
+	fill_locations(INSIDE_INGREDIENTS + OUTSIDE_INGREDIENTS, random_locations)
+	assign_minigames(minigame_paths)
+
+#assigning an individual minigame to an individual ingredient at start of a playthrough
+func assign_minigames(minigame_paths: Array[String]) -> void:
+	var ingredient_ids: Array[String] = []
+	for items in contents.values():
+		for ingredient_id: String in items:
+			if ingredient_id not in FREE_PICKUPS:
+				ingredient_ids.append(ingredient_id)
+
+	var games := minigame_paths.duplicate()
+	if games.is_empty() or games.size() > ingredient_ids.size():
+		push_error("can't assign every minigame to an ingredient")
+		#this won't happen with current hardcoded stuff but in case for future edits !!
+		return
+
+	ingredient_ids.shuffle()
+	games.shuffle()
+
+	# pair the shuffled games with the first ingredients, one game each
+	for index in range(games.size()):
+		ingredient_minigames[ingredient_ids[index]] = games[index]
+
+	# pick a random game for each ingredient left over, repeats are allowed
+	for index in range(games.size(), ingredient_ids.size()):
+		var game_index := randi_range(0, games.size() - 1)
+		ingredient_minigames[ingredient_ids[index]] = games[game_index]
 
 
 func fill_locations(ingredient_ids: Array, locations: Array) -> void:
@@ -66,6 +105,7 @@ func fill_locations(ingredient_ids: Array, locations: Array) -> void:
 		contents[slots[i]].append(ingredients[i])
 
 
+#slots for items to go in
 func make_slot_list(locations: Array) -> Array:
 	var slots := []
 
@@ -82,16 +122,18 @@ func player_is_near(location: Vector2) -> bool:
 	return player != null and player.global_position.distance_to(location) <= INTERACT_DISTANCE
 
 
-func take_item(container_id: String, item_id: String) -> bool:
-	if held_item != "":
+func take_item(cupboard_id: String, ingredient_id: String) -> bool:
+	# the player can hold one item and it must still be here
+	if held_item != "" or not contents.get(cupboard_id, []).has(ingredient_id):
 		return false
 
-	contents[container_id].erase(item_id)
-	held_item = item_id
-	held_changed.emit(item_id)
+	#move the ingredient from the cupboard to players hand
+	contents[cupboard_id].erase(ingredient_id)
+	held_item = ingredient_id
+	held_changed.emit(ingredient_id)
 	return true
 
-
+#when the player add an item to the cauldron
 func use_held_item() -> String:
 	var item := held_item
 	held_item = ""

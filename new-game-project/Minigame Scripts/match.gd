@@ -7,6 +7,7 @@ extends Minigame
 var checkingSame = false;
 var curMatch;
 var count: int = 0;
+var showing_wrong_pair := false
 
 # Called when the node enters the scene tree for the first time.
 func _start() -> void:
@@ -23,6 +24,9 @@ func _start() -> void:
 
 
 func checkMatch(newMatch):
+	if _done or showing_wrong_pair or newMatch.disabled:
+		return
+
 	if checkingSame == false:
 		curMatch = newMatch
 		curMatch.modulate = Color(1.4, 1.4, 1.4)
@@ -36,25 +40,26 @@ func checkMatch(newMatch):
 		var newImageID = newMatch.get_meta("image_id")
 		if curImageID == newImageID:
 			playClickSound()
-			curMatch.modulate = 0
-			newMatch.modulate = 0
+			curMatch.modulate = Color.TRANSPARENT
+			newMatch.modulate = Color.TRANSPARENT
 			curMatch.set_meta("matched", true)
 			newMatch.set_meta("matched", true)
 			curMatch.disabled = true
 			newMatch.disabled = true
 			count += 1
 		else:
+			# Wait for this pair to reset before accepting another click.
+			showing_wrong_pair = true
 			playIncorrectSound()
 			$Label.text = "Wrong!"
 			newMatch.disabled = true
 			curMatch.disabled = true
-			get_tree().paused = true
 			await get_tree().create_timer(1).timeout
-			get_tree().paused = false
 			newMatch.disabled = false
 			curMatch.disabled = false
 			$Label.text = ""
 			curMatch.modulate = Color(1, 1, 1)
+			showing_wrong_pair = false
 		if count == 8:
 			$Label.text = "Won"
 			win()

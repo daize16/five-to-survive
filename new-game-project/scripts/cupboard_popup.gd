@@ -1,4 +1,6 @@
 extends CanvasLayer
+# tell Main which ingredient was clicked and where it is
+signal ingredient_selected(cupboard: Cupboard, ingredient_id: String)
 
 const SCALE := 2                         # popup art and ingredients are shown at x2
 const POPUP_ART := "res://assets/cupboards/cupboard_%s_popup.png"
@@ -56,29 +58,27 @@ func _rebuild() -> void:
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	# Place this cupboard's ingredients into its shelf slots
-	var ids: Array = GameState.contents[_cupboard.cupboard_id]
+	var ingredient_ids: Array = GameState.contents[_cupboard.cupboard_id]
 	var slots := _cupboard.ingredient_slots()
 
-	for i in mini(ids.size(), slots.size()):
-		var id: String = ids[i]
+	for i in mini(ingredient_ids.size(), slots.size()):
+		var ingredient_id: String = ingredient_ids[i]
 		var btn := TextureButton.new()
-		btn.texture_normal = IngredientDB.get_texture(id)
+		btn.texture_normal = IngredientDB.get_texture(ingredient_id)
 		btn.ignore_texture_size = true
 		btn.stretch_mode = TextureButton.STRETCH_SCALE
 		btn.custom_minimum_size = Vector2(16, 16) * SCALE
 		btn.size = Vector2(16, 16) * SCALE
 		btn.position = slots[i] * SCALE
-		btn.pressed.connect(_on_item_pressed.bind(id))
+		btn.pressed.connect(_on_item_pressed.bind(ingredient_id))
 		btn.mouse_entered.connect(func():
 			btn.modulate = Color(1.3, 1.3, 1.3)
-			name_label.text = IngredientDB.display_name(id))
+			name_label.text = IngredientDB.display_name(ingredient_id))
 		btn.mouse_exited.connect(func():
 			btn.modulate = Color.WHITE
 			name_label.text = "")
 		stage.add_child(btn)
 
-func _on_item_pressed(id: String) -> void:
-	if GameState.take_item(_cupboard.cupboard_id, id):
-		close()
-	else:
-		name_label.text = "Your hands are full."
+
+func _on_item_pressed(ingredient_id: String) -> void:
+	ingredient_selected.emit(_cupboard, ingredient_id)

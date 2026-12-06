@@ -1,5 +1,7 @@
 extends Minigame
 
+const TAP_WINDOW_MS := 350
+
 var racingHeart: bool
 
 @onready var countDown = $CountDownLabel
@@ -12,7 +14,7 @@ var beatSpeed: float
 var playing: bool
 var taps: int
 var totalBeats: int
-var canTap: bool
+var tap_deadline_ms := 0
 
 
 func _start() -> void:
@@ -37,7 +39,7 @@ func startGame():
 	playing = false
 	taps = 0
 	totalBeats = 0
-	canTap = false
+	tap_deadline_ms = 0
 
 	var message = ["3", "2", "1", "GO!"]
 	
@@ -52,6 +54,7 @@ func startGame():
 	countDown.text = ""
 	
 	var gameTimer = get_tree().create_timer(10)
+	subTitle.text = "Space or left click on each flash"
 	playing = true
 	playingGame()
 	await gameTimer.timeout
@@ -90,9 +93,12 @@ func heartBeats():
 
 func _input(event: InputEvent):
 	super._input(event)
-	if event.is_action_pressed("heartBeatTap") and not event.is_echo() and canTap and playing:
+	if _done or not playing or tap_deadline_ms == 0:
+		return
+
+	if event.is_action_pressed("heartBeatTap") and not event.is_echo() and Time.get_ticks_msec() <= tap_deadline_ms:
 		taps += 1
-		canTap = false
+		tap_deadline_ms = 0
 	
 func playingGame():
 	while playing:
@@ -101,9 +107,9 @@ func playingGame():
 			break
 		
 		totalBeats += 1
-		canTap = true
+		# Keep accepting a tap briefly after the heart returns to normal size.
+		tap_deadline_ms = Time.get_ticks_msec() + TAP_WINDOW_MS
 		await heartBeats()
-		canTap = false
 	
 func calculateAccuracy():
 	if totalBeats == 0:

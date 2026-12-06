@@ -2,6 +2,7 @@ extends Minigame
 var numArray: Array = ["1","2","3","4","5","6","7","8","9","10"]
 var count: int = 1
 var buttons: Array
+var resetting_buttons := false
 @onready var winLabel = $Label
 @onready var buttonPress = $ButtonPress
 @onready var incorrectInput = $IncorrectInput
@@ -15,12 +16,17 @@ func _start() -> void:
 
 
 func check_button(curButton):
+	if _done or resetting_buttons or curButton.disabled:
+		return
+
 	playButtonSound()
 	if curButton.text == str(count):
 		count += 1
 		curButton.modulate = Color(0.0, 0.57, 0.121, 1.0)
 		curButton.disabled = true
 	else:
+		# Ignore clicks until the wrong answer has been shown and the board resets.
+		resetting_buttons = true
 		count = 1
 		playIncorrectSound()
 		curButton.modulate = Color(0.841, 0.0, 0.0, 1.0)
@@ -28,8 +34,8 @@ func check_button(curButton):
 		for button in buttons:
 			button.modulate = Color.WHITE
 			button.disabled = false
-		count = 1
-		
+		resetting_buttons = false
+
 	if count == 11:
 		winLabel.text = "Won!"
 		win()
