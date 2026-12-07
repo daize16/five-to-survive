@@ -23,7 +23,7 @@ var chosen_word
 var chosen_morse
 var playing = true
 
-# Called when the node enters the scene tree for the first time.
+
 func _start() -> void:
 	chosen_word = MORSE_WORDS.keys().pick_random()
 	chosen_morse = MORSE_WORDS[chosen_word]

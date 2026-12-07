@@ -1,32 +1,37 @@
 extends Minigame
+
+# Initialise global variables
 var numArray: Array = ["1","2","3","4","5","6","7","8","9","10"]
 var count: int = 1
 var buttons: Array
-var resetting_buttons := false
+
+# Loads nodes from the scene
 @onready var winLabel = $Label
 @onready var buttonPress = $ButtonPress
 @onready var incorrectInput = $IncorrectInput
 
-# Called when the node enters the scene tree for the first time.
+# Shuffles the order of the buttons
 func _start() -> void:
 	buttons = $GridContainer.get_children()
 	numArray.shuffle()
 	for x in range(0, buttons.size()):
 		buttons[x].text = numArray[x]
 
-
+# Checks the players input order is correct
 func check_button(curButton):
-	if _done or resetting_buttons or curButton.disabled:
+	# Ensures the function won't run if already completed
+	if _done or curButton.disabled:
 		return
 
 	playButtonSound()
+	
 	if curButton.text == str(count):
+		# Increases the next number to be clicked
 		count += 1
 		curButton.modulate = Color(0.0, 0.57, 0.121, 1.0)
 		curButton.disabled = true
 	else:
-		# Ignore clicks until the wrong answer has been shown and the board resets.
-		resetting_buttons = true
+		# Resets the board
 		count = 1
 		playIncorrectSound()
 		curButton.modulate = Color(0.841, 0.0, 0.0, 1.0)
@@ -34,48 +39,59 @@ func check_button(curButton):
 		for button in buttons:
 			button.modulate = Color.WHITE
 			button.disabled = false
-		resetting_buttons = false
-
 	if count == 11:
+		# Runs the win condition
 		winLabel.text = "Won!"
 		win()
 
+# Plays button press sound for clicking on a button
 func playButtonSound():
 	buttonPress.play(0.75)
 	await get_tree().create_timer(0.3).timeout
 	buttonPress.stop()
 
+# Plays negative sound for clicking the wrong button
 func playIncorrectSound():
 	incorrectInput.play()
 	await get_tree().create_timer(0.3).timeout
 	incorrectInput.stop()
 
+# Run when button 1 is pressed
 func _on_button_1_pressed() -> void:
 	check_button(buttons[0])
 
+# Run when button 2 is pressed
 func _on_button_2_pressed() -> void:
 	check_button(buttons[1])
 
+# Run when button 3 is pressed
 func _on_button_3_pressed() -> void:
 	check_button(buttons[2])
 
+# Run when button 4 is pressed
 func _on_button_4_pressed() -> void:
 	check_button(buttons[3])
 
+# Run when button 5 is pressed
 func _on_button_5_pressed() -> void:
 	check_button(buttons[4])
 
+# Run when button 6 is pressed
 func _on_button_6_pressed() -> void:
 	check_button(buttons[5])
 
+# Run when button 7 is pressed
 func _on_button_7_pressed() -> void:
 	check_button(buttons[6])
 
+# Run when button 8 is pressed
 func _on_button_8_pressed() -> void:
 	check_button(buttons[7])
 
+# Run when button 9 is pressed
 func _on_button_9_pressed() -> void:
 	check_button(buttons[8])
 
+# Run when button 10 is pressed
 func _on_button_10_pressed() -> void:
 	check_button(buttons[9])

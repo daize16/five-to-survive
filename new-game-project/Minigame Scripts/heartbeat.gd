@@ -1,23 +1,24 @@
 extends Minigame
 
+#Initialise global variables
 const TAP_WINDOW_MS := 350
-
+var beatSpeed: float
+var playing: bool
+var taps: int
+var totalBeats: int
+var tap_deadline_ms := 0
 var racingHeart: bool
 
+# Loads nodes from the scene
 @onready var countDown = $CountDownLabel
 @onready var title = $Title
 @onready var heart = $Heart
 @onready var subTitle = $SubTitle
 @onready var heartBeatSound = $HeartBeatSound
 
-var beatSpeed: float
-var playing: bool
-var taps: int
-var totalBeats: int
-var tap_deadline_ms := 0
-
-
+# Picks the heart rate and runs a couple beats to show the beat
 func _start() -> void:
+	subTitle.text = "Space or left click on each flash"
 	await get_tree().create_timer(2).timeout
 	racingHeart = GameState.racingHeart
 	
@@ -26,15 +27,14 @@ func _start() -> void:
 		beatSpeed = randf_range(0.3,0.5)
 	else:
 		beatSpeed = randf_range(0.5,1)
-
 	
 	for x in range(3):
 		await get_tree().create_timer(beatSpeed - 0.15).timeout
 		await heartBeats()
 		
 	startGame()
-	
 
+# Runs the game 
 func startGame():
 	playing = false
 	taps = 0
@@ -46,6 +46,7 @@ func startGame():
 	if racingHeart:
 		message = ["3", "3", "2", "2", "1", "1", "GO!", "GO!"]
 	
+	# Counts down to the player joining in
 	for x in range(message.size()):
 		await get_tree().create_timer(beatSpeed - 0.15).timeout
 		countDown.text = message[x]
@@ -53,8 +54,8 @@ func startGame():
 		
 	countDown.text = ""
 	
+	# Start taking in user input
 	var gameTimer = get_tree().create_timer(10)
-	subTitle.text = "Space or left click on each flash"
 	playing = true
 	playingGame()
 	await gameTimer.timeout
@@ -62,10 +63,15 @@ func startGame():
 	
 	await get_tree().create_timer(1).timeout
 	
+	# Calculate accuracy
 	var accuracy = round(calculateAccuracy())
 	var passmark = 80
+	
+	# If heart is racing, be more lenient with the pass rate
 	if racingHeart:
 		passmark = 70
+	
+	# Checks if the player has passed
 	if accuracy >= passmark:
 		countDown.text = "Passed with an accuracy of " + str(accuracy) + "%!"
 		if racingHeart:
@@ -80,26 +86,28 @@ func startGame():
 		title.text = "TAP TO THE BEAT!"
 		startGame()
 
-
+# Changes the appearance of the heart and plays the beat sound
 func heartBeats():
 	heartBeatSound.play(0.15)
 	heart.texture = preload("res://Minigame Assets/heartbeat/heart_beat.png")
 	heart.scale = Vector2(1.1,1.1)
 	
 	await get_tree().create_timer(0.2).timeout
-	#heartBeatSound.stop()
 	heart.scale = Vector2(1,1)
 	heart.texture = preload("res://Minigame Assets/heartbeat/heart_normal.png")
 
+# Checks whether the player has tapped within the allowed time window
 func _input(event: InputEvent):
 	super._input(event)
 	if _done or not playing or tap_deadline_ms == 0:
 		return
-
+	
+	# Registers a tap if the correct input is pressed within the time window
 	if event.is_action_pressed("heartBeatTap") and not event.is_echo() and Time.get_ticks_msec() <= tap_deadline_ms:
 		taps += 1
 		tap_deadline_ms = 0
-	
+
+# Repeatedly plays the heartbeat and records the total number of beats
 func playingGame():
 	while playing:
 		await get_tree().create_timer(beatSpeed - 0.15).timeout
@@ -110,7 +118,8 @@ func playingGame():
 		# Keep accepting a tap briefly after the heart returns to normal size.
 		tap_deadline_ms = Time.get_ticks_msec() + TAP_WINDOW_MS
 		await heartBeats()
-	
+
+# Calculates the percentage of beats the player tapped correctly
 func calculateAccuracy():
 	if totalBeats == 0:
 		return 0.0
