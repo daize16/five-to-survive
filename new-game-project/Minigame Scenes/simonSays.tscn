@@ -1,6 +1,8 @@
-[gd_scene format=3 uid="uid://dh62w7sg7ihv8"]
+[gd_scene format=3 uid="uid://dh6vgo0j2n83f"]
 
 [ext_resource type="Script" uid="uid://dn3idgvh67w5" path="res://Minigame Scripts/simon_says.gd" id="1_6r1ve"]
+[ext_resource type="AudioStream" uid="uid://ffjli5ct3iqr" path="res://audio/minigames/beep.mp3" id="2_gg7qe"]
+[ext_resource type="AudioStream" uid="uid://dxe1v3k3g3a04" path="res://audio/minigames/incorrect.mp3" id="3_b705e"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u2lx4"]
 bg_color = Color(0, 0.85490197, 0, 1)
@@ -11,6 +13,9 @@ bg_color = Color(0, 0.8235294, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mlvku"]
 bg_color = Color(5.6072327e-06, 0.717118, 9.62615e-07, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gg7qe"]
+bg_color = Color(0, 0.85490197, 0, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rlqnw"]
 bg_color = Color(0.14509805, 0.7529412, 1, 1)
 
@@ -19,6 +24,9 @@ bg_color = Color(0.14509805, 0.7529412, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gtvgo"]
 bg_color = Color(0.14509805, 0.6666667, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b705e"]
+bg_color = Color(0.14509805, 0.7529412, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ibhb8"]
 bg_color = Color(0.7773591, 0.77735925, 3.85046e-07, 1)
@@ -29,6 +37,9 @@ bg_color = Color(0.7764706, 0.7764706, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ne2k0"]
 bg_color = Color(0.83600616, 0.83600646, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_63ywo"]
+bg_color = Color(0.7764706, 0.7764706, 0, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8elal"]
 bg_color = Color(1, 0.24250314, 0.21164179, 1)
 
@@ -37,6 +48,9 @@ bg_color = Color(1, 0.24313726, 0.21176471, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j2lgw"]
 bg_color = Color(0.92301977, 0, 0.069277935, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nrwl2"]
+bg_color = Color(1, 0.24313726, 0.21176471, 1)
 
 [node name="Control" type="Control" unique_id=1873804474]
 custom_minimum_size = Vector2(480, 270)
@@ -68,6 +82,7 @@ size_flags_vertical = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_u2lx4")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_esoi6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mlvku")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_gg7qe")
 
 [node name="Button2" type="Button" parent="GridContainer" unique_id=189018262]
 layout_mode = 2
@@ -76,6 +91,7 @@ size_flags_vertical = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_rlqnw")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_cwjit")
 theme_override_styles/hover = SubResource("StyleBoxFlat_gtvgo")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_b705e")
 
 [node name="Button3" type="Button" parent="GridContainer" unique_id=1261206864]
 layout_mode = 2
@@ -84,6 +100,7 @@ size_flags_vertical = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_ibhb8")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_dn4wy")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ne2k0")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_63ywo")
 
 [node name="Button4" type="Button" parent="GridContainer" unique_id=1402826600]
 layout_mode = 2
@@ -92,25 +109,43 @@ size_flags_vertical = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_8elal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4wca2")
 theme_override_styles/hover = SubResource("StyleBoxFlat_j2lgw")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nrwl2")
 
-[node name="Label" type="Label" parent="." unique_id=1145005981]
+[node name="FeedbackLabel" type="Label" parent="." unique_id=1134122677]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 204.0
+offset_top = 190.0
+offset_right = 279.0
+offset_bottom = 213.0
+horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="." unique_id=1820085477]
+[node name="Instructions" type="Label" parent="." unique_id=227915146]
 layout_mode = 0
-offset_left = 200.0
-offset_top = 1.0
-offset_right = 240.0
-offset_bottom = 24.0
+offset_left = 179.0
+offset_top = 58.0
+offset_right = 305.0
+offset_bottom = 75.0
+text = "Copy the pattern!"
 
-[node name="Label3" type="Label" parent="." unique_id=1134122677]
-layout_mode = 0
-offset_left = 95.0
-offset_top = 171.0
-offset_right = 135.0
-offset_bottom = 194.0
+[node name="GreenBeep" type="AudioStreamPlayer" parent="." unique_id=45866800]
+stream = ExtResource("2_gg7qe")
+volume_db = 0.825
+pitch_scale = 0.8
+
+[node name="BlueBeep" type="AudioStreamPlayer" parent="." unique_id=3654534]
+stream = ExtResource("2_gg7qe")
+
+[node name="YellowBeep" type="AudioStreamPlayer" parent="." unique_id=28077905]
+stream = ExtResource("2_gg7qe")
+pitch_scale = 1.2
+
+[node name="RedBeep" type="AudioStreamPlayer" parent="." unique_id=519698643]
+stream = ExtResource("2_gg7qe")
+pitch_scale = 1.4
+
+[node name="IncorrectInput" type="AudioStreamPlayer" parent="." unique_id=449311777]
+stream = ExtResource("3_b705e")
+volume_db = 15.0
 
 [connection signal="pressed" from="GridContainer/Button1" to="." method="_on_button_1_pressed"]
 [connection signal="pressed" from="GridContainer/Button2" to="." method="_on_button_2_pressed"]

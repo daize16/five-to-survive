@@ -191,6 +191,7 @@ stream = ExtResource("10_vdkyq")
 
 [node name="IncorrectInput" type="AudioStreamPlayer" parent="." unique_id=1794027711]
 stream = ExtResource("11_prces")
+volume_db = 10.0
 
 [connection signal="pressed" from="GridContainer/Button1" to="." method="_on_button_1_pressed"]
 [connection signal="pressed" from="GridContainer/Button2" to="." method="_on_button_2_pressed"]

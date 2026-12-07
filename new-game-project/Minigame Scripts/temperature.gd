@@ -2,6 +2,9 @@ extends Minigame
 
 @onready var thermometer = $Node2D/AnimatedSprite2D
 @onready var winLabel = $WinLabel
+@onready var label = $Label
+@onready var incorrectInput = $IncorrectInput
+
 var hightemp: bool
 var lowtemp: bool
 
@@ -59,8 +62,13 @@ func checkAnswer(button):
 		return
 	if button.text == str(target_temperature) + "°C":
 		winLabel.text = "Correct"
+		if lowtemp:
+			label.text = "You have a low temperature!"
+		elif hightemp:
+			label.text = "You have a high temperature!"
 		win(1.0)
 	else:
+		playIncorrectSound()
 		var buttons = $GridContainer.get_children()
 		for option in buttons:
 			option.disabled = true
@@ -91,3 +99,8 @@ func _on_button_3_pressed() -> void:
 
 func _on_button_4_pressed() -> void:
 	checkAnswer($GridContainer/Button4)
+	
+func playIncorrectSound():
+	incorrectInput.play()
+	await get_tree().create_timer(0.3).timeout
+	incorrectInput.stop()

@@ -79,13 +79,13 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("8_li2au")
 }, {
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("9_ysu85")
 }, {
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("10_l1lj0")
 }],
 "loop": 1,
@@ -93,13 +93,13 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("11_uwm61")
 }, {
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("12_r657q")
 }, {
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("13_se4sa")
 }],
 "loop": 1,
@@ -124,8 +124,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0m5fb"]
-radius = 7.142853
-height = 27.714287
+radius = 8.0
+height = 28.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2v24g"]
 radius = 4.0
@@ -158,14 +158,22 @@ tile_set = SubResource("TileSet_dj01w")
 position = Vector2(87, 39)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("4_7cc2s")
-metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MazeGame/Player" unique_id=895884355]
 sprite_frames = SubResource("SpriteFrames_gx0ov")
-animation = &"fly_up_right"
+animation = &"fly_up_left"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MazeGame/Player" unique_id=1403571208]
-position = Vector2(-2.1457672e-06, 1.4285709)
+[node name="WalkCollision" type="CollisionShape2D" parent="MazeGame/Player" unique_id=1403571208]
+position = Vector2(-2.1457672e-06, -2.861023e-06)
+shape = SubResource("CapsuleShape2D_0m5fb")
+
+[node name="FlyCollision" type="CollisionShape2D" parent="MazeGame/Player" unique_id=25985976]
+visible = false
+shape = SubResource("CapsuleShape2D_0m5fb")
+
+[node name="FallCollision" type="CollisionShape2D" parent="MazeGame/Player" unique_id=728608703]
+visible = false
+position = Vector2(0, -2)
 shape = SubResource("CapsuleShape2D_0m5fb")
 
 [node name="Goal" type="Area2D" parent="." unique_id=1219531513 node_paths=PackedStringArray("player")]
