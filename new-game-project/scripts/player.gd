@@ -6,18 +6,23 @@ var controls_reversed := false
 var screen_size: Vector2
 var facing := "right"
 
+#walks slower in pond
+@export var pond_area: Area2D
+
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
-# Footsteps change where the floorboards meet the grass.
+# footsteps change where the floorboards meet the grass
 @export var garden_start_x := 336.0
 @export_range(0.05, 1.0, 0.01) var footstep_fade_seconds := 0.16
 
 @onready var wood_steps: AudioStreamPlayer2D = $WoodSteps
 @onready var grass_steps: AudioStreamPlayer2D = $GrassSteps
+@onready var pond_steps: AudioStreamPlayer2D = $PondSteps
 
-# Save the volumes you set in the Inspector before fading either sound.
+#fading footsteps volume
 @onready var wood_volume := wood_steps.volume_linear
 @onready var grass_volume := grass_steps.volume_linear
+@onready var pond_volume := pond_steps.volume_linear
 
 func _ready() -> void:
 	add_to_group("player")
@@ -43,7 +48,9 @@ func _physics_process(delta: float) -> void:
 	else:
 		sprite.stop()
 
-	velocity = direction * speed * symptom_speed_multiplier
+	var on_pond := pond_area != null and pond_area.overlaps_body(self)
+	var terrain_multiplier := 0.3 if on_pond else 1.0
+	velocity = direction * speed * symptom_speed_multiplier * terrain_multiplier
 	move_and_slide()
 
 	position = position.clamp(Vector2.ZERO, screen_size)
@@ -55,14 +62,15 @@ func _physics_process(delta: float) -> void:
 		or Input.is_action_pressed("walk_up")
 		or Input.is_action_pressed("walk_down")
 	)
-	update_footsteps(movement_held, delta)
+	update_footsteps(movement_held, delta, on_pond)
 
 
-func update_footsteps(movement_held: bool, delta: float) -> void:
+func update_footsteps(movement_held: bool, delta: float, on_pond := false) -> void:
 	#the grass starts at x=336, different sounds for walking on floorboards vs grass
 	var on_grass := global_position.x >= garden_start_x
 	update_step_loop(wood_steps, movement_held and not on_grass, wood_volume, 0.0, delta)
 	update_step_loop(grass_steps, movement_held and on_grass, grass_volume, 0.0, delta)
+	update_step_loop(pond_steps, movement_held and on_pond, pond_volume, 0.0, delta)
 
 
 func update_step_loop(

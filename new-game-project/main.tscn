@@ -118,6 +118,10 @@ texture = ExtResource("5_ycdy4")
 [sub_resource type="TileSet" id="TileSet_es0g0"]
 sources/0 = SubResource("TileSetAtlasSource_yaehf")
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wklia"]
+radius = 6.0
+height = 34.0
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5vw27"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_furniture_blocker"]
@@ -244,11 +248,18 @@ flip_v = true
 position = Vector2(376, 132)
 texture = ExtResource("30_muddy_pond")
 
+[node name="Area2D" type="Area2D" parent="Decor/RoomProps/MuddyPond" unique_id=639293709]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Decor/RoomProps/MuddyPond/Area2D" unique_id=623274141]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_wklia")
+
 [node name="Actors" type="Node2D" parent="." unique_id=959501139]
 y_sort_enabled = true
 
-[node name="Player" parent="Actors" unique_id=421666099 instance=ExtResource("6_dg77c")]
+[node name="Player" parent="Actors" unique_id=421666099 node_paths=PackedStringArray("pond_area") instance=ExtResource("6_dg77c")]
 position = Vector2(114, 67)
+pond_area = NodePath("../../Decor/RoomProps/MuddyPond/Area2D")
 
 [node name="Cauldron" type="Sprite2D" parent="Actors" unique_id=2146536871]
 texture_filter = 1

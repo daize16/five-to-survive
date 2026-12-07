@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://daftp61uyj0p7" path="res://scripts/player.gd" id="2_player_script"]
 [ext_resource type="AudioStream" uid="uid://bwa7ix23mx8m8" path="res://audio/wood_footsteps_fast.wav" id="3_hqtel"]
 [ext_resource type="AudioStream" uid="uid://dh74rixk4c40" path="res://audio/grass_footsteps_fast.wav" id="4_sweqy"]
+[ext_resource type="AudioStream" uid="uid://dku26ei382dnc" path="res://audio/river_wading.mp3" id="5_pond_steps"]
 
 [sub_resource type="AtlasTexture" id="Down1"]
 atlas = ExtResource("1_walk_sheet")
@@ -179,5 +180,9 @@ volume_db = -12.0
 [node name="GrassSteps" type="AudioStreamPlayer2D" parent="." unique_id=1898367941]
 stream = ExtResource("4_sweqy")
 volume_db = -5.0
+
+[node name="PondSteps" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_pond_steps")
+volume_db = -12.0
 
 [connection signal="timeout" from="GetUpTimer" to="." method="get_up"]
