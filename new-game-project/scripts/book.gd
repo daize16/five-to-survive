@@ -69,17 +69,18 @@ var sorted_ailments = []
 var current_ailment_index = -1
 
 @onready var overlay = $Overlay
+@onready var left_page = $Overlay/BookSpread/LeftPage
+@onready var right_page = $Overlay/BookSpread/RightPage
 @onready var left_header = $Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout/LeftHeader
 @onready var index_left = $Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout/IndexColumnLeft
-@onready var symptoms_text = $Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout/SymptomsText
-@onready var right_title = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/RightHeader/AilmentTitle
+@onready var left_entry = $Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout/AilmentText
+@onready var right_title = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/AilmentTitle
 @onready var index_right = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/IndexColumnRight
-@onready var cure_heading = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/CureHeading
-@onready var cure_text = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/CureText
+@onready var right_entry = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/AilmentText
 @onready var left_page_number = $Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout/LeftPageNumber
 @onready var right_page_number = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/RightPageNumber
 @onready var contents_button: Button = $Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout/ContentsButton
-@onready var close_button = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/RightHeader/CloseButton
+@onready var close_button = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/CloseButton
 @onready var previous_button = $Overlay/BookSpread/PreviousButton
 @onready var next_button = $Overlay/BookSpread/NextButton
 
@@ -98,7 +99,6 @@ func _ready():
 	contents_button.pressed.connect(show_index)
 	close_button.pressed.connect(close_book)
 
-	cure_heading.hide()
 	show_index()
 	overlay.hide()
 
@@ -128,7 +128,7 @@ func fill_index(column, start):
 		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 		var page_label = Label.new()
-		page_label.text = "p. %02d" % (FIRST_AILMENT_PAGE + i * 2)
+		page_label.text = "p. %02d" % (FIRST_AILMENT_PAGE + i)
 
 		row.add_child(name_label)
 		row.add_child(page_label)
@@ -143,11 +143,9 @@ func show_index():
 
 	index_left.show()
 	index_right.show()
-	symptoms_text.hide()
-	cure_text.hide()
-
-	left_page_number.text = "— 01 —"
-	right_page_number.text = "— 02 —"
+	left_entry.hide()
+	right_entry.hide()
+	show_page_numbers(1)
 
 	previous_button.disabled = true
 	next_button.disabled = false
@@ -156,44 +154,56 @@ func show_index():
 
 func show_ailment(index):
 	current_ailment_index = index
-	var ailment = sorted_ailments[index]
-
 	index_left.hide()
 	index_right.hide()
 
-	left_header.text = ailment["name"]
-	right_title.text = "Antidote"
-	symptoms_text.text = "• " + "\n• ".join(ailment["symptoms"])
-	symptoms_text.show()
+	fill_ailment_page(index, left_header, left_entry)
+	fill_ailment_page(index + 1, right_title, right_entry)
+	show_page_numbers(FIRST_AILMENT_PAGE + index)
 
-	var cure_names = []
+	previous_button.disabled = false
+	next_button.disabled = index + 2 >= sorted_ailments.size()
+	contents_button.disabled = false
+
+
+func fill_ailment_page(index: int, title: Label, entry: RichTextLabel) -> void:
+	if index >= sorted_ailments.size():
+		title.text = ""
+		entry.hide()
+		return
+
+	var ailment = sorted_ailments[index]
+	var cure_names: Array[String] = []
 	for ingredient_id in ailment["cure"]:
 		cure_names.append(IngredientDB.display_name(ingredient_id))
 
-	cure_text.text = "• " + "\n• ".join(cure_names)
-	cure_text.show()
+	title.text = ailment["name"]
+	entry.text = "Symptoms\n" + ", ".join(ailment["symptoms"])
+	var heading_size := title.get_theme_font_size("font_size")
+	entry.text += "\n\n[font_size=%d][b]Antidote[/b][/font_size]\n" % heading_size
+	entry.text += ", ".join(cure_names)
+	entry.show()
 
-	var page = FIRST_AILMENT_PAGE + index * 2
-	left_page_number.text = "— %02d —" % page
-	right_page_number.text = "— %02d —" % (page + 1)
 
-	previous_button.disabled = false
-	next_button.disabled = index == sorted_ailments.size() - 1
-	contents_button.disabled = false
+func show_page_numbers(left_number: int) -> void:
+	left_page.show_page(left_number)
+	right_page.show_page(left_number + 1)
+	left_page_number.text = "— %02d —" % left_number
+	right_page_number.text = "— %02d —" % (left_number + 1)
 
 
 func previous_page():
 	if current_ailment_index == 0:
 		show_index()
 	elif current_ailment_index > 0:
-		show_ailment(current_ailment_index - 1)
+		show_ailment(current_ailment_index - 2)
 
 
 func next_page():
 	if current_ailment_index == -1:
 		show_ailment(0)
-	elif current_ailment_index < sorted_ailments.size() - 1:
-		show_ailment(current_ailment_index + 1)
+	elif current_ailment_index + 2 < sorted_ailments.size():
+		show_ailment(current_ailment_index + 2)
 
 
 func open_book():

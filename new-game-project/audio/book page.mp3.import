@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dmpm4hhyjhu7p"
+path="res://.godot/imported/book page.mp3-3000b4d1b13b02a8c4dc8ff896d81fd0.mp3str"
+
+[deps]
+
+source_file="res://audio/book page.mp3"
+dest_files=["res://.godot/imported/book page.mp3-3000b4d1b13b02a8c4dc8ff896d81fd0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

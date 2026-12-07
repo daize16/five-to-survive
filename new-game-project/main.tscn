@@ -30,6 +30,18 @@
 [ext_resource type="Texture2D" uid="uid://3dkt0wmbyolr" path="res://assets/cupboards/spider_web.png" id="17_spider_web"]
 [ext_resource type="Texture2D" uid="uid://86mkm041i51q" path="res://assets/cupboards/spider_web_popup.png" id="18_spider_web_popup"]
 [ext_resource type="Shader" uid="uid://klxugp6p5pey" path="res://assets/spider_web_glow.gdshader" id="19_spider_web_glow"]
+[ext_resource type="AudioStream" uid="uid://cjorgx1yya7qc" path="res://audio/freesound_community-game-start-6104.mp3" id="20_game_start"]
+[ext_resource type="AudioStream" uid="uid://b3habuuw5rhmr" path="res://audio/won game.mp3" id="21_game_won"]
+[ext_resource type="AudioStream" uid="uid://kqu3bokf5pu6" path="res://audio/alphix-game-over-417465.mp3" id="22_game_lost"]
+[ext_resource type="AudioStream" uid="uid://eldllr8kwu8v" path="res://audio/hearing voices.mp3" id="23_hearing_voices"]
+[ext_resource type="Texture2D" uid="uid://c3l8wvytfvlsk" path="res://assets/room_and_book/world/old_spell_books.png" id="25_spell_books"]
+[ext_resource type="Texture2D" uid="uid://2f5c3xomie8v" path="res://assets/room_and_book/world/witch_broom.png" id="26_broom"]
+[ext_resource type="Texture2D" uid="uid://bvqpajthvqqi3" path="res://assets/room_and_book/world/blood_splatter.png" id="27_blood_splatter"]
+[ext_resource type="Texture2D" uid="uid://8ynxoul5cuhj" path="res://assets/room_and_book/world/spilled_vials.png" id="28_spilled_vials"]
+[ext_resource type="Texture2D" uid="uid://dnkcmcsc2pwlm" path="res://assets/room_and_book/world/corner_cobweb.png" id="29_corner_cobweb"]
+[ext_resource type="Texture2D" uid="uid://u8grab4umjqq" path="res://assets/room_and_book/world/muddy_pond.png" id="30_muddy_pond"]
+[ext_resource type="Texture2D" uid="uid://c2v37tyxyn0jq" path="res://assets/room_and_book/world/broken_bottles.png" id="31_broken_bottles"]
+[ext_resource type="Texture2D" uid="uid://dk6rhh8hj76oh" path="res://assets/room_and_book/world/blood_drops.png" id="32_blood_drops"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_q05pr"]
 shader = ExtResource("2_w48qg")
@@ -169,6 +181,69 @@ tile_set = SubResource("TileSet_mnypq")
 tile_map_data = PackedByteArray("AAAcAAEAAAADAAIAAAAcAAAAAAAAAAIAAAAdAAAAAAABAAIAAAAdAAEAAAABAAIAAAAcAAIAAAADAAIAAAAdAAIAAAABAAIAAAAcAAMAAAADAAIAAAAdAAMAAAABAAIAAAAcAAQAAAADAAIAAAAdAAQAAAABAAIAAAAcAAUAAAADAAIAAAAdAAUAAAABAAIAAAAcAAYAAAADAAIAAAAdAAYAAAABAAIAAAAcAAcAAAADAAIAAAAdAAcAAAABAAIAAAAcAAgAAAADAAIAAAAdAAgAAAABAAIAAAAcAAkAAAADAAIAAAAdAAkAAAABAAIAAAAcAAoAAAADAAIAAAAdAAoAAAABAAIAAAAcAAsAAAADAAIAAAAdAAsAAAABAAIAAAAcAAwAAAADAAIAAAAdAAwAAAABAAIAAAAcAA0AAAADAAIAAAAdAA0AAAABAAIAAAAcAA4AAAADAAIAAAAdAA4AAAABAAIAAAAcAA8AAAADAAIAAAAdAA8AAAABAAIAAAAcABAAAAAAAAIAAAAdABAAAAAAAAIAAAAbAAAAAAAAAAIAAAAbAAEAAAADAAIAAAAbAAIAAAAAAAAAAAAbAAMAAAAAAAAAAAAbAAQAAAAAAAAAAAAbAAUAAAAAAAAAAAAbAAYAAAAAAAAAAAAbAAcAAAAAAAAAAAAbAAgAAAAAAAAAAAAbAAkAAAAAAAAAAAAbAAoAAAAAAAAAAAAbAAsAAAAAAAAAAAAbAAwAAAAAAAAAAAAbAA0AAAAAAAAAAAAbAA4AAAAAAAAAAAAbAA8AAAADAAIAAAAbABAAAAAAAAIAAAAaAAAAAAAAAAIAAAAaAAEAAAADAAIAAAAaAAIAAAACAAAAAAAaAAMAAAAAAAAAAAAaAAQAAAACAAAAAAAaAAUAAAACAAAAAAAaAAYAAAAAAAAAAAAaAAcAAAAAAAAAAAAaAAgAAAAAAAAAAAAaAAkAAAAAAAAAAAAaAAoAAAAAAAAAAAAaAAsAAAAAAAAAAAAaAAwAAAAAAAAAAAAaAA0AAAAAAAAAAAAaAA4AAAAAAAAAAAAaAA8AAAADAAIAAAAaABAAAAAAAAIAAAAZAAAAAAAAAAIAAAAZAAEAAAADAAIAAAAZAAIAAAABAAAAAAAZAAMAAAAAAAAAAAAZAAQAAAABAAAAAAAZAAUAAAABAAAAAAAZAAYAAAAAAAAAAAAZAAcAAAAAAAAAAAAZAAgAAAAAAAAAAAAZAAkAAAAAAAAAAAAZAAoAAAAAAAAAAAAZAAsAAAAAAAAAAAAZAAwAAAAAAAAAAAAZAA0AAAAAAAAAAAAZAA4AAAAAAAAAAAAZAA8AAAADAAIAAAAWAAAAAAAAAAIAAAAXAAAAAAAAAAIAAAAYAAAAAAAAAAIAAAAYAAIAAAAAAAAAAAAYAAQAAAAAAAAAAAAYAAUAAAAAAAAAAAAXAAkAAAAAAAAAAAAYAAkAAAABAAAAAAAWAAEAAAADAAIAAAAXAAEAAAADAAIAAAAYAAEAAAADAAIAAAAWAAIAAAABAAAAAAAXAAIAAAABAAAAAAAWAAMAAAABAAAAAAAXAAMAAAABAAAAAAAYAAMAAAAAAAAAAAAVAAAAAAAAAAIAAAAVAAEAAAADAAIAAAAVAAIAAAAAAAAAAAAVAAMAAAAAAAAAAAAVAAQAAAAAAAAAAAAWAAQAAAABAAAAAAAVAAUAAAAAAAAAAAAWAAUAAAABAAAAAAAVAAYAAAAAAAAAAAAWAAYAAAAAAAAAAAAVAAcAAAAAAAAAAAAWAAcAAAABAAAAAAAVAAgAAAAAAAAAAAAWAAgAAAABAAAAAAAVAAkAAAAAAAAAAAAWAAkAAAABAAAAAAAVAAoAAAAAAAAAAAAWAAoAAAAAAAAAAAAVAAsAAAAAAAAAAAAWAAsAAAABAAAAAAAVAAwAAAAAAAAAAAAWAAwAAAABAAAAAAAVAA0AAAAAAAAAAAAWAA0AAAAAAAAAAAAVAA4AAAAAAAAAAAAWAA4AAAABAAAAAAAVAA8AAAADAAIAAAAWAA8AAAADAAIAAAAVABAAAAAAAAIAAAAWABAAAAAAAAIAAAAXABAAAAAAAAIAAAAYABAAAAAAAAIAAAAZABAAAAAAAAIAAAAXAA8AAAADAAIAAAAYAA8AAAADAAIAAAAXAA4AAAACAAAAAAAYAA4AAAAAAAAAAAAXAA0AAAABAAAAAAAYAA0AAAAAAAAAAAAXAAoAAAAAAAAAAAAYAAoAAAACAAAAAAAXAAYAAAAAAAAAAAAYAAYAAAACAAAAAAAXAAQAAAAAAAAAAAAXAAUAAAAAAAAAAAAXAAcAAAAAAAAAAAAXAAgAAAAAAAAAAAAXAAsAAAAAAAAAAAAXAAwAAAAAAAAAAAAYAAsAAAAAAAAAAAAYAAwAAAACAAAAAAAYAAcAAAACAAAAAAAYAAgAAAACAAAAAAA=")
 tile_set = SubResource("TileSet_es0g0")
 
+[node name="RoomProps" type="Node2D" parent="Decor" unique_id=367637783]
+texture_filter = 1
+
+[node name="Broom" type="Sprite2D" parent="Decor/RoomProps" unique_id=1927484749]
+position = Vector2(25.5, 120.5)
+scale = Vector2(1.3125, 1.28125)
+texture = ExtResource("26_broom")
+
+[node name="BloodSplatter" type="Sprite2D" parent="Decor/RoomProps" unique_id=390011804]
+position = Vector2(200, 213)
+texture = ExtResource("27_blood_splatter")
+
+[node name="BrokenBottles" type="Sprite2D" parent="Decor/RoomProps" unique_id=2134158439]
+position = Vector2(222, 162)
+texture = ExtResource("31_broken_bottles")
+
+[node name="CornerCobweb" type="Sprite2D" parent="Decor/RoomProps" unique_id=1201623362]
+position = Vector2(308, 32)
+texture = ExtResource("29_corner_cobweb")
+flip_h = true
+
+[node name="BooksBySouthWall" type="Sprite2D" parent="Decor/RoomProps" unique_id=1357761253]
+position = Vector2(244, 221)
+texture = ExtResource("25_spell_books")
+flip_h = true
+
+[node name="BooksByEastWall" type="Sprite2D" parent="Decor/RoomProps" unique_id=473348515]
+position = Vector2(307, 101)
+texture = ExtResource("25_spell_books")
+
+[node name="VialsBySouthWall" type="Sprite2D" parent="Decor/RoomProps" unique_id=1236404668]
+position = Vector2(258, 239)
+texture = ExtResource("28_spilled_vials")
+flip_h = true
+
+[node name="GlassShards" type="Sprite2D" parent="Decor/RoomProps" unique_id=1562051448]
+position = Vector2(293, 159)
+texture = ExtResource("28_spilled_vials")
+region_enabled = true
+region_rect = Rect2(1, 9, 12, 10)
+
+[node name="BooksBySouthwestWall" type="Sprite2D" parent="Decor/RoomProps" unique_id=2060904250]
+position = Vector2(124, 112)
+texture = ExtResource("25_spell_books")
+
+[node name="BloodNearCupboard" type="Sprite2D" parent="Decor/RoomProps" unique_id=945747466]
+position = Vector2(69, 157)
+texture = ExtResource("32_blood_drops")
+
+[node name="BloodByCauldron" type="Sprite2D" parent="Decor/RoomProps" unique_id=261255827]
+position = Vector2(109, 184)
+texture = ExtResource("27_blood_splatter")
+flip_h = true
+
+[node name="BloodNearSouthWall" type="Sprite2D" parent="Decor/RoomProps" unique_id=1075983390]
+position = Vector2(216, 220)
+texture = ExtResource("32_blood_drops")
+flip_v = true
+
+[node name="MuddyPond" type="Sprite2D" parent="Decor/RoomProps" unique_id=1672603128]
+position = Vector2(376, 132)
+texture = ExtResource("30_muddy_pond")
+
 [node name="Actors" type="Node2D" parent="." unique_id=959501139]
 y_sort_enabled = true
 
@@ -177,7 +252,7 @@ position = Vector2(114, 67)
 
 [node name="Cauldron" type="Sprite2D" parent="Actors" unique_id=2146536871]
 texture_filter = 1
-position = Vector2(301, 228)
+position = Vector2(244, 150)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("11_cauldron")
 centered = false
@@ -207,7 +282,7 @@ process_mode = 3
 stream = ExtResource("11_cauldron_smoke")
 
 [node name="Cupboard" parent="Actors" unique_id=667304056 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
-position = Vector2(88, 44)
+position = Vector2(87, 67)
 physics_material_override = SubResource("PhysicsMaterial_5vw27")
 opening_sound = NodePath("openingSound")
 opening_sound_start_seconds = 0.23
@@ -217,7 +292,7 @@ process_mode = 3
 stream = ExtResource("11_1u8w0")
 
 [node name="Cupboard2" parent="Actors" unique_id=1766143368 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
-position = Vector2(160, 44)
+position = Vector2(164, 53)
 variant = "dresser"
 cupboard_id = "cupboard_2"
 opening_sound = NodePath("openingSound")
@@ -227,7 +302,7 @@ process_mode = 3
 stream = ExtResource("11_drawer_opening")
 
 [node name="Cupboard3" parent="Actors" unique_id=2023528564 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
-position = Vector2(32, 128)
+position = Vector2(63, 144)
 variant = "wardrobe"
 cupboard_id = "cupboard_3"
 opening_sound = NodePath("openingSound")
@@ -238,7 +313,7 @@ process_mode = 3
 stream = ExtResource("11_1u8w0")
 
 [node name="Cupboard4" parent="Actors" unique_id=73816681 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
-position = Vector2(198, 252)
+position = Vector2(284, 223)
 cupboard_id = "cupboard_4"
 opening_sound = NodePath("openingSound")
 opening_sound_start_seconds = 0.23
@@ -248,7 +323,7 @@ process_mode = 3
 stream = ExtResource("11_1u8w0")
 
 [node name="Cupboard5" parent="Actors" unique_id=2103474610 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
-position = Vector2(391, 240.00002)
+position = Vector2(391, 227)
 variant = "bush"
 cupboard_id = "bush"
 ingredient_area = "outside"
@@ -259,7 +334,7 @@ process_mode = 3
 stream = ExtResource("11_bush_rustle")
 
 [node name="Cupboard6" parent="Actors" unique_id=511120284 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
-position = Vector2(444.00003, 98)
+position = Vector2(434, 104)
 variant = "berry_bush"
 cupboard_id = "berry_bush"
 ingredient_area = "outside"
@@ -270,7 +345,7 @@ process_mode = 3
 stream = ExtResource("11_bush_rustle")
 
 [node name="Cupboard7" parent="Actors" unique_id=1679615271 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
-position = Vector2(364, 35.000015)
+position = Vector2(371, 48)
 variant = "hedge"
 cupboard_id = "hedge"
 ingredient_area = "outside"
@@ -281,7 +356,7 @@ process_mode = 3
 stream = ExtResource("11_bush_rustle")
 
 [node name="Cupboard8" parent="Actors" unique_id=992110784 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
-position = Vector2(427, 55)
+position = Vector2(426, 61)
 variant = "well"
 cupboard_id = "well"
 fixed_ingredient = "well_water"
@@ -293,7 +368,7 @@ process_mode = 3
 stream = ExtResource("11_well_splash")
 
 [node name="Cupboard9" parent="Actors" unique_id=1852522267 node_paths=PackedStringArray("opening_sound") instance=ExtResource("7_ycdy4")]
-position = Vector2(428, 193)
+position = Vector2(422, 196)
 variant = "grave"
 cupboard_id = "grave"
 fixed_ingredient = "gravemoss"
@@ -305,26 +380,25 @@ process_mode = 3
 stream = ExtResource("11_bush_rustle")
 
 [node name="BookLectern" parent="Actors" unique_id=623972100 instance=ExtResource("10_lectern")]
-position = Vector2(240, 120)
+position = Vector2(158, 184)
 
 [node name="CauldronBlocker" type="StaticBody2D" parent="Actors" unique_id=672080786]
-position = Vector2(346, 86)
+position = Vector2(244, 149)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Actors/CauldronBlocker" unique_id=139750553]
-position = Vector2(-58, 134)
 shape = SubResource("RectangleShape2D_furniture_blocker")
 
 [node name="LecternBlocker" type="StaticBody2D" parent="Actors" unique_id=1585765084]
-position = Vector2(240, 115)
+position = Vector2(153, 152)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Actors/LecternBlocker" unique_id=673553090]
 shape = SubResource("RectangleShape2D_lectern_blocker")
 
 [node name="StethoscopeTable" parent="Actors" unique_id=534765653 instance=ExtResource("12_2cqfq")]
-position = Vector2(280, 66)
+position = Vector2(292, 70)
 
 [node name="ThermometerTable" parent="Actors" unique_id=178362457 instance=ExtResource("13_thermometer_table")]
-position = Vector2(220, 66)
+position = Vector2(240, 73)
 
 [node name="FrozenFlameStand" type="StaticBody2D" parent="Actors" unique_id=118671024 node_paths=PackedStringArray("opening_sound")]
 position = Vector2(38, 182)
@@ -405,6 +479,13 @@ one_shot = true
 [node name="DizzinessTimer" type="Timer" parent="SymptomEffects" unique_id=1073316115]
 one_shot = true
 
+[node name="HearingVoicesTimer" type="Timer" parent="SymptomEffects" unique_id=648305841]
+one_shot = true
+
+[node name="HearingVoicesSound" type="AudioStreamPlayer" parent="SymptomEffects" unique_id=925968129]
+stream = ExtResource("23_hearing_voices")
+volume_db = -12.0
+
 [node name="TwitchTimer" type="Timer" parent="SymptomEffects" unique_id=1861055817]
 process_mode = 1
 one_shot = true
@@ -421,6 +502,10 @@ one_shot = true
 process_mode = 3
 wait_time = 300.0
 one_shot = true
+
+[node name="GameStartSound" type="AudioStreamPlayer" parent="." unique_id=1101098399]
+process_mode = 3
+stream = ExtResource("20_game_start")
 
 [node name="ResultUI" type="CanvasLayer" parent="." unique_id=2059464790]
 process_mode = 3
@@ -473,10 +558,17 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 14
 text = "Restart"
 
+[node name="WinSound" type="AudioStreamPlayer" parent="ResultUI" unique_id=617235388]
+stream = ExtResource("21_game_won")
+
+[node name="LoseSound" type="AudioStreamPlayer" parent="ResultUI" unique_id=1797253752]
+stream = ExtResource("22_game_lost")
+
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=1576622185]
 
 [connection signal="timeout" from="SymptomEffects/FaintingTimer" to="SymptomEffects" method="_on_fainting_timer_timeout"]
 [connection signal="timeout" from="SymptomEffects/DizzinessTimer" to="SymptomEffects" method="_on_dizziness_timer_timeout"]
+[connection signal="timeout" from="SymptomEffects/HearingVoicesTimer" to="SymptomEffects" method="_on_hearing_voices_timer_timeout"]
 [connection signal="timeout" from="SymptomEffects/TwitchTimer" to="SymptomEffects" method="_on_twitch_timer_timeout"]
 [connection signal="timeout" from="SymptomEffects/FreezingGapTimer" to="SymptomEffects" method="_on_freezing_gap_timer_timeout"]
 [connection signal="timeout" from="RunTimer" to="." method="_on_run_timer_timeout"]

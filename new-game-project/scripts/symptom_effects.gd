@@ -5,6 +5,13 @@ extends Camera2D
 @export var start_at := 0.2
 @export_range(0.05, 1.0, 0.05) var freezing_slow_speed := 0.35
 @export_range(0.1, 30.0, 0.1) var freezing_end_gap := 4.0
+
+@export_group("Hearing Voices", "voices_")
+@export var voices_early_gap := Vector2(18.0, 24.0)
+@export var voices_late_gap := Vector2(5.0, 8.0)
+@export_range(0.1, 10.0, 0.1) var voices_early_duration := 0.8
+@export_range(0.1, 10.0, 0.1) var voices_late_duration := 2.4
+
 var freezing_enabled := false
 var fainting_enabled := false
 var twitching_enabled := false
@@ -22,6 +29,8 @@ var twitching_enabled := false
 @onready var fainting_timer: Timer = $FaintingTimer
 var dizziness_enabled := false
 @onready var dizziness_timer: Timer = $DizzinessTimer
+@onready var hearing_voices_timer: Timer = $HearingVoicesTimer
+@onready var hearing_voices_sound: AudioStreamPlayer = $HearingVoicesSound
 
 func _process(_delta: float) -> void:
 	var progress = 1.0 - run_timer.time_left / run_timer.wait_time
@@ -123,6 +132,31 @@ func _on_dizziness_timer_timeout() -> void:
 	$"../HUD".show_dizziness()
 	if player.controls_reversed:
 		dizziness_timer.start(3.0)
+
+
+func set_hearing_voices(enabled: bool) -> void:
+	hearing_voices_timer.stop()
+	hearing_voices_sound.stop()
+	$"../HUD".set_hearing_voices_hint(false)
+	if enabled:
+		hearing_voices_timer.start(randf_range(voices_early_gap.x, voices_early_gap.y))
+
+
+func _on_hearing_voices_timer_timeout() -> void:
+	var progress := 1.0 - run_timer.time_left / run_timer.wait_time
+	var intensity := symptom_intensity(progress)
+
+	# use the same timer for the whisper and the gap before the next one
+	if hearing_voices_sound.playing:
+		hearing_voices_sound.stop()
+		$"../HUD".set_hearing_voices_hint(false)
+		var gap := voices_early_gap.lerp(voices_late_gap, intensity)
+		hearing_voices_timer.start(randf_range(gap.x, gap.y))
+	else:
+		var last_start := maxf(0.0, hearing_voices_sound.stream.get_length() - 0.05)
+		hearing_voices_sound.play(randf_range(0.0, last_start))
+		$"../HUD".set_hearing_voices_hint(true)
+		hearing_voices_timer.start(lerpf(voices_early_duration, voices_late_duration, intensity))
 
 
 func _on_twitch_timer_timeout() -> void:

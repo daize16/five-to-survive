@@ -60,7 +60,14 @@ func _ready() -> void:
 	_update_sprite()
 
 func _process(_delta: float) -> void:
-	if GameState.player_is_near(global_position):
+	var nearby := GameState.player_is_near(global_position)
+	if minigame_scene != null and drawer_popup != null:
+		prompt.visible = nearby or drawer_hitbox.has_point(get_local_mouse_position())
+		if prompt.visible:
+			prompt.text = interaction_name.capitalize() + ("\nClick to test" if nearby else "")
+		return
+
+	if nearby:
 		if not prompt.visible:
 			_show_prompt()
 	else:

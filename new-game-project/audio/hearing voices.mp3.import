@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://eldllr8kwu8v"
+path="res://.godot/imported/hearing voices.mp3-a36bebfdd17d9c04109393362b1f2cb3.mp3str"
+
+[deps]
+
+source_file="res://audio/hearing voices.mp3"
+dest_files=["res://.godot/imported/hearing voices.mp3-a36bebfdd17d9c04109393362b1f2cb3.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

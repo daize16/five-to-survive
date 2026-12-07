@@ -15,6 +15,7 @@ var _brewed_any := false
 var _flash_tween: Tween
 var _showing_brew_result := false
 var _showing_dizziness := false
+var _hearing_voices := false
 
 func _ready() -> void:
 	GameState.held_changed.connect(_on_held_changed)
@@ -25,7 +26,9 @@ func _refresh() -> void:
 	if _showing_brew_result or _showing_dizziness:
 		return
 
-	if GameState.held_item != "":
+	if _hearing_voices:
+		hint.text = "Am I hearing something?"
+	elif GameState.held_item != "":
 		hint.text = HINT_CARRY
 	elif not _book_opened:
 		hint.text = HINT_START
@@ -58,6 +61,10 @@ func clear_dizziness() -> void:
 	if _showing_dizziness:
 		_flash_tween.kill()
 		_finish_flash()
+
+func set_hearing_voices_hint(active: bool) -> void:
+	_hearing_voices = active
+	_refresh()
 
 func _start_flash(text: String, seconds: float) -> void:
 	hint.text = text

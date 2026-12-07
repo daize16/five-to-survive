@@ -30,7 +30,7 @@ func _on_mouse_exited() -> void:
 
 func _update_hover() -> void:
 	hover_label.visible = _is_hovered or _player_near
-	hover_label.text = "Reference Book\nClick to read" if _player_near else "Reference Book\nWalk closer"
+	hover_label.text = "Book of Common Ailments" + ("\nClick to read" if _player_near else "")
 	if _is_hovered and _player_near:
 		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 		sprite.modulate = Color("fff0ce")

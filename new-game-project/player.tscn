@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bo2kp0cqfbw1v" path="res://assets/character/character_walk_sheet.png" id="1_walk_sheet"]
 [ext_resource type="Script" uid="uid://daftp61uyj0p7" path="res://scripts/player.gd" id="2_player_script"]
+[ext_resource type="AudioStream" uid="uid://bwa7ix23mx8m8" path="res://audio/wood_footsteps_fast.wav" id="3_hqtel"]
+[ext_resource type="AudioStream" uid="uid://dh74rixk4c40" path="res://audio/grass_footsteps_fast.wav" id="4_sweqy"]
 
 [sub_resource type="AtlasTexture" id="Down1"]
 atlas = ExtResource("1_walk_sheet")
@@ -169,5 +171,13 @@ one_shot = true
 
 [node name="TwitchAnimation" type="AnimationPlayer" parent="." unique_id=1369981591]
 libraries/ = SubResource("AnimationLibrary_hqtel")
+
+[node name="WoodSteps" type="AudioStreamPlayer2D" parent="." unique_id=713460475]
+stream = ExtResource("3_hqtel")
+volume_db = -12.0
+
+[node name="GrassSteps" type="AudioStreamPlayer2D" parent="." unique_id=1898367941]
+stream = ExtResource("4_sweqy")
+volume_db = -5.0
 
 [connection signal="timeout" from="GetUpTimer" to="." method="get_up"]

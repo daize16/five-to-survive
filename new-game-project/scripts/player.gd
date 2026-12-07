@@ -8,14 +8,26 @@ var facing := "right"
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
+# Footsteps change where the floorboards meet the grass.
+@export var garden_start_x := 336.0
+@export_range(0.05, 1.0, 0.01) var footstep_fade_seconds := 0.16
+
+@onready var wood_steps: AudioStreamPlayer2D = $WoodSteps
+@onready var grass_steps: AudioStreamPlayer2D = $GrassSteps
+
+# Save the volumes you set in the Inspector before fading either sound.
+@onready var wood_volume := wood_steps.volume_linear
+@onready var grass_volume := grass_steps.volume_linear
+
 func _ready() -> void:
 	add_to_group("player")
 	screen_size = get_viewport_rect().size
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("walk_left", "walk_right", "walk_up", "walk_down")
 	if not $GetUpTimer.is_stopped():
 		if direction == Vector2.ZERO:
+			update_footsteps(false, delta)
 			return
 		get_up()
 
@@ -35,6 +47,43 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 	position = position.clamp(Vector2.ZERO, screen_size)
+
+	# keep playing while a movement key is held even against a wall
+	var movement_held := (
+		Input.is_action_pressed("walk_left")
+		or Input.is_action_pressed("walk_right")
+		or Input.is_action_pressed("walk_up")
+		or Input.is_action_pressed("walk_down")
+	)
+	update_footsteps(movement_held, delta)
+
+
+func update_footsteps(movement_held: bool, delta: float) -> void:
+	#the grass starts at x=336, different sounds for walking on floorboards vs grass
+	var on_grass := global_position.x >= garden_start_x
+	update_step_loop(wood_steps, movement_held and not on_grass, wood_volume, 0.0, delta)
+	update_step_loop(grass_steps, movement_held and on_grass, grass_volume, 0.0, delta)
+
+
+func update_step_loop(
+	sound: AudioStreamPlayer2D, wanted: bool, full_volume: float, loop_start: float, delta: float
+) -> void:
+	if wanted and not sound.playing:
+		# start quietly at a random point inside this sound loop
+		var last_start := maxf(0.0, sound.stream.get_length() - 0.05)
+		sound.volume_linear = 0.0
+		sound.play(randf_range(minf(loop_start, last_start), last_start))
+
+	if not sound.playing:
+		return
+
+	# fade toward the full volume while walking or silence otherwise
+	var target_volume := full_volume if wanted else 0.0
+	var volume_change := full_volume * delta / footstep_fade_seconds
+	sound.volume_linear = move_toward(sound.volume_linear, target_volume, volume_change)
+
+	if not wanted and is_zero_approx(sound.volume_linear):
+		sound.stop()
 
 func fall_over() -> void:
 	sprite.stop()

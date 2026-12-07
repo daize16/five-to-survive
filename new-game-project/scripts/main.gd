@@ -37,6 +37,7 @@ func start_game() -> void:
 	added_ingredients.clear()
 	run_state = "playing"
 	$RunTimer.start()
+	$GameStartSound.play()
 
 func start_symptoms(symptoms: Array) -> void:
 	symptom_effects.shakiness_enabled = symptoms.has("Shakiness")
@@ -49,6 +50,7 @@ func start_symptoms(symptoms: Array) -> void:
 	symptom_effects.fainting_enabled = symptoms.has("Fainting")
 	symptom_effects.dizziness_enabled = symptoms.has("Dizziness")
 	symptom_effects.twitching_enabled = symptoms.has("Twitching")
+	symptom_effects.set_hearing_voices(symptoms.has("Hearing Voices"))
 	
 # ---------- Cupboards + minigames ----------
 
@@ -183,6 +185,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func add_to_cauldron() -> void:
 	if GameState.held_item == "":
 		$HUD.flash("Bring an ingredient first")
+		$Actors/Cauldron/SmokeSound.play(cauldron_smoke_start_seconds)
 		return
 
 	var ingredient = GameState.use_held_item()
@@ -209,6 +212,7 @@ func finish_run(won: bool) -> void:
 		return
 
 	$RunTimer.stop()
+	$GameStartSound.stop()
 	start_symptoms([])
 	symptom_effects.offset = Vector2.ZERO
 
@@ -219,10 +223,12 @@ func finish_run(won: bool) -> void:
 		run_state = "won"
 		title.text = "You're cured!"
 		result.text = "The antidote works. You live to brew another day."
+		$ResultUI/WinSound.play()
 	else:
 		run_state = "lost"
 		title.text = "Game over"
 		result.text = "The poison got you before the antidote was ready."
+		$ResultUI/LoseSound.play()
 
 	if book.overlay.visible:
 		book.close_book()

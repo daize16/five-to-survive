@@ -4,13 +4,31 @@
 [ext_resource type="Script" uid="uid://bmb2516vwu0h6" path="res://scripts/book_page.gd" id="2_page_art"]
 [ext_resource type="FontFile" uid="uid://gwkvhflb4lac" path="res://Pix32.ttf" id="3_heading_font"]
 
-[sub_resource type="Theme" id="Theme_book"]
-default_font_size = 12
-Label/colors/font_color = Color(0.26, 0.18, 0.12, 1)
+[ext_resource type="Texture2D" path="res://assets/room_and_book/book/page_torn_corner_left.png" id="left_torn_corner"]
+[ext_resource type="Texture2D" path="res://assets/room_and_book/book/page_torn_edge_left.png" id="left_torn_edge"]
+[ext_resource type="Texture2D" path="res://assets/room_and_book/book/page_bloodstained_left.png" id="left_bloodstained"]
+[ext_resource type="Texture2D" path="res://assets/room_and_book/book/page_torn_corner_right.png" id="right_torn_corner"]
+[ext_resource type="Texture2D" path="res://assets/room_and_book/book/page_torn_edge_right.png" id="right_torn_edge"]
+[ext_resource type="Texture2D" path="res://assets/room_and_book/book/page_bloodstained_right.png" id="right_bloodstained"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_paper"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cover"]
+bg_color = Color(0.19, 0.12, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.32, 0.21, 0.15, 1)
 
 [sub_resource type="FontVariation" id="FontVariation_heading"]
 base_font = ExtResource("3_heading_font")
 variation_embolden = 0.75
+
+[sub_resource type="Theme" id="Theme_book"]
+default_font_size = 12
+Label/colors/font_color = Color(0.26, 0.18, 0.12, 1)
+RichTextLabel/fonts/bold_font = SubResource("FontVariation_heading")
 
 [node name="Book" type="CanvasLayer" unique_id=183388082]
 layer = 2
@@ -49,25 +67,29 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cover")
 
 [node name="LeftPage" type="PanelContainer" parent="Overlay/BookSpread" unique_id=466506403]
+texture_filter = 1
 layout_mode = 0
 offset_left = 10.0
 offset_top = 8.0
 offset_right = 210.0
 offset_bottom = 230.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_paper")
 script = ExtResource("2_page_art")
+page_textures = Array[Texture2D]([ExtResource("left_torn_corner"), ExtResource("left_torn_edge"), ExtResource("left_bloodstained")])
 
 [node name="LeftMargin" type="MarginContainer" parent="Overlay/BookSpread/LeftPage" unique_id=591519590]
 layout_mode = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 9
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 14
 theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 8
+theme_override_constants/margin_bottom = 15
 
 [node name="LeftLayout" type="VBoxContainer" parent="Overlay/BookSpread/LeftPage/LeftMargin" unique_id=1721350537]
 layout_mode = 2
-theme_override_constants/separation = 3
+theme_override_constants/separation = 2
 
 [node name="ContentsButton" type="Button" parent="Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout"]
 custom_minimum_size = Vector2(64, 23)
@@ -79,22 +101,22 @@ text = "CONTENTS"
 custom_minimum_size = Vector2(0, 21)
 layout_mode = 2
 theme_override_fonts/font = SubResource("FontVariation_heading")
-text = "Book of Ilnesses and Common Ailments"
+text = "Book of Common Ailments"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="IndexColumnLeft" type="VBoxContainer" parent="Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout" unique_id=533469713]
-custom_minimum_size = Vector2(0, 132)
 layout_mode = 2
 theme_override_constants/separation = 1
 
-[node name="SymptomsText" type="Label" parent="Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout" unique_id=813717476]
-custom_minimum_size = Vector2(0, 100)
+[node name="AilmentText" type="RichTextLabel" parent="Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout" unique_id=813717476]
 layout_mode = 2
-size_flags_vertical = 3
-text = "Symptoms appear here."
 autowrap_mode = 3
+theme_override_colors/default_color = Color(0.26, 0.18, 0.12, 1)
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
 
 [node name="LeftSpacer" type="Control" parent="Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout" unique_id=49758440]
 layout_mode = 2
@@ -114,62 +136,56 @@ offset_top = 8.0
 offset_right = 214.0
 offset_bottom = 230.0
 mouse_filter = 2
+color = Color(0.25, 0.16, 0.12, 1)
 
 [node name="RightPage" type="PanelContainer" parent="Overlay/BookSpread" unique_id=1717246965]
+texture_filter = 1
 layout_mode = 0
 offset_left = 214.0
 offset_top = 8.0
 offset_right = 414.0
 offset_bottom = 230.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_paper")
 script = ExtResource("2_page_art")
-page_side = 1
+page_textures = Array[Texture2D]([ExtResource("right_torn_corner"), ExtResource("right_torn_edge"), ExtResource("right_bloodstained")])
 
 [node name="RightMargin" type="MarginContainer" parent="Overlay/BookSpread/RightPage" unique_id=33870884]
 layout_mode = 2
 theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 9
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 8
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 15
 
 [node name="RightLayout" type="VBoxContainer" parent="Overlay/BookSpread/RightPage/RightMargin" unique_id=1167589609]
 layout_mode = 2
-theme_override_constants/separation = 3
+theme_override_constants/separation = 2
 
-[node name="RightHeader" type="HBoxContainer" parent="Overlay/BookSpread/RightPage/RightMargin/RightLayout" unique_id=196644944]
-custom_minimum_size = Vector2(0, 24)
+[node name="CloseButton" type="Button" parent="Overlay/BookSpread/RightPage/RightMargin/RightLayout" unique_id=68413464]
+custom_minimum_size = Vector2(46, 23)
 layout_mode = 2
-theme_override_constants/separation = 4
+size_flags_horizontal = 8
+text = "CLOSE"
 
-[node name="AilmentTitle" type="Label" parent="Overlay/BookSpread/RightPage/RightMargin/RightLayout/RightHeader" unique_id=1781525171]
-custom_minimum_size = Vector2(0, 24)
+[node name="AilmentTitle" type="Label" parent="Overlay/BookSpread/RightPage/RightMargin/RightLayout" unique_id=1781525171]
+custom_minimum_size = Vector2(0, 21)
 layout_mode = 2
-size_flags_horizontal = 3
 theme_override_fonts/font = SubResource("FontVariation_heading")
-text = "INDEX • CONTINUED"
+text = "INDEX"
+horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="CloseButton" type="Button" parent="Overlay/BookSpread/RightPage/RightMargin/RightLayout/RightHeader" unique_id=68413464]
-custom_minimum_size = Vector2(46, 23)
-layout_mode = 2
-text = "CLOSE"
-
 [node name="IndexColumnRight" type="VBoxContainer" parent="Overlay/BookSpread/RightPage/RightMargin/RightLayout" unique_id=920331527]
-custom_minimum_size = Vector2(0, 132)
 layout_mode = 2
 theme_override_constants/separation = 1
 
-[node name="CureHeading" type="Label" parent="Overlay/BookSpread/RightPage/RightMargin/RightLayout" unique_id=213827722]
-custom_minimum_size = Vector2(0, 18)
+[node name="AilmentText" type="RichTextLabel" parent="Overlay/BookSpread/RightPage/RightMargin/RightLayout" unique_id=243846118]
 layout_mode = 2
-text = "CURE INGREDIENTS"
-
-[node name="CureText" type="Label" parent="Overlay/BookSpread/RightPage/RightMargin/RightLayout" unique_id=243846118]
-custom_minimum_size = Vector2(0, 100)
-layout_mode = 2
-size_flags_vertical = 3
-text = "Cure ingredients appear here."
 autowrap_mode = 3
+theme_override_colors/default_color = Color(0.26, 0.18, 0.12, 1)
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
 
 [node name="RightSpacer" type="Control" parent="Overlay/BookSpread/RightPage/RightMargin/RightLayout" unique_id=1940132134]
 layout_mode = 2
