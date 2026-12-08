@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bxsalha8fbrbk" path="res://Minigame Assets/jigsawOptions/mushrooms.png" id="2_gr14l"]
 [ext_resource type="Texture2D" uid="uid://dsbb7atw5bame" path="res://Minigame Assets/jigsawOptions/cauldron_refined.png" id="2_uqc47"]
 [ext_resource type="Texture2D" uid="uid://54usn8fcbdpr" path="res://Minigame Assets/jigsawOptions/ghost_orchid.png" id="4_rletn"]
+[ext_resource type="Texture2D" uid="uid://g4c2rqrm7vvo" path="res://Minigame Assets/backdrop.png" id="6_oh0ud"]
 [ext_resource type="Texture2D" uid="uid://cekh4g186ejc8" path="res://Minigame Assets/jigsawOptions/shattered_mirror.png" id="6_tapva"]
 [ext_resource type="AudioStream" uid="uid://c5hho2d3ttfcy" path="res://audio/minigames/jigsawSwap.mp3" id="6_uqc47"]
 
@@ -16,6 +17,14 @@ offset_bottom = 270.0
 script = ExtResource("1_c2eut")
 puzzleImages = Array[Texture2D]([ExtResource("2_uqc47"), ExtResource("4_rletn"), ExtResource("2_gr14l"), ExtResource("6_tapva")])
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1025329231]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 26.0
+offset_right = 373.0
+offset_bottom = 243.0
+texture = ExtResource("6_oh0ud")
+
 [node name="Background" type="ColorRect" parent="." unique_id=1451903690]
 layout_mode = 1
 anchors_preset = 8
@@ -23,10 +32,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -137.0
-offset_top = -117.0
-offset_right = 137.0
-offset_bottom = 117.0
+offset_left = -102.0
+offset_top = -97.0
+offset_right = 93.0
+offset_bottom = 97.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)

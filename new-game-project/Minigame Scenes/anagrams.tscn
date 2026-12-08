@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dd4dq3m3w7ex2" path="res://Minigame Scripts/anagrams.gd" id="1_nyweq"]
 [ext_resource type="AudioStream" uid="uid://crxqm2803q1s6" path="res://audio/minigames/keyboardClick.mp3" id="2_d4jg0"]
+[ext_resource type="Texture2D" uid="uid://g4c2rqrm7vvo" path="res://Minigame Assets/backdrop.png" id="2_r2m46"]
 [ext_resource type="AudioStream" uid="uid://dsu1v0lm6k7c" path="res://audio/minigames/buttonPress.mp3" id="3_h0i0a"]
 
 [node name="Control" type="Control" unique_id=843861175]
@@ -12,7 +13,7 @@ offset_right = 481.0
 offset_bottom = 272.0
 script = ExtResource("1_nyweq")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1755950386]
+[node name="Background" type="TextureRect" parent="." unique_id=519694098]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -25,49 +26,52 @@ offset_right = 101.25
 offset_bottom = 44.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_r2m46")
 
-[node name="Word" type="Label" parent="ColorRect" unique_id=1373273658]
+[node name="Word" type="Label" parent="Background" unique_id=1373273658]
 layout_mode = 0
-offset_left = 38.75
-offset_top = 21.0
-offset_right = 165.75
-offset_bottom = 44.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+offset_left = 61.5
+offset_top = 56.0
+offset_right = 188.5
+offset_bottom = 79.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 horizontal_alignment = 1
 
-[node name="InputText" type="LineEdit" parent="ColorRect" unique_id=343397881]
+[node name="InputText" type="LineEdit" parent="Background" unique_id=343397881]
 layout_mode = 0
-offset_left = 24.75
-offset_top = 55.0
-offset_right = 143.25
-offset_bottom = 86.0
+offset_left = 64.5
+offset_top = 80.0
+offset_right = 183.0
+offset_bottom = 111.0
 max_length = 15
 
-[node name="Button" type="Button" parent="ColorRect" unique_id=1427934556]
+[node name="Button" type="Button" parent="Background" unique_id=1427934556]
 layout_mode = 0
-offset_left = 152.75
-offset_top = 63.0
-offset_right = 215.75
-offset_bottom = 94.0
+offset_left = 107.5
+offset_top = 119.0
+offset_right = 170.5
+offset_bottom = 150.0
 scale = Vector2(0.5, 0.5)
 text = "Submit"
 
-[node name="Label" type="Label" parent="ColorRect" unique_id=117221011]
+[node name="Label" type="Label" parent="Background" unique_id=117221011]
 layout_mode = 0
-offset_left = 58.75
-offset_top = 107.0
-offset_right = 133.75
-offset_bottom = 130.0
+offset_left = 84.5
+offset_top = 142.0
+offset_right = 159.5
+offset_bottom = 165.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
 
 [node name="Label" type="Label" parent="." unique_id=233364600]
 layout_mode = 0
 offset_left = 175.0
-offset_top = 59.0
+offset_top = 63.0
 offset_right = 305.0
-offset_bottom = 82.0
+offset_bottom = 86.0
 theme_override_font_sizes/font_size = 12
 text = "Unscramble the Word!"
+horizontal_alignment = 1
 
 [node name="KeyboardClick" type="AudioStreamPlayer" parent="." unique_id=962095155]
 stream = ExtResource("2_d4jg0")
@@ -77,5 +81,5 @@ pitch_scale = 0.88
 [node name="ButtonPress" type="AudioStreamPlayer" parent="." unique_id=1570993980]
 stream = ExtResource("3_h0i0a")
 
-[connection signal="text_changed" from="ColorRect/InputText" to="." method="_on_input_text_text_changed"]
-[connection signal="pressed" from="ColorRect/Button" to="." method="_on_button_pressed"]
+[connection signal="text_changed" from="Background/InputText" to="." method="_on_input_text_text_changed"]
+[connection signal="pressed" from="Background/Button" to="." method="_on_button_pressed"]

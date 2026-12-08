@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dtvfi0ha4xhvh" path="res://scripts/credits_screen.gd" id="1_cb4i0"]
 [ext_resource type="Texture2D" uid="uid://belb6dlr5sujn" path="res://assets/five_to_survive_title.png" id="2_r12fk"]
 
-[node name="StartScreen" type="Control" unique_id=1751351301]
+[node name="CreditsScreen" type="Control" unique_id=1751351301]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,7 +40,7 @@ texture = ExtResource("2_r12fk")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Story" type="Label" parent="." unique_id=196569543]
+[node name="Credits" type="Label" parent="." unique_id=196569543]
 custom_maximum_size = Vector2(380, 200)
 layout_mode = 1
 anchors_preset = 8

@@ -12,7 +12,7 @@ Tools:
 Godot Game Engine
 Pixabay Sound Effects"""
 
-@onready var story: Label = $Story
+@onready var story: Label = $Credits
 @onready var replayButton: Button = $ReplayButton
 
 var _tween: Tween

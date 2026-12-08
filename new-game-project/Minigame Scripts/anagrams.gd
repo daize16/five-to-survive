@@ -9,9 +9,9 @@ var chosen_word = ""
 var scrambled_word = ""
 
 # Load nodes from the scene
-@onready var label = $ColorRect/Word
-@onready var submitMessage = $ColorRect/Label
-@onready var answer_input = $ColorRect/InputText
+@onready var label = $Background/Word
+@onready var submitMessage = $Background/Label
+@onready var answer_input = $Background/InputText
 @onready var keyboardClick = $KeyboardClick
 @onready var buttonPress = $ButtonPress
 

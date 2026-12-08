@@ -22,7 +22,7 @@ func _start() -> void:
 		$GridContainer.pivot_offset = $GridContainer.size / 2
 		$ColorRect.pivot_offset = $ColorRect.size / 2
 		$GridContainer.scale = Vector2(1.75, 1.75)
-		$ColorRect.scale = Vector2(1.75, 1.75)
+		$ColorRect.scale = Vector2(1.4, 1.4)
 		
 # Checks the players input order is correct
 func check_button(curButton):

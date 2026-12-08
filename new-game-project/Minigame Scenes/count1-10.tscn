@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://k0l5rudqt7ni"]
 
 [ext_resource type="Script" uid="uid://cg52ogmn25pvw" path="res://Minigame Scripts/count1-10.gd" id="1_tktaa"]
+[ext_resource type="Texture2D" uid="uid://g4c2rqrm7vvo" path="res://Minigame Assets/backdrop.png" id="2_enpks"]
 [ext_resource type="AudioStream" uid="uid://dsu1v0lm6k7c" path="res://audio/minigames/buttonPress.mp3" id="2_mcd85"]
 [ext_resource type="AudioStream" uid="uid://dxe1v3k3g3a04" path="res://audio/minigames/incorrect.mp3" id="3_a0mw5"]
 
@@ -12,7 +13,7 @@ offset_right = 480.0
 offset_bottom = 268.0
 script = ExtResource("1_tktaa")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1675958630]
+[node name="ColorRect" type="TextureRect" parent="." unique_id=56402920]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -25,6 +26,7 @@ offset_right = 107.0
 offset_bottom = 61.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_enpks")
 
 [node name="GridContainer" type="GridContainer" parent="." unique_id=381525776]
 layout_mode = 1

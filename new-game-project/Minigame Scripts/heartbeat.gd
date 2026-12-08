@@ -103,6 +103,7 @@ func _input(event: InputEvent):
 	if event.is_action_pressed("heartBeatTap") and not event.is_echo() and Time.get_ticks_msec() <= tap_deadline_ms:
 		taps += 1
 		tap_deadline_ms = 0
+		countDown.text = "Keep Clicking!"
 
 # Repeatedly plays the heartbeat and records the total number of beats
 func playingGame():

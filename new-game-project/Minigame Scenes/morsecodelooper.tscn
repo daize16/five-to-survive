@@ -57,7 +57,7 @@ E: .
 F: ..-.
 G: --.
 H: ....
-I: ..
+ I: ..
 "
 
 [node name="Translator2" type="Label" parent="." unique_id=1668631304]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://70gp2demhtw1"]
 
 [ext_resource type="Script" uid="uid://cw2iglc2ffd8g" path="res://Minigame Scripts/temperature.gd" id="1_2ti1o"]
+[ext_resource type="Texture2D" uid="uid://g4c2rqrm7vvo" path="res://Minigame Assets/backdrop.png" id="2_eeka0"]
 [ext_resource type="Texture2D" uid="uid://dkotoi7i16mco" path="res://Minigame Assets/Thermometer/pixil-frame-0 0.png" id="2_m1td7"]
 [ext_resource type="Texture2D" uid="uid://l1x4p8sq205r" path="res://Minigame Assets/Thermometer/pixil-frame-0 3.png" id="3_eeka0"]
 [ext_resource type="Texture2D" uid="uid://dbyo10ahasbap" path="res://Minigame Assets/Thermometer/pixil-frame-0 4.png" id="4_mha8a"]
@@ -278,8 +279,23 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2ti1o")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=70822088]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -100.0
+offset_right = 125.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_eeka0")
+
 [node name="Node2D" type="CharacterBody2D" parent="." unique_id=919106961]
-position = Vector2(109, 130)
+position = Vector2(177, 137)
 scale = Vector2(2, 2)
 metadata/_edit_group_ = true
 
@@ -293,10 +309,10 @@ shape = SubResource("CapsuleShape2D_kl7fp")
 
 [node name="GridContainer" type="GridContainer" parent="." unique_id=1286110506]
 layout_mode = 0
-offset_left = 176.0
-offset_top = 48.0
-offset_right = 359.0
-offset_bottom = 203.0
+offset_left = 211.0
+offset_top = 78.0
+offset_right = 323.0
+offset_bottom = 188.0
 columns = 2
 
 [node name="Button1" type="Button" parent="GridContainer" unique_id=200310288]
@@ -328,11 +344,11 @@ offset_bottom = 222.0
 
 [node name="Label" type="Label" parent="." unique_id=1459985737]
 layout_mode = 0
-offset_left = 128.0
-offset_top = 115.0
-offset_right = 351.0
-offset_bottom = 134.0
-theme_override_font_sizes/font_size = 18
+offset_left = 184.0
+offset_top = 117.0
+offset_right = 368.0
+offset_bottom = 136.0
+theme_override_font_sizes/font_size = 14
 horizontal_alignment = 1
 vertical_alignment = 1
 

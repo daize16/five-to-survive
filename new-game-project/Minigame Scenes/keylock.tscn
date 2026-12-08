@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://f7j4bivalcm3" path="res://Minigame Assets/keyGame/keyGreenCircle.png" id="23_rwcjw"]
 [ext_resource type="Texture2D" uid="uid://dconlrj2bln2x" path="res://Minigame Assets/keyGame/keyGreenHeart.png" id="24_yvpne"]
 [ext_resource type="Texture2D" uid="uid://b8olxrhckvtcd" path="res://Minigame Assets/keyGame/keyGreenSquare.png" id="25_yv2bt"]
+[ext_resource type="Texture2D" uid="uid://g4c2rqrm7vvo" path="res://Minigame Assets/backdrop.png" id="26_yv2bt"]
 [ext_resource type="AudioStream" uid="uid://cxufratqqnw48" path="res://audio/minigames/keyClick.mp3" id="31_e8xgk"]
 [ext_resource type="AudioStream" uid="uid://ck1chojx7lmnb" path="res://audio/minigames/openDrawer.mp3" id="32_rwcjw"]
 [ext_resource type="AudioStream" uid="uid://dxe1v3k3g3a04" path="res://audio/minigames/incorrect.mp3" id="32_yvpne"]
@@ -47,13 +48,21 @@ script = ExtResource("1_u6l7k")
 lockImages = Array[Texture2D]([ExtResource("2_evagc"), ExtResource("3_2n73a"), ExtResource("4_mv28v"), ExtResource("5_8crfu"), ExtResource("6_d6hgk"), ExtResource("7_1d731"), ExtResource("8_mfh2u"), ExtResource("9_0a0wl"), ExtResource("10_nhc67"), ExtResource("11_p76fc"), ExtResource("12_2vey5"), ExtResource("13_xrygd")])
 keyImages = Array[Texture2D]([ExtResource("14_nhc67"), ExtResource("15_p76fc"), ExtResource("16_2vey5"), ExtResource("17_xrygd"), ExtResource("18_hf0hf"), ExtResource("19_08tnq"), ExtResource("20_e8xgk"), ExtResource("21_08tnq"), ExtResource("22_e8xgk"), ExtResource("23_rwcjw"), ExtResource("24_yvpne"), ExtResource("25_yv2bt")])
 
+[node name="Background" type="TextureRect" parent="." unique_id=477756234]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 12.0
+offset_right = 415.0
+offset_bottom = 265.0
+texture = ExtResource("26_yv2bt")
+
 [node name="LockImage" type="TextureRect" parent="." unique_id=1966660243]
 layout_mode = 0
+offset_left = 200.0
+offset_top = 187.0
+offset_right = 263.0
+offset_bottom = 248.0
 theme = SubResource("Theme_accessibility_labels")
-offset_left = 373.0
-offset_top = 97.0
-offset_right = 436.0
-offset_bottom = 158.0
 
 [node name="Label" type="Label" parent="LockImage" unique_id=770905178]
 layout_mode = 0
@@ -65,18 +74,17 @@ horizontal_alignment = 1
 
 [node name="OpenDrawers" type="Control" parent="." unique_id=184945114]
 layout_mode = 1
-theme = SubResource("Theme_accessibility_labels")
-anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 0.46400002
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -20.0
-offset_top = -20.0
+offset_top = -10.280006
 offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_accessibility_labels")
 
 [node name="Drawer1" type="TextureRect" parent="OpenDrawers" unique_id=1439559736]
 visible = false
@@ -86,10 +94,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -108.0
-offset_top = -103.5
-offset_right = 160.0
-offset_bottom = 161.5
+offset_left = -64.0
+offset_top = -108.0
+offset_right = 204.0
+offset_bottom = 157.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("18_2n73a")
@@ -170,10 +178,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -108.0
-offset_top = -103.5
-offset_right = 160.0
-offset_bottom = 161.5
+offset_left = -64.0
+offset_top = -108.0
+offset_right = 204.0
+offset_bottom = 157.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("18_2n73a")
@@ -256,10 +264,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -108.0
-offset_top = -103.5
-offset_right = 160.0
-offset_bottom = 161.5
+offset_left = -64.0
+offset_top = -108.0
+offset_right = 204.0
+offset_bottom = 157.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("18_2n73a")
@@ -339,13 +347,14 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 11.999998
-offset_top = -80.0
-offset_right = 76.0
-offset_bottom = -16.0
+offset_left = 42.000004
+offset_top = -81.0
+offset_right = 106.000015
+offset_bottom = -17.0
 grow_vertical = 2
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("1_2om38")
+metadata/_edit_group_ = true
 
 [node name="TopDrawer" type="TextureButton" parent="Chest" unique_id=1307070208]
 layout_mode = 0
@@ -355,6 +364,21 @@ offset_right = 51.8
 offset_bottom = 24.800001
 texture_normal = ExtResource("2_u6l7k")
 
+[node name="Label" type="Label" parent="Chest/TopDrawer" unique_id=175270443]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.09, 0.06, 0.05, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 6
+text = "Top"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="MiddleDrawer" type="TextureButton" parent="Chest" unique_id=808619010]
 layout_mode = 0
 offset_left = 10.799999
@@ -362,6 +386,21 @@ offset_top = 26.399998
 offset_right = 51.8
 offset_bottom = 39.399998
 texture_normal = ExtResource("3_sq6ap")
+
+[node name="Label" type="Label" parent="Chest/MiddleDrawer" unique_id=1569588736]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.09, 0.06, 0.05, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 6
+text = "Middle"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="BottomDrawer" type="TextureButton" parent="Chest" unique_id=1576843730]
 layout_mode = 0
@@ -371,48 +410,20 @@ offset_right = 52.200005
 offset_bottom = 52.8
 texture_normal = ExtResource("4_qmnyn")
 
-[node name="Label" type="Label" parent="Chest/TopDrawer"]
+[node name="Label" type="Label" parent="Chest/BottomDrawer" unique_id=281309789]
 visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-mouse_filter = 2
-theme_override_font_sizes/font_size = 6
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_outline_color = Color(0.09, 0.06, 0.05, 1)
 theme_override_constants/outline_size = 2
-text = "Top"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label" type="Label" parent="Chest/MiddleDrawer"]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
 theme_override_font_sizes/font_size = 6
-theme_override_colors/font_outline_color = Color(0.09, 0.06, 0.05, 1)
-theme_override_constants/outline_size = 2
-text = "Middle"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label" type="Label" parent="Chest/BottomDrawer"]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-theme_override_font_sizes/font_size = 6
-theme_override_colors/font_outline_color = Color(0.09, 0.06, 0.05, 1)
-theme_override_constants/outline_size = 2
 text = "Bottom"
 horizontal_alignment = 1
 vertical_alignment = 1
-
 
 [node name="Label" type="Label" parent="." unique_id=1312063166]
 layout_mode = 1
@@ -420,9 +431,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -50.0
-offset_top = 35.0
+offset_top = 24.0
 offset_right = 50.0
-offset_bottom = 58.0
+offset_bottom = 47.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 12
 text = "Find the Key!"
@@ -435,10 +446,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -50.0
-offset_top = -50.0
-offset_right = 50.0
-offset_bottom = -27.0
+offset_left = 49.0
+offset_top = -54.0
+offset_right = 149.0
+offset_bottom = -31.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 12

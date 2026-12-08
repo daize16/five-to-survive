@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dn3idgvh67w5" path="res://Minigame Scripts/simon_says.gd" id="1_6r1ve"]
 [ext_resource type="AudioStream" uid="uid://ffjli5ct3iqr" path="res://audio/minigames/beep.mp3" id="2_gg7qe"]
 [ext_resource type="Texture2D" uid="uid://dbny3pna1cm24" path="res://Minigame Assets/greenIdentifier.png" id="2_j4uoo"]
+[ext_resource type="Texture2D" uid="uid://g4c2rqrm7vvo" path="res://Minigame Assets/backdrop.png" id="2_t8nqf"]
 [ext_resource type="AudioStream" uid="uid://dxe1v3k3g3a04" path="res://audio/minigames/incorrect.mp3" id="3_b705e"]
 [ext_resource type="Texture2D" uid="uid://k7s0vblgomwq" path="res://Minigame Assets/blueIdentifier.png" id="3_t8nqf"]
 [ext_resource type="Texture2D" uid="uid://di2hq0b6tv2ry" path="res://Minigame Assets/yellowIdentifier.png" id="4_223ct"]
@@ -63,6 +64,21 @@ anchors_preset = 0
 offset_right = 480.0
 offset_bottom = 270.0
 script = ExtResource("1_6r1ve")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2131799395]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -100.0
+offset_right = 125.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_t8nqf")
 
 [node name="GridContainer" type="GridContainer" parent="." unique_id=644613671]
 layout_mode = 1
@@ -166,9 +182,9 @@ horizontal_alignment = 1
 [node name="Instructions" type="Label" parent="." unique_id=227915146]
 layout_mode = 0
 offset_left = 179.0
-offset_top = 58.0
+offset_top = 60.0
 offset_right = 305.0
-offset_bottom = 75.0
+offset_bottom = 77.0
 text = "Copy the pattern!"
 
 [node name="GreenBeep" type="AudioStreamPlayer" parent="." unique_id=45866800]
