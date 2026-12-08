@@ -3,7 +3,9 @@ extends Minigame
 # Initialise global variables
 @export var lockImages: Array[Texture2D] = []
 @export var keyImages: Array[Texture2D] = []
+@export var colourBlind: bool
 var correctKeyID
+var colourOrder = ["blue", "blue", "blue", "brown", "brown", "brown", "gold", "gold","gold", "green", "green", "green"]
 
 # Loads nodes from the scene
 @onready var keys: Array = []
@@ -26,11 +28,13 @@ func _start() -> void:
 	drawer3.hide()
 	correctKeyID = randi_range(0, lockImages.size()-1)
 	lockDisplay.texture = lockImages[correctKeyID]
+	lockDisplay.get_child(0).text = colourOrder[correctKeyID]
 	
 	# Records all the keys
 	keys.append_array($OpenDrawers/Drawer1.get_children())
 	keys.append_array($OpenDrawers/Drawer2.get_children())
 	keys.append_array($OpenDrawers/Drawer3.get_children())
+	
 	
 	# Randomly assign the key images to the buttons
 	var shuffledIDs = range(keyImages.size())
@@ -38,7 +42,12 @@ func _start() -> void:
 	for i in range(keys.size()):
 		var id = shuffledIDs[i]
 		keys[i].texture_normal = keyImages[id]
-		keys[i].set_meta("id", id)	
+		keys[i].set_meta("id", id)
+		if colourBlind:
+			var label = keys[i].get_child(0)
+			label.text = colourOrder[id]
+			label.show()
+
 
 # Opens the top drawer and closes the other drawers
 func _on_top_drawer_pressed() -> void:

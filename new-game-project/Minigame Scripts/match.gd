@@ -5,6 +5,7 @@ var checkingSame = false;
 var curMatch;
 var count: int = 0;
 var showing_wrong_pair := false
+@export var visibility: bool
 
 # Loads nodes from the scene
 @onready var buttons =  $GridContainer.get_children()
@@ -23,7 +24,10 @@ func _start() -> void:
 	for button in buttons:
 		$GridContainer.remove_child(button)
 		$GridContainer.add_child(button)
-
+	
+	if visibility:
+		$GridContainer.pivot_offset = $GridContainer.size / 2
+		$GridContainer.scale = Vector2(1.5, 1.5)
 
 # Checks whether two images match
 func checkMatch(newMatch):

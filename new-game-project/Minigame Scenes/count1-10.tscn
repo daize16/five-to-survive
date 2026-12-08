@@ -11,6 +11,7 @@ anchors_preset = 0
 offset_right = 480.0
 offset_bottom = 268.0
 script = ExtResource("1_tktaa")
+visibility = true
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1675958630]
 layout_mode = 1

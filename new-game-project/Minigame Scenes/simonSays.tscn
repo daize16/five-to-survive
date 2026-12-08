@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dn3idgvh67w5" path="res://Minigame Scripts/simon_says.gd" id="1_6r1ve"]
 [ext_resource type="AudioStream" uid="uid://ffjli5ct3iqr" path="res://audio/minigames/beep.mp3" id="2_gg7qe"]
+[ext_resource type="Texture2D" uid="uid://dbny3pna1cm24" path="res://Minigame Assets/greenIdentifier.png" id="2_j4uoo"]
 [ext_resource type="AudioStream" uid="uid://dxe1v3k3g3a04" path="res://audio/minigames/incorrect.mp3" id="3_b705e"]
+[ext_resource type="Texture2D" uid="uid://k7s0vblgomwq" path="res://Minigame Assets/blueIdentifier.png" id="3_t8nqf"]
+[ext_resource type="Texture2D" uid="uid://di2hq0b6tv2ry" path="res://Minigame Assets/yellowIdentifier.png" id="4_223ct"]
+[ext_resource type="Texture2D" uid="uid://igc30shkdjyy" path="res://Minigame Assets/redIdentifier.png" id="5_omllj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u2lx4"]
 bg_color = Color(0, 0.85490197, 0, 1)
@@ -59,6 +63,7 @@ anchors_preset = 0
 offset_right = 480.0
 offset_bottom = 270.0
 script = ExtResource("1_6r1ve")
+visibility = true
 
 [node name="GridContainer" type="GridContainer" parent="." unique_id=644613671]
 layout_mode = 1
@@ -83,6 +88,16 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_u2lx4")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_esoi6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mlvku")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_gg7qe")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="GridContainer/Button1" unique_id=1564944480]
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 3.0
+offset_right = 45.0
+offset_bottom = 43.0
+texture = ExtResource("2_j4uoo")
 
 [node name="Button2" type="Button" parent="GridContainer" unique_id=189018262]
 layout_mode = 2
@@ -92,6 +107,16 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_rlqnw")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_cwjit")
 theme_override_styles/hover = SubResource("StyleBoxFlat_gtvgo")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_b705e")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="GridContainer/Button2" unique_id=1013369579]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 44.0
+offset_bottom = 43.0
+texture = ExtResource("3_t8nqf")
 
 [node name="Button3" type="Button" parent="GridContainer" unique_id=1261206864]
 layout_mode = 2
@@ -101,6 +126,16 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_ibhb8")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_dn4wy")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ne2k0")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_63ywo")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="GridContainer/Button3" unique_id=1914383166]
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 2.0
+offset_right = 45.0
+offset_bottom = 42.0
+texture = ExtResource("4_223ct")
 
 [node name="Button4" type="Button" parent="GridContainer" unique_id=1402826600]
 layout_mode = 2
@@ -110,6 +145,16 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_8elal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4wca2")
 theme_override_styles/hover = SubResource("StyleBoxFlat_j2lgw")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_nrwl2")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="GridContainer/Button4" unique_id=1077842241]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 44.0
+offset_bottom = 42.0
+texture = ExtResource("5_omllj")
 
 [node name="FeedbackLabel" type="Label" parent="." unique_id=1134122677]
 layout_mode = 0

@@ -4,6 +4,7 @@ extends Minigame
 var numArray: Array = ["1","2","3","4","5","6","7","8","9","10"]
 var count: int = 1
 var buttons: Array
+@export var visibility: bool
 
 # Loads nodes from the scene
 @onready var winLabel = $Label
@@ -16,7 +17,13 @@ func _start() -> void:
 	numArray.shuffle()
 	for x in range(0, buttons.size()):
 		buttons[x].text = numArray[x]
-
+	
+	if visibility:
+		$GridContainer.pivot_offset = $GridContainer.size / 2
+		$ColorRect.pivot_offset = $ColorRect.size / 2
+		$GridContainer.scale = Vector2(1.75, 1.75)
+		$ColorRect.scale = Vector2(1.75, 1.75)
+		
 # Checks the players input order is correct
 func check_button(curButton):
 	# Ensures the function won't run if already completed

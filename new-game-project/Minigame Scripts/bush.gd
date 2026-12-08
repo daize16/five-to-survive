@@ -4,6 +4,7 @@ extends Minigame
 var thorns: Array
 var visibleThorns: int
 var count = 0
+@export var visibility: bool
 
 # Load nodes from the scene
 @onready var thorn1 = $Node2D/Thorn1
@@ -31,6 +32,10 @@ func _start() -> void:
 		var curThorn = thorns[x]
 		if x > visibleThorns:
 			curThorn.hide()
+	
+	if visibility:
+		for thorn in thorns:
+			thorn.scale = Vector2(1.5, 1.5)
 
 # Removing the thorn once they've been clicked on
 func removeThorn(event, thorn):
