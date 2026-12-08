@@ -1,18 +1,20 @@
 extends Node2D
 
+# Initialise global variables
 @export var maze_width: int = 10
 @export var maze_height: int = 8
-@onready var wall_layer: TileMapLayer = $WallLayer
-@onready var floor_layer: TileMapLayer = $FloorLayer
 @export var player: Node2D
 @export var exit: Area2D
-
-
 var maze: Array = []
 var goal_cell: Vector2i = Vector2i(1, 1)
 var dead_ends: Array[Vector2i] = []
 
-# Called when the node enters the scene tree for the first time.
+# Loads nodes from the scene
+@onready var wall_layer: TileMapLayer = $WallLayer
+@onready var floor_layer: TileMapLayer = $FloorLayer
+
+
+# Sets up the maze, player start location and goal location
 func _ready() -> void:
 	generateMaze()
 	var start_cell = Vector2i(1, 1)
@@ -25,16 +27,15 @@ func _ready() -> void:
 	)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
+# Runs the DFS to create the maze
 func generateMaze():
+	# Set up a blank maze with correct width and heigh
 	maze.clear()
 	dead_ends.clear()
 	var grid_width = (maze_width * 2) + 1
 	var grid_height = (maze_height * 2) + 1
-
+	
+	# Starts with the whole maze filled in
 	for y in range(grid_height):
 		var row = []
 		for x in range(grid_width):
@@ -57,6 +58,7 @@ func generateMaze():
 		Vector2i(-1, 0)   # Left
 	]
 	
+	# DFS to generate the maze
 	while not stack.is_empty():
 		var current = stack[-1]
 		var neighbours: Array[Vector2i] = []
@@ -91,7 +93,7 @@ func generateMaze():
 			
 	drawTiles(maze)
 
-
+# Draws the maze on the screen based on the precalculated arrangement
 func drawTiles(maze_arrangement):
 	wall_layer.clear()
 	floor_layer.clear()
@@ -102,6 +104,7 @@ func drawTiles(maze_arrangement):
 			else:
 				floor_layer.set_cell(Vector2i(x, y), 1, Vector2i(0, 1))
 
+# Chooses the location of the goal based on distance from the start
 func pickGoal():
 	var furthestdeadend = Vector2i(1,1)
 	for vector in dead_ends:

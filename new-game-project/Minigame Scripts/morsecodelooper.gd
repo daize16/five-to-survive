@@ -1,5 +1,9 @@
 extends Minigame
 
+# Instantiate global variables
+var chosen_word
+var chosen_morse
+var playing = true
 const MORSE_WORDS := {
 	"EERIE": "././.-./../.",
 	"SLIMY": ".../.-../../--/-.--",
@@ -13,23 +17,20 @@ const MORSE_WORDS := {
 	"GHOST": "--./..../---/.../-",
 }
 
+# Loads nodes from the scene
 @onready var flasher = $Light/Sprite2D
 @onready var answer_input = $InputText
 @onready var submitMessage = $Label
 @onready var beep = $Beep
 @onready var startLabel = $StartLabel
 
-var chosen_word
-var chosen_morse
-var playing = true
-
-
+# Picks a random word from the word list and starts the flashing loop
 func _start() -> void:
 	chosen_word = MORSE_WORDS.keys().pick_random()
 	chosen_morse = MORSE_WORDS[chosen_word]
 	flashMorse()
 
-
+# Lights up the button/plays a beep in the pattern of the morse code
 func flashMorse():
 	while playing == true:
 		await startMessage("Loop Starting...")
@@ -39,34 +40,41 @@ func flashMorse():
 			if playing == false:
 				break
 			if letter == '.':
+				# Displays a dot
 				flasher.modulate = Color(1.8,1.8,1.8)
 				beep.play()
 				await get_tree().create_timer(0.3).timeout
 				beep.stop()
 				flasher.modulate = Color(1,1,1,1)
 			elif letter == '-':
+				# Displays a dash
 				flasher.modulate = Color(1.8,1.8,1.8)
 				beep.play()
 				await get_tree().create_timer(0.8).timeout
 				beep.stop()
 				flasher.modulate = Color(1,1,1,1)
 			else:
+				# Waits if there is a '/'
 				await get_tree().create_timer(2).timeout
 			await get_tree().create_timer(0.3).timeout
 
 
-
+# Checks the user's inputted answer
 func _on_button_pressed() -> void:
 	var playerAnswer = answer_input.text
 	if playerAnswer == chosen_word:
+		# Runs win condition
 		submitMessage.text = "Correct!"
 		playing = false
 		win()
 	else:
+		# Resets the input box and displays incorrect message 
 		submitMessage.text = "Wrong!"
 		await get_tree().create_timer(1.0).timeout
+		answer_input.text = ""
 		submitMessage.text = ""
 
+# Warns the user that the loop is starting
 func startMessage(message):
 	startLabel.text = ""
 
@@ -74,7 +82,7 @@ func startMessage(message):
 		startLabel.text += letter
 		await get_tree().create_timer(0.1).timeout
 
-
+# Validation on User Input + Capitalising the display
 func _on_input_text_text_changed(new_text: String) -> void:
 	var filtered_text = ""
 	for character in new_text.to_upper():

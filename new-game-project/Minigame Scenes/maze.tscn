@@ -10,13 +10,13 @@
 [ext_resource type="Texture2D" uid="uid://8ejbmfpl4xop" path="res://Minigame Assets/maze/flyingCharLeft2.png" id="8_li2au"]
 [ext_resource type="Texture2D" uid="uid://biqrixf4ciju6" path="res://Minigame Assets/maze/flyingCharLeft.png" id="9_ysu85"]
 [ext_resource type="Texture2D" uid="uid://dm5si0pjycvbe" path="res://Minigame Assets/maze/flyingCharLeft3.png" id="10_l1lj0"]
-[ext_resource type="Texture2D" uid="uid://bsojx62sioetk" path="res://temporaryImages/apple.png" id="11_2v24g"]
 [ext_resource type="Script" uid="uid://dq8tnh34f07sa" path="res://Minigame Scripts/mazegoal.gd" id="11_ps4g7"]
 [ext_resource type="Texture2D" uid="uid://cuxt07vvflsau" path="res://Minigame Assets/maze/flyingCharRight2.png" id="11_uwm61"]
 [ext_resource type="Texture2D" uid="uid://cb8pf6jvwmkrr" path="res://Minigame Assets/maze/flyingCharRight.png" id="12_r657q"]
 [ext_resource type="Texture2D" uid="uid://bwal3u8cm1nk2" path="res://Minigame Assets/maze/flyingCharRight3.png" id="13_se4sa"]
 [ext_resource type="Texture2D" uid="uid://clwsdosm8o6gf" path="res://Minigame Assets/maze/maze_character_left.png" id="14_1wqdo"]
 [ext_resource type="Texture2D" uid="uid://djeqnte4gi6q4" path="res://Minigame Assets/maze/maze_character.png" id="15_hnks4"]
+[ext_resource type="Texture2D" uid="uid://cgkx7clexqni1" path="res://Minigame Assets/maze/gateway.png" id="17_4mdvr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pgab2"]
 texture = ExtResource("2_2v24g")
@@ -183,8 +183,8 @@ player = NodePath("../MazeGame/Player")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Goal" unique_id=73625735]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("11_2v24g")
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("17_4mdvr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=1506205914]
 shape = SubResource("CapsuleShape2D_2v24g")
@@ -197,3 +197,4 @@ offset_right = 54.0
 offset_bottom = 126.0
 
 [connection signal="body_entered" from="Goal" to="Goal" method="_on_body_entered"]
+[connection signal="reached" from="Goal" to="." method="_on_goal_reached"]
