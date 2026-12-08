@@ -42,6 +42,8 @@
 [ext_resource type="Texture2D" uid="uid://u8grab4umjqq" path="res://assets/room_and_book/world/muddy_pond.png" id="30_muddy_pond"]
 [ext_resource type="Texture2D" uid="uid://dk6rhh8hj76oh" path="res://assets/room_and_book/world/blood_drops.png" id="32_blood_drops"]
 [ext_resource type="Script" uid="uid://ctdwxbs4kt7h3" path="res://scripts/cauldron.gd" id="33_cauldron_highlight"]
+[ext_resource type="PackedScene" uid="uid://bqru48ca0mhd7" path="res://cauldron_slot.tscn" id="34_cauldron_slot"]
+[ext_resource type="Texture2D" path="res://assets/cauldron_smoke.png" id="35_cauldron_smoke_texture"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_q05pr"]
 shader = ExtResource("2_w48qg")
@@ -264,6 +266,49 @@ centered = false
 offset = Vector2(-57, -78)
 script = ExtResource("33_cauldron_highlight")
 
+[node name="CauldronInventory" type="CenterContainer" parent="Actors/Cauldron"]
+visible = false
+z_index = 2
+offset_left = -107.0
+offset_top = 30.0
+offset_right = 93.0
+offset_bottom = 70.0
+mouse_filter = 2
+
+[node name="Contents" type="VBoxContainer" parent="Actors/Cauldron/CauldronInventory"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="IngredientsAddedLabel" type="Label" parent="Actors/Cauldron/CauldronInventory/Contents"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.84, 0.78, 0.62, 1)
+theme_override_colors/font_shadow_color = Color(0.1, 0.08, 0.06, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 14
+text = "Ingredients added:"
+horizontal_alignment = 1
+
+[node name="Slots" type="HBoxContainer" parent="Actors/Cauldron/CauldronInventory/Contents"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Slot1" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" instance=ExtResource("34_cauldron_slot")]
+layout_mode = 2
+
+[node name="Slot2" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" instance=ExtResource("34_cauldron_slot")]
+layout_mode = 2
+
+[node name="Slot3" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" instance=ExtResource("34_cauldron_slot")]
+layout_mode = 2
+
+[node name="Slot4" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" instance=ExtResource("34_cauldron_slot")]
+layout_mode = 2
+
 [node name="PotionStars" type="CPUParticles2D" parent="Actors/Cauldron" unique_id=1820879460]
 texture_filter = 1
 position = Vector2(-6, -50)
@@ -278,6 +323,20 @@ gravity = Vector2(0, 25)
 initial_velocity_min = 30.0
 initial_velocity_max = 55.0
 color = Color(0.9529412, 0.83137256, 0.47843137, 1)
+
+[node name="PotionSmoke" type="CPUParticles2D" parent="Actors/Cauldron"]
+texture_filter = 1
+position = Vector2(-6, -50)
+emitting = false
+texture = ExtResource("35_cauldron_smoke_texture")
+lifetime = 0.75
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 35.0
+gravity = Vector2(0, 25)
+initial_velocity_min = 30.0
+initial_velocity_max = 55.0
 
 [node name="SparkleSound" type="AudioStreamPlayer2D" parent="Actors/Cauldron" unique_id=1648223381]
 process_mode = 3

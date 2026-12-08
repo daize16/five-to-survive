@@ -181,7 +181,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func add_to_cauldron() -> void:
 	if GameState.held_item == "":
 		$HUD.flash("Bring an ingredient first")
-		$Actors/Cauldron/SmokeSound.play(cauldron_smoke_start_seconds)
+		_play_cauldron_smoke()
 		return
 
 	var ingredient = GameState.use_held_item()
@@ -189,10 +189,12 @@ func add_to_cauldron() -> void:
 
 	if not recipe.has(ingredient) or added_ingredients.has(ingredient):
 		$HUD.flash("That ingredient didn't help. Check the book again", 4.0, true)
-		$Actors/Cauldron/SmokeSound.play(cauldron_smoke_start_seconds)
+		_play_cauldron_smoke()
 		return
 
 	added_ingredients.append(ingredient)
+	var slot_index := added_ingredients.size() - 1
+	$Actors/Cauldron.fill_ingredient_slot(slot_index, ingredient)
 	$HUD.ingredient_added()
 	$HUD.flash("The potion bubbles!", 4.0, true)
 	$Actors/Cauldron/PotionStars.restart()
@@ -200,6 +202,10 @@ func add_to_cauldron() -> void:
 
 	if added_ingredients.size() == recipe.size():
 		finish_run(true)
+
+func _play_cauldron_smoke() -> void:
+	$Actors/Cauldron/PotionSmoke.restart()
+	$Actors/Cauldron/SmokeSound.play(cauldron_smoke_start_seconds)
 
 # ---------- End of run ----------
 

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bqru48ca0mhd7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_band3"]
+bg_color = Color(0.34117648, 0.24705882, 0.1882353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.627451, 0.5019608, 0.3529412, 1)
+
+[node name="CauldronSlot" type="Panel" unique_id=1794753123]
+custom_minimum_size = Vector2(30, 30)
+offset_right = 30.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_band3")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=416134608]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
