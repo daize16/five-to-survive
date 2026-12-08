@@ -21,6 +21,7 @@ position = Vector2(0, -20)
 shape = SubResource("RectangleShape2D_click")
 
 [node name="HoverLabel" type="Label" parent="." unique_id=830964752]
+visible = false
 offset_left = -48.0
 offset_top = -58.0
 offset_right = 48.0
@@ -33,3 +34,6 @@ theme_override_font_sizes/font_size = 9
 text = "Reference Book"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

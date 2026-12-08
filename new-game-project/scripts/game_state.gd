@@ -17,11 +17,6 @@ const OUTSIDE_INGREDIENTS := [
 	"mushrooms", "glow_worms", "ghost_orchid"
 ]
 
-#no minigame for these ones
-const FREE_PICKUPS := ["well_water", "spider_silk"]
-
-#grave moss is assigned a set location, but isn't a free pickup!
-
 var contents := {}
 var held_item := ""
 
@@ -69,8 +64,7 @@ func assign_minigames(minigame_paths: Array[String]) -> void:
 	var ingredient_ids: Array[String] = []
 	for items in contents.values():
 		for ingredient_id: String in items:
-			if ingredient_id not in FREE_PICKUPS:
-				ingredient_ids.append(ingredient_id)
+			ingredient_ids.append(ingredient_id)
 
 	var games := minigame_paths.duplicate()
 	if games.is_empty() or games.size() > ingredient_ids.size():

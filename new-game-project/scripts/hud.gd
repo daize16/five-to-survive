@@ -1,9 +1,11 @@
 extends CanvasLayer
 
+#hints to display at bottom of screen
 const HINT_START  := "You're poisoned! Open the book to find your cure"
 const HINT_SEARCH := "Search the cabin and garden for the ingredients"
 const HINT_CARRY  := "Click the cauldron to add the ingredient"
 const HINT_KEEP   := "Good! Keep going until the potion is complete"
+const START_HINT_SECONDS := 30.0
 
 @onready var slot: TextureRect = $ItemSlot
 @onready var countdown: Label = $CountdownLabel
@@ -11,8 +13,9 @@ const HINT_KEEP   := "Good! Keep going until the potion is complete"
 @onready var timer := get_node_or_null("../RunTimer") as Timer
 
 var _book_opened := false
+var _start_hint_expired := false
 var _brewed_any := false
-var _flash_tween: Tween
+var _flash_tween: Tween #waht
 var _showing_brew_result := false
 var _showing_dizziness := false
 var _hearing_voices := false
@@ -23,6 +26,9 @@ func _ready() -> void:
 	_refresh()
 
 func _refresh() -> void:
+	#these messages can't be overriden while they're showing
+	#important that the user has time to read them
+	#eg. preventing if they double click on cauldron 
 	if _showing_brew_result or _showing_dizziness:
 		return
 
@@ -31,7 +37,7 @@ func _refresh() -> void:
 	elif GameState.held_item != "":
 		hint.text = HINT_CARRY
 	elif not _book_opened:
-		hint.text = HINT_START
+		hint.text = "" if _start_hint_expired else HINT_START
 	elif not _brewed_any:
 		hint.text = HINT_SEARCH
 	else:
@@ -93,5 +99,10 @@ func faint_player() -> void:
 func _process(_delta: float) -> void:
 	if timer == null or timer.is_stopped():
 		return
+	if not _start_hint_expired and timer.wait_time - timer.time_left >= START_HINT_SECONDS:
+		_start_hint_expired = true
+		if hint.text == HINT_START:
+			_refresh()
+
 	var seconds_left := ceili(timer.time_left)
 	countdown.text = "%d:%02d" % [floori(seconds_left / 60.0), seconds_left % 60]

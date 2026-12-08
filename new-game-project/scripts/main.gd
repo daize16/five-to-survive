@@ -93,29 +93,25 @@ func _on_ingredient_selected(cupboard: Cupboard, ingredient_id: String) -> void:
 		popup.name_label.text = "Your hands are full."
 		return
 
-	# well water and spider silk items skip the minigame and go straight to pickup
-	if ingredient_id not in GameState.FREE_PICKUPS:
-		# read the assignment saved at the start of the run
-		var game_path: String = GameState.ingredient_minigames.get(ingredient_id, "")
-		if game_path == "":
-			push_error("Missing minigame for " + ingredient_id)
-			return
+	# read the assignment saved at the start of the run
+	var game_path: String = GameState.ingredient_minigames.get(ingredient_id, "")
+	if game_path == "":
+		push_error("Missing minigame for " + ingredient_id)
+		return
 
-		# hide the popup while keeping the world paused
-		popup.hide()
-		var won := await _play_minigame(load(game_path))
+	# hide the popup while keeping the world paused
+	popup.hide()
+	var won := await _play_minigame(load(game_path))
 
-		# the main timer can expire while the minigame is open
-		if run_state != "playing":
-			return
+	# the main timer can expire while the minigame is open
+	if run_state != "playing":
+		return
 
-		# esc or a loss puts you back in the cupboard, the ingredient is
-		# still there so clicking it again looks up the same minigame
-		if not won:
-			popup.open_for(cupboard)
-			return
+	# a loss or esc leaves the ingredient there with the same minigame
+	if not won:
+		popup.open_for(cupboard)
+		return
 
-	# minigame win or a free pickup moves the ingredient into the player's hand
 	if GameState.take_item(cupboard.cupboard_id, ingredient_id):
 		popup.close()
 	else:

@@ -41,6 +41,7 @@
 [ext_resource type="Texture2D" uid="uid://dnkcmcsc2pwlm" path="res://assets/room_and_book/world/corner_cobweb.png" id="29_corner_cobweb"]
 [ext_resource type="Texture2D" uid="uid://u8grab4umjqq" path="res://assets/room_and_book/world/muddy_pond.png" id="30_muddy_pond"]
 [ext_resource type="Texture2D" uid="uid://dk6rhh8hj76oh" path="res://assets/room_and_book/world/blood_drops.png" id="32_blood_drops"]
+[ext_resource type="Script" uid="uid://ctdwxbs4kt7h3" path="res://scripts/cauldron.gd" id="33_cauldron_highlight"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_q05pr"]
 shader = ExtResource("2_w48qg")
@@ -261,6 +262,7 @@ scale = Vector2(0.6, 0.6)
 texture = ExtResource("11_cauldron")
 centered = false
 offset = Vector2(-57, -78)
+script = ExtResource("33_cauldron_highlight")
 
 [node name="PotionStars" type="CPUParticles2D" parent="Actors/Cauldron" unique_id=1820879460]
 texture_filter = 1
@@ -438,7 +440,7 @@ cupboard_id = "spider_web"
 fixed_ingredient = "spider_silk"
 interaction_name = "spider web"
 drawer_popup = ExtResource("18_spider_web_popup")
-drawer_hitbox = Rect2(1, -27, 30, 27)
+drawer_hitbox = Rect2(1, -27, 30, 51)
 drawer_slot = Vector2(24, 24)
 opening_sound = NodePath("openingSound")
 
@@ -450,6 +452,7 @@ stream = ExtResource("11_cobweb_opening")
 texture_filter = 1
 material = SubResource("ShaderMaterial_spider_web_glow")
 position = Vector2(0, -31)
+scale = Vector2(1, 1.84375)
 texture = ExtResource("17_spider_web")
 centered = false
 
