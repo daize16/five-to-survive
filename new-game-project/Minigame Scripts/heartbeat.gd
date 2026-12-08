@@ -14,9 +14,10 @@ var racingHeart: bool
 @onready var title = $Title
 @onready var heart = $Heart
 @onready var subTitle = $SubTitle
+@onready var resultLabel = $ResultLabel
 @onready var heartBeatSound = $HeartBeatSound
 
-# Picks the heart rate and runs a couple beats to show the beat
+# Picks the heart rate
 func _start() -> void:
 	subTitle.text = "Space or left click on each flash"
 	await get_tree().create_timer(2).timeout
@@ -27,10 +28,6 @@ func _start() -> void:
 		beatSpeed = randf_range(0.3,0.5)
 	else:
 		beatSpeed = randf_range(0.5,1)
-	
-	for x in range(3):
-		await get_tree().create_timer(beatSpeed - 0.15).timeout
-		await heartBeats()
 		
 	startGame()
 
@@ -75,9 +72,9 @@ func startGame():
 	if accuracy >= passmark:
 		countDown.text = "Passed with an accuracy of " + str(accuracy) + "%!"
 		if racingHeart:
-			subTitle.text = "Your heartbeat is elevated!"
+			resultLabel.text = "Your heartbeat is elevated!"
 		else:
-			subTitle.text = "Your heartrate is normal"
+			resultLabel.text = "Your heartrate is normal"
 		win(2.5)
 	else:
 		countDown.text = "Failed! You were only " + str(accuracy) + "% accurate. Try again :("
