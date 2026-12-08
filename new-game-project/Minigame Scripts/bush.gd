@@ -4,7 +4,6 @@ extends Minigame
 var thorns: Array
 var visibleThorns: int
 var count = 0
-@export var visibility: bool
 
 # Load nodes from the scene
 @onready var thorn1 = $Node2D/Thorn1
@@ -33,7 +32,8 @@ func _start() -> void:
 		if x > visibleThorns:
 			curThorn.hide()
 	
-	if visibility:
+	# Scaling the Area2D enlarges both the thorn sprite and its click area.
+	if PlayerSettings.options["visibility_aids"]:
 		for thorn in thorns:
 			thorn.scale = Vector2(1.5, 1.5)
 

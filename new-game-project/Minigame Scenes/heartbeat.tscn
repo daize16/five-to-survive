@@ -49,5 +49,14 @@ theme_override_font_sizes/font_size = 11
 text = "Press SPACE or LEFT CLICK"
 horizontal_alignment = 1
 
+[node name="ResultLabel" type="Label" parent="." unique_id=1479991190]
+layout_mode = 0
+offset_left = 121.0
+offset_top = 129.0
+offset_right = 351.0
+offset_bottom = 167.0
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
 [node name="HeartBeatSound" type="AudioStreamPlayer" parent="." unique_id=568513351]
 stream = ExtResource("3_8a7n2")

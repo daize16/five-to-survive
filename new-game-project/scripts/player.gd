@@ -29,13 +29,11 @@ func _ready() -> void:
 	screen_size = get_viewport_rect().size
 
 func _physics_process(delta: float) -> void:
-	var direction := Input.get_vector("walk_left", "walk_right", "walk_up", "walk_down")
 	if not $GetUpTimer.is_stopped():
-		if direction == Vector2.ZERO:
-			update_footsteps(false, delta)
-			return
-		get_up()
+		update_footsteps(false, delta)
+		return
 
+	var direction := Input.get_vector("walk_left", "walk_right", "walk_up", "walk_down")
 	if controls_reversed:
 		direction = direction * -1
 

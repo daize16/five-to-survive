@@ -74,6 +74,8 @@ func checkAnswer(button):
 			label.text = "You have a low temperature!"
 		elif hightemp:
 			label.text = "You have a high temperature!"
+		else:
+			label.text = "Your temperature is normal!"
 		win(1.0)
 	else:
 		# Plays time penalty and resets the thermometer

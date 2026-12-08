@@ -29,17 +29,20 @@ const VARIANTS := {
 
 @export var opening_sound: AudioStreamPlayer2D
 @export var opening_sound_start_seconds := 0.0
+@export var highlight_color := Color(1.3, 1.18, 0.9, 1.0)
 
 var is_open := false
 
 @onready var sprite := get_node_or_null("Sprite2D") as Sprite2D
+@onready var flame := get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+@onready var highlight_sprite: CanvasItem = sprite if sprite != null else flame
+@onready var normal_color := highlight_sprite.self_modulate
 @onready var prompt := get_node_or_null("Prompt") as Label
 @onready var body_shape: CollisionShape2D = $CollisionShape2D
 
 func _ready() -> void:
 	add_to_group("cupboards")
 	if drawer_popup != null:
-		set_process(prompt != null and sprite != null)
 		return
 
 	var size: Vector2 = VARIANTS[variant]["size"]
@@ -61,8 +64,14 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var nearby := GameState.player_is_near(global_position)
+	var hovered := _is_point_over(get_local_mouse_position())
+	# highlight when player is near/hovering mouse over
+	highlight_sprite.self_modulate = normal_color * highlight_color if nearby and hovered else normal_color
+	if prompt == null:
+		return
+
 	if minigame_scene != null and drawer_popup != null:
-		prompt.visible = nearby or drawer_hitbox.has_point(get_local_mouse_position())
+		prompt.visible = nearby or hovered
 		if prompt.visible:
 			prompt.text = interaction_name.capitalize() + ("\nClick to test" if nearby else "")
 		return
@@ -73,14 +82,16 @@ func _process(_delta: float) -> void:
 	else:
 		prompt.hide()
 
+func _is_point_over(local_point: Vector2) -> bool:
+	if drawer_popup != null:
+		return drawer_hitbox.has_point(local_point)
+	return sprite.get_rect().has_point(sprite.transform.affine_inverse() * local_point)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventMouseButton and event.pressed
 			and event.button_index == MOUSE_BUTTON_LEFT):
 		return
-	if drawer_popup != null:
-		if not drawer_hitbox.has_point(make_input_local(event).position):
-			return
-	elif not sprite.get_rect().has_point(sprite.make_input_local(event).position):
+	if not _is_point_over(make_input_local(event).position):
 		return
 
 	get_viewport().set_input_as_handled()
@@ -93,7 +104,6 @@ func ingredient_slots() -> Array:
 
 func _update_sprite() -> void:
 	if drawer_popup != null:
-		var flame := get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
 		if flame != null:
 			flame.play("open" if is_open else "closed")
 		return

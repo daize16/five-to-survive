@@ -19,7 +19,6 @@ anchors_preset = 0
 offset_right = 480.0
 offset_bottom = 270.0
 script = ExtResource("1_8pcbv")
-visibility = true
 
 [node name="GridContainer" type="GridContainer" parent="." unique_id=1524562980]
 layout_mode = 1

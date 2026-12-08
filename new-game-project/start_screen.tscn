@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwdpr0om8x2m7" path="res://scripts/start_screen.gd" id="1_ncxyx"]
 [ext_resource type="Texture2D" uid="uid://belb6dlr5sujn" path="res://assets/five_to_survive_title.png" id="2_title"]
+[ext_resource type="PackedScene" uid="uid://d0wufmivl8hbd" path="res://settings_menu.tscn" id="3_settings"]
 
 [node name="StartScreen" type="Control" unique_id=1751351301]
 layout_mode = 3
@@ -31,9 +32,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -210.0
-offset_top = -28.0
+offset_top = -19.0
 offset_right = 210.0
-offset_bottom = 112.0
+offset_bottom = 121.0
 grow_horizontal = 2
 mouse_filter = 2
 texture = ExtResource("2_title")
@@ -66,9 +67,30 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -42.0
-offset_top = -25.0
-offset_right = 42.0
+offset_left = -44.5
+offset_top = -31.0
+offset_right = 44.5
+offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "Start Game"
+
+[node name="SettingsButton" type="Button" parent="." unique_id=710339761]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -55.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 12
+text = "Settings"
+
+[node name="SettingsMenu" parent="." unique_id=2019267068 instance=ExtResource("3_settings")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="SettingsButton" to="SettingsMenu" method="open"]
+[connection signal="visibility_changed" from="SettingsMenu" to="." method="_on_settings_visibility_changed"]

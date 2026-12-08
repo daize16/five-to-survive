@@ -3,6 +3,7 @@ extends Camera2D
 @export var shakiness_enabled := false
 @export var max_shake := 5.0
 @export var start_at := 0.2
+@export var minigame_layer: CanvasLayer
 @export_range(0.05, 1.0, 0.05) var freezing_slow_speed := 0.35
 @export_range(0.1, 30.0, 0.1) var freezing_end_gap := 4.0
 
@@ -15,6 +16,7 @@ extends Camera2D
 var freezing_enabled := false
 var fainting_enabled := false
 var twitching_enabled := false
+var hallucinations_enabled := false
 
 @onready var twitch_timer: Timer = $TwitchTimer
 @onready var freezing_gap_timer: Timer = $FreezingGapTimer
@@ -22,19 +24,21 @@ var twitching_enabled := false
 @onready var freezing_start_gap := freezing_gap_timer.wait_time
 @onready var run_timer: Timer = $"../RunTimer"
 @onready var cupboard_popup: CanvasLayer = $"../CupboardPopup"
-@onready var nausea_tint: ColorRect = $"../HUD/NauseaTint"
-@onready var fainting_blackout: ColorRect = $"../HUD/FaintingBlackout"
-@onready var fainting_blur: ColorRect = $"../HUD/FaintingBlur"
+@onready var nausea_tint: ColorRect = $"../HUD/SymptomOverlay/NauseaTint"
+@onready var fainting_blackout: ColorRect = $"../HUD/SymptomOverlay/FaintingBlackout"
+@onready var fainting_blur: ColorRect = $"../HUD/SymptomOverlay/FaintingBlur"
 @onready var fainting_animation: AnimationPlayer = $"../HUD/FaintingAnimation"
 @onready var fainting_timer: Timer = $FaintingTimer
 var dizziness_enabled := false
 @onready var dizziness_timer: Timer = $DizzinessTimer
 @onready var hearing_voices_timer: Timer = $HearingVoicesTimer
 @onready var hearing_voices_sound: AudioStreamPlayer = $HearingVoicesSound
+@onready var ghost = $"../HUD/SymptomOverlay/Ghost"
 
 func _process(_delta: float) -> void:
 	var progress = 1.0 - run_timer.time_left / run_timer.wait_time
 	var intensity = symptom_intensity(progress) #general variable i made to scale the effects customised over time!
+	ghost.update_hallucinations(hallucinations_enabled, intensity)
 	if nausea_tint.visible:
 		nausea_tint.color.a = intensity * 0.28
 
@@ -53,7 +57,7 @@ func _process(_delta: float) -> void:
 		var gap = randf_range(4.0, 7.0) - intensity * 2.0
 		twitch_timer.start(gap)
 
-	var snowflakes = get_node_or_null("../HUD/FreezingSnowflakes")
+	var snowflakes = get_node_or_null("../HUD/SymptomOverlay/FreezingSnowflakes")
 	if snowflakes != null:
 		snowflakes.update_freezing(freezing_enabled, intensity)
 
@@ -87,13 +91,23 @@ func _process(_delta: float) -> void:
 		var gentle_shake = 0.22 * sqrt(shake_progress)
 		var late_shake = 0.78 * pow(shake_progress, 5.0)
 		var strength = (gentle_shake + late_shake) * max_shake
-		shake_offset = Vector2(
-			randf_range(-strength, strength),
-			randf_range(-strength, strength)
-		)
+		# Choose either the original random shake or a softer horizontal sway.
+		if PlayerSettings.options["intense_shaking"]:
+			shake_offset = Vector2(
+				randf_range(-strength, strength),
+				randf_range(-strength, strength)
+			)
+		else:
+			var seconds_since_start := run_timer.wait_time - run_timer.time_left
+			# TAU is one full cycle the sway completes every four seconds
+			var sway_angle := seconds_since_start * TAU / 4.0
+			var max_sway_distance := minf(strength, 1.5)
+			shake_offset.x = sin(sway_angle) * max_sway_distance
 
 	offset = shake_offset
 	cupboard_popup.offset = -shake_offset
+	# The minigame is on its own layer, so give it the same motion as the room.
+	minigame_layer.offset = -shake_offset
 
 func symptom_intensity(progress: float) -> float:
 	# returns a general value to use for all symtpoms

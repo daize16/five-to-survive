@@ -41,7 +41,7 @@ func start_game() -> void:
 
 func start_symptoms(symptoms: Array) -> void:
 	symptom_effects.shakiness_enabled = symptoms.has("Shakiness")
-	$HUD/NauseaTint.visible = symptoms.has("Nausea")
+	$HUD/SymptomOverlay/NauseaTint.visible = symptoms.has("Nausea")
 	symptom_effects.freezing_enabled = symptoms.has("Freezing")
 	# Testing kit results
 	GameState.lowtemp = symptoms.has("Freezing")
@@ -51,6 +51,7 @@ func start_symptoms(symptoms: Array) -> void:
 	symptom_effects.dizziness_enabled = symptoms.has("Dizziness")
 	symptom_effects.twitching_enabled = symptoms.has("Twitching")
 	symptom_effects.set_hearing_voices(symptoms.has("Hearing Voices"))
+	symptom_effects.hallucinations_enabled = symptoms.has("Hallucinations")
 	
 # ---------- Cupboards + minigames ----------
 
@@ -59,6 +60,9 @@ func _get_minigame_paths() -> Array[String]:
 	for file in DirAccess.get_files_at(MINIGAME_DIR):
 		var clean := file.trim_suffix(".remap")
 		if clean == "temperature.tscn" or clean == "heartbeat.tscn":
+			continue
+		#filter word scrambles out before assigning minigames to ingredients for accessibility
+		if clean == "anagrams.tscn" and PlayerSettings.options["skip_word_scrambles"]:
 			continue
 		if clean.ends_with(".tscn"):
 			paths.append(MINIGAME_DIR + clean)
@@ -93,29 +97,25 @@ func _on_ingredient_selected(cupboard: Cupboard, ingredient_id: String) -> void:
 		popup.name_label.text = "Your hands are full."
 		return
 
-	# well water and spider silk items skip the minigame and go straight to pickup
-	if ingredient_id not in GameState.FREE_PICKUPS:
-		# read the assignment saved at the start of the run
-		var game_path: String = GameState.ingredient_minigames.get(ingredient_id, "")
-		if game_path == "":
-			push_error("Missing minigame for " + ingredient_id)
-			return
+	# read the assignment saved at the start of the run
+	var game_path: String = GameState.ingredient_minigames.get(ingredient_id, "")
+	if game_path == "":
+		push_error("Missing minigame for " + ingredient_id)
+		return
 
-		# hide the popup while keeping the world paused
-		popup.hide()
-		var won := await _play_minigame(load(game_path))
+	# hide the popup while keeping the world paused
+	popup.hide()
+	var won := await _play_minigame(load(game_path))
 
-		# the main timer can expire while the minigame is open
-		if run_state != "playing":
-			return
+	# the main timer can expire while the minigame is open
+	if run_state != "playing":
+		return
 
-		# esc or a loss puts you back in the cupboard, the ingredient is
-		# still there so clicking it again looks up the same minigame
-		if not won:
-			popup.open_for(cupboard)
-			return
+	# a loss or esc leaves the ingredient there with the same minigame
+	if not won:
+		popup.open_for(cupboard)
+		return
 
-	# minigame win or a free pickup moves the ingredient into the player's hand
 	if GameState.take_item(cupboard.cupboard_id, ingredient_id):
 		popup.close()
 	else:
@@ -127,19 +127,13 @@ func _play_minigame(scene: PackedScene) -> bool:
 	var was_paused := get_tree().paused
 	_minigame_active = true
 
-	# minigame above the world and let it run while paused
-	var layer := CanvasLayer.new()
-	layer.layer = 15
-	layer.process_mode = Node.PROCESS_MODE_ALWAYS
-	add_child(layer)
-
 	var game := scene.instantiate() as Minigame
 	get_tree().paused = true
-	layer.add_child(game)
+	$MinigameLayer.add_child(game)
 
 	# minigame sends true for a win and false for a loss or esc
 	var won: bool = await game.finished
-	layer.queue_free()
+	game.queue_free()
 	_minigame_active = false
 
 	if run_state == "playing":
@@ -185,7 +179,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func add_to_cauldron() -> void:
 	if GameState.held_item == "":
 		$HUD.flash("Bring an ingredient first")
-		$Actors/Cauldron/SmokeSound.play(cauldron_smoke_start_seconds)
+		_play_cauldron_smoke()
 		return
 
 	var ingredient = GameState.use_held_item()
@@ -193,10 +187,12 @@ func add_to_cauldron() -> void:
 
 	if not recipe.has(ingredient) or added_ingredients.has(ingredient):
 		$HUD.flash("That ingredient didn't help. Check the book again", 4.0, true)
-		$Actors/Cauldron/SmokeSound.play(cauldron_smoke_start_seconds)
+		_play_cauldron_smoke()
 		return
 
 	added_ingredients.append(ingredient)
+	var slot_index := added_ingredients.size() - 1
+	$Actors/Cauldron.fill_ingredient_slot(slot_index, ingredient)
 	$HUD.ingredient_added()
 	$HUD.flash("The potion bubbles!", 4.0, true)
 	$Actors/Cauldron/PotionStars.restart()
@@ -204,6 +200,10 @@ func add_to_cauldron() -> void:
 
 	if added_ingredients.size() == recipe.size():
 		finish_run(true)
+
+func _play_cauldron_smoke() -> void:
+	$Actors/Cauldron/PotionSmoke.restart()
+	$Actors/Cauldron/SmokeSound.play(cauldron_smoke_start_seconds)
 
 # ---------- End of run ----------
 

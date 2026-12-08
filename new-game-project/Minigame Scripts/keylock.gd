@@ -3,7 +3,8 @@ extends Minigame
 # Initialise global variables
 @export var lockImages: Array[Texture2D] = []
 @export var keyImages: Array[Texture2D] = []
-@export var colourBlind: bool
+# Each colour has these three shapes in this order in the Inspector arrays.
+const SHAPES := ["circle", "heart", "square"]
 var correctKeyID
 var colourOrder = ["blue", "blue", "blue", "brown", "brown", "brown", "gold", "gold","gold", "green", "green", "green"]
 
@@ -28,7 +29,14 @@ func _start() -> void:
 	drawer3.hide()
 	correctKeyID = randi_range(0, lockImages.size()-1)
 	lockDisplay.texture = lockImages[correctKeyID]
-	lockDisplay.get_child(0).text = colourOrder[correctKeyID]
+	# One setting controls the text on the keys, lock, and drawers.
+	var show_labels: bool = PlayerSettings.options["key_and_drawer_labels"]
+	var lock_label: Label = $LockImage/Label
+	lock_label.text = _key_label(correctKeyID)
+	lock_label.visible = show_labels
+	$Chest/TopDrawer/Label.visible = show_labels
+	$Chest/MiddleDrawer/Label.visible = show_labels
+	$Chest/BottomDrawer/Label.visible = show_labels
 	
 	# Records all the keys
 	keys.append_array($OpenDrawers/Drawer1.get_children())
@@ -43,10 +51,14 @@ func _start() -> void:
 		var id = shuffledIDs[i]
 		keys[i].texture_normal = keyImages[id]
 		keys[i].set_meta("id", id)
-		if colourBlind:
-			var label = keys[i].get_child(0)
-			label.text = colourOrder[id]
-			label.show()
+		# Use the shuffled key ID so the text matches the image on this button.
+		var label: Label = keys[i].get_node("Label")
+		label.text = _key_label(id)
+		label.visible = show_labels
+
+func _key_label(id: int) -> String:
+	# Each colour covers three IDs. The remainder selects the shape within that group.
+	return "%s %s" % [colourOrder[id], SHAPES[id % SHAPES.size()]]
 
 
 # Opens the top drawer and closes the other drawers

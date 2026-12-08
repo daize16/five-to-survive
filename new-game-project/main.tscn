@@ -41,6 +41,9 @@
 [ext_resource type="Texture2D" uid="uid://dnkcmcsc2pwlm" path="res://assets/room_and_book/world/corner_cobweb.png" id="29_corner_cobweb"]
 [ext_resource type="Texture2D" uid="uid://u8grab4umjqq" path="res://assets/room_and_book/world/muddy_pond.png" id="30_muddy_pond"]
 [ext_resource type="Texture2D" uid="uid://dk6rhh8hj76oh" path="res://assets/room_and_book/world/blood_drops.png" id="32_blood_drops"]
+[ext_resource type="Script" uid="uid://ctdwxbs4kt7h3" path="res://scripts/cauldron.gd" id="33_cauldron_highlight"]
+[ext_resource type="PackedScene" uid="uid://bqru48ca0mhd7" path="res://cauldron_slot.tscn" id="34_cauldron_slot"]
+[ext_resource type="Texture2D" uid="uid://c77cj0feev4gr" path="res://assets/cauldron_smoke.png" id="35_cauldron_smoke_texture"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_q05pr"]
 shader = ExtResource("2_w48qg")
@@ -172,6 +175,7 @@ border_color = Color(0.42, 0.32, 0.29, 1)
 
 [node name="Main" type="Node2D" unique_id=1600516240]
 script = ExtResource("1_272bh")
+test_illness_name = "Wolfsbane's Bite"
 
 [node name="tintlayer" type="CanvasLayer" parent="." unique_id=94441962]
 layer = 0
@@ -291,6 +295,49 @@ scale = Vector2(0.6, 0.6)
 texture = ExtResource("11_cauldron")
 centered = false
 offset = Vector2(-57, -78)
+script = ExtResource("33_cauldron_highlight")
+
+[node name="CauldronInventory" type="CenterContainer" parent="Actors/Cauldron" unique_id=1563316163]
+visible = false
+z_index = 2
+offset_left = -107.0
+offset_top = 30.0
+offset_right = 93.0
+offset_bottom = 70.0
+mouse_filter = 2
+
+[node name="Contents" type="VBoxContainer" parent="Actors/Cauldron/CauldronInventory" unique_id=602707958]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="IngredientsAddedLabel" type="Label" parent="Actors/Cauldron/CauldronInventory/Contents" unique_id=2042682675]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.78, 0.62, 1)
+theme_override_colors/font_shadow_color = Color(0.1, 0.08, 0.06, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 14
+text = "Ingredients added:"
+horizontal_alignment = 1
+
+[node name="Slots" type="HBoxContainer" parent="Actors/Cauldron/CauldronInventory/Contents" unique_id=182680493]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Slot1" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" unique_id=223624439 instance=ExtResource("34_cauldron_slot")]
+layout_mode = 2
+
+[node name="Slot2" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" unique_id=1984189083 instance=ExtResource("34_cauldron_slot")]
+layout_mode = 2
+
+[node name="Slot3" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" unique_id=314568906 instance=ExtResource("34_cauldron_slot")]
+layout_mode = 2
+
+[node name="Slot4" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" unique_id=1006508389 instance=ExtResource("34_cauldron_slot")]
+layout_mode = 2
 
 [node name="PotionStars" type="CPUParticles2D" parent="Actors/Cauldron" unique_id=1820879460]
 texture_filter = 1
@@ -306,6 +353,20 @@ gravity = Vector2(0, 25)
 initial_velocity_min = 30.0
 initial_velocity_max = 55.0
 color = Color(0.9529412, 0.83137256, 0.47843137, 1)
+
+[node name="PotionSmoke" type="CPUParticles2D" parent="Actors/Cauldron" unique_id=1292942843]
+texture_filter = 1
+position = Vector2(-6, -50)
+emitting = false
+texture = ExtResource("35_cauldron_smoke_texture")
+lifetime = 0.75
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 35.0
+gravity = Vector2(0, 25)
+initial_velocity_min = 30.0
+initial_velocity_max = 55.0
 
 [node name="SparkleSound" type="AudioStreamPlayer2D" parent="Actors/Cauldron" unique_id=1648223381]
 process_mode = 3
@@ -468,7 +529,7 @@ cupboard_id = "spider_web"
 fixed_ingredient = "spider_silk"
 interaction_name = "spider web"
 drawer_popup = ExtResource("18_spider_web_popup")
-drawer_hitbox = Rect2(1, -27, 30, 27)
+drawer_hitbox = Rect2(1, -27, 30, 51)
 drawer_slot = Vector2(24, 24)
 opening_sound = NodePath("openingSound")
 
@@ -480,6 +541,7 @@ stream = ExtResource("11_cobweb_opening")
 texture_filter = 1
 material = SubResource("ShaderMaterial_spider_web_glow")
 position = Vector2(0, -31)
+scale = Vector2(1, 1.84375)
 texture = ExtResource("17_spider_web")
 centered = false
 
@@ -502,10 +564,15 @@ disabled = true
 
 [node name="Book" parent="." unique_id=529358681 instance=ExtResource("9_book")]
 
-[node name="SymptomEffects" type="Camera2D" parent="." unique_id=1668557637]
+[node name="MinigameLayer" type="CanvasLayer" parent="." unique_id=216356392]
+process_mode = 3
+layer = 15
+
+[node name="SymptomEffects" type="Camera2D" parent="." unique_id=1668557637 node_paths=PackedStringArray("minigame_layer")]
 process_mode = 3
 anchor_mode = 0
 script = ExtResource("12_symptom_effects")
+minigame_layer = NodePath("../MinigameLayer")
 
 [node name="FaintingTimer" type="Timer" parent="SymptomEffects" unique_id=610080940]
 one_shot = true

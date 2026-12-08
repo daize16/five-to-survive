@@ -1,6 +1,7 @@
 extends Control
 
 @export var snowflake_scene: PackedScene
+#time between snowflakes showing up based on testing feedback iterations
 @export var slow_interval := 4.5
 @export var fast_interval := 0.8
 
@@ -8,6 +9,8 @@ var spawn_interval := 4.5
 
 @onready var timer: Timer = $SpawnTimer
 
+#snowflakes show up on screen, intensifying over time, when player has freezing symptom
+#(along with slowed movement speed) 
 
 func update_freezing(active: bool, intensity: float) -> void:
 	# colder = flakes show up more often
@@ -26,6 +29,7 @@ func update_freezing(active: bool, intensity: float) -> void:
 		clear_flakes()
 
 
+#remove snowflakes
 func clear_flakes() -> void:
 	for child in get_children():
 		if child is TextureRect:
@@ -35,7 +39,7 @@ func clear_flakes() -> void:
 func _on_spawn_timer_timeout() -> void:
 	var flake = snowflake_scene.instantiate()
 
-	# keep the whole flake on screen
+	# make sure whole flake on screen
 	var max_x = max(0, size.x - flake.size.x)
 	var max_y = max(0, size.y - flake.size.y)
 	flake.position = Vector2(randf_range(0, max_x), randf_range(0, max_y)).round()
