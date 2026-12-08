@@ -16,6 +16,7 @@ extends Camera2D
 var freezing_enabled := false
 var fainting_enabled := false
 var twitching_enabled := false
+var hallucinations_enabled := false
 
 @onready var twitch_timer: Timer = $TwitchTimer
 @onready var freezing_gap_timer: Timer = $FreezingGapTimer
@@ -32,10 +33,12 @@ var dizziness_enabled := false
 @onready var dizziness_timer: Timer = $DizzinessTimer
 @onready var hearing_voices_timer: Timer = $HearingVoicesTimer
 @onready var hearing_voices_sound: AudioStreamPlayer = $HearingVoicesSound
+@onready var ghost = $"../HUD/SymptomOverlay/Ghost"
 
 func _process(_delta: float) -> void:
 	var progress = 1.0 - run_timer.time_left / run_timer.wait_time
 	var intensity = symptom_intensity(progress) #general variable i made to scale the effects customised over time!
+	ghost.update_hallucinations(hallucinations_enabled, intensity)
 	if nausea_tint.visible:
 		nausea_tint.color.a = intensity * 0.28
 

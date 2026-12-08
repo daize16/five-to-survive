@@ -43,7 +43,7 @@ const AILMENTS := [
 	},
 	{
 		"name": "Banshee's Breath",
-		"symptoms": ["Hearing Voices", "Hallucinations (ghosts)", "Fainting", "Dizziness"],
+		"symptoms": ["Hearing Voices", "Hallucinations", "Fainting", "Dizziness"],
 		"cure": ["frozen_flame", "gravemoss", "mushrooms", "well_water"]
 	},
 	{

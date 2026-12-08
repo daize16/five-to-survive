@@ -157,6 +157,7 @@ border_color = Color(0.42, 0.32, 0.29, 1)
 
 [node name="Main" type="Node2D" unique_id=1600516240]
 script = ExtResource("1_272bh")
+test_illness_name = "Wolfsbane's Bite"
 
 [node name="tintlayer" type="CanvasLayer" parent="." unique_id=94441962]
 layer = 0
@@ -533,7 +534,7 @@ disabled = true
 
 [node name="Book" parent="." unique_id=529358681 instance=ExtResource("9_book")]
 
-[node name="MinigameLayer" type="CanvasLayer" parent="."]
+[node name="MinigameLayer" type="CanvasLayer" parent="." unique_id=216356392]
 process_mode = 3
 layer = 15
 

@@ -51,6 +51,7 @@ func start_symptoms(symptoms: Array) -> void:
 	symptom_effects.dizziness_enabled = symptoms.has("Dizziness")
 	symptom_effects.twitching_enabled = symptoms.has("Twitching")
 	symptom_effects.set_hearing_voices(symptoms.has("Hearing Voices"))
+	symptom_effects.hallucinations_enabled = symptoms.has("Hallucinations")
 	
 # ---------- Cupboards + minigames ----------
 
