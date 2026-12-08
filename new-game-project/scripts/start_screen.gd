@@ -1,7 +1,7 @@
 extends Control
 
 const GAME_SCENE := "res://main.tscn"
-const CHARS_PER_SECOND := 40.0
+const CHARS_PER_SECOND := 20.0
 
 const STORY := """You wake up in a witch's cabin.
 

@@ -562,6 +562,13 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 14
 text = "Restart"
 
+[node name="CreditsButton" type="Button" parent="ResultUI/ResultPanel/Box" unique_id=1198517700]
+custom_minimum_size = Vector2(100, 26)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 14
+text = "Credits"
+
 [node name="WinSound" type="AudioStreamPlayer" parent="ResultUI" unique_id=617235388]
 stream = ExtResource("21_game_won")
 
@@ -577,3 +584,4 @@ stream = ExtResource("22_game_lost")
 [connection signal="timeout" from="SymptomEffects/FreezingGapTimer" to="SymptomEffects" method="_on_freezing_gap_timer_timeout"]
 [connection signal="timeout" from="RunTimer" to="." method="_on_run_timer_timeout"]
 [connection signal="pressed" from="ResultUI/ResultPanel/Box/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="ResultUI/ResultPanel/Box/CreditsButton" to="." method="_on_credits_button_pressed"]
