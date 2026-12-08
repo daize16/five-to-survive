@@ -3,6 +3,7 @@ extends Camera2D
 @export var shakiness_enabled := false
 @export var max_shake := 5.0
 @export var start_at := 0.2
+@export var minigame_layer: CanvasLayer
 @export_range(0.05, 1.0, 0.05) var freezing_slow_speed := 0.35
 @export_range(0.1, 30.0, 0.1) var freezing_end_gap := 4.0
 
@@ -22,9 +23,9 @@ var twitching_enabled := false
 @onready var freezing_start_gap := freezing_gap_timer.wait_time
 @onready var run_timer: Timer = $"../RunTimer"
 @onready var cupboard_popup: CanvasLayer = $"../CupboardPopup"
-@onready var nausea_tint: ColorRect = $"../HUD/NauseaTint"
-@onready var fainting_blackout: ColorRect = $"../HUD/FaintingBlackout"
-@onready var fainting_blur: ColorRect = $"../HUD/FaintingBlur"
+@onready var nausea_tint: ColorRect = $"../HUD/SymptomOverlay/NauseaTint"
+@onready var fainting_blackout: ColorRect = $"../HUD/SymptomOverlay/FaintingBlackout"
+@onready var fainting_blur: ColorRect = $"../HUD/SymptomOverlay/FaintingBlur"
 @onready var fainting_animation: AnimationPlayer = $"../HUD/FaintingAnimation"
 @onready var fainting_timer: Timer = $FaintingTimer
 var dizziness_enabled := false
@@ -53,7 +54,7 @@ func _process(_delta: float) -> void:
 		var gap = randf_range(4.0, 7.0) - intensity * 2.0
 		twitch_timer.start(gap)
 
-	var snowflakes = get_node_or_null("../HUD/FreezingSnowflakes")
+	var snowflakes = get_node_or_null("../HUD/SymptomOverlay/FreezingSnowflakes")
 	if snowflakes != null:
 		snowflakes.update_freezing(freezing_enabled, intensity)
 
@@ -94,6 +95,7 @@ func _process(_delta: float) -> void:
 
 	offset = shake_offset
 	cupboard_popup.offset = -shake_offset
+	minigame_layer.offset = -shake_offset
 
 func symptom_intensity(progress: float) -> float:
 	# returns a general value to use for all symtpoms

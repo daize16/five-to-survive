@@ -41,7 +41,7 @@ func start_game() -> void:
 
 func start_symptoms(symptoms: Array) -> void:
 	symptom_effects.shakiness_enabled = symptoms.has("Shakiness")
-	$HUD/NauseaTint.visible = symptoms.has("Nausea")
+	$HUD/SymptomOverlay/NauseaTint.visible = symptoms.has("Nausea")
 	symptom_effects.freezing_enabled = symptoms.has("Freezing")
 	# Testing kit results
 	GameState.lowtemp = symptoms.has("Freezing")
@@ -123,19 +123,13 @@ func _play_minigame(scene: PackedScene) -> bool:
 	var was_paused := get_tree().paused
 	_minigame_active = true
 
-	# minigame above the world and let it run while paused
-	var layer := CanvasLayer.new()
-	layer.layer = 15
-	layer.process_mode = Node.PROCESS_MODE_ALWAYS
-	add_child(layer)
-
 	var game := scene.instantiate() as Minigame
 	get_tree().paused = true
-	layer.add_child(game)
+	$MinigameLayer.add_child(game)
 
 	# minigame sends true for a win and false for a loss or esc
 	var won: bool = await game.finished
-	layer.queue_free()
+	game.queue_free()
 	_minigame_active = false
 
 	if run_state == "playing":

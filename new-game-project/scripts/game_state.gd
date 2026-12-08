@@ -4,6 +4,7 @@ signal held_changed(ingredient_id: String)
 
 const MAX_SLOTS := 3
 const INTERACT_DISTANCE := 36.0
+const THORN_MINIGAME := "res://Minigame Scenes/bush.tscn"
 
 #shuffled in inside locations
 const INSIDE_INGREDIENTS := [
@@ -70,6 +71,19 @@ func assign_minigames(minigame_paths: Array[String]) -> void:
 	if games.is_empty() or games.size() > ingredient_ids.size():
 		push_error("can't assign every minigame to an ingredient")
 		#this won't happen with current hardcoded stuff but in case for future edits !!
+		return
+
+	# Give the thorn game to one ingredient from either bush.
+	var bush_ingredients: Array = contents.get("bush", []) + contents.get("berry_bush", [])
+	if THORN_MINIGAME in games and not bush_ingredients.is_empty():
+		var thorn_ingredient: String = bush_ingredients.pick_random()
+		ingredient_minigames[thorn_ingredient] = THORN_MINIGAME
+		ingredient_ids.erase(thorn_ingredient)
+		games.erase(THORN_MINIGAME)
+
+	# Leftover ingredients need at least one game from the random pool.
+	if games.is_empty() and not ingredient_ids.is_empty():
+		push_error("No minigames left for the other ingredients")
 		return
 
 	ingredient_ids.shuffle()

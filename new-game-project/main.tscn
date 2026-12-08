@@ -43,7 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://dk6rhh8hj76oh" path="res://assets/room_and_book/world/blood_drops.png" id="32_blood_drops"]
 [ext_resource type="Script" uid="uid://ctdwxbs4kt7h3" path="res://scripts/cauldron.gd" id="33_cauldron_highlight"]
 [ext_resource type="PackedScene" uid="uid://bqru48ca0mhd7" path="res://cauldron_slot.tscn" id="34_cauldron_slot"]
-[ext_resource type="Texture2D" path="res://assets/cauldron_smoke.png" id="35_cauldron_smoke_texture"]
+[ext_resource type="Texture2D" uid="uid://c77cj0feev4gr" path="res://assets/cauldron_smoke.png" id="35_cauldron_smoke_texture"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_q05pr"]
 shader = ExtResource("2_w48qg")
@@ -266,7 +266,7 @@ centered = false
 offset = Vector2(-57, -78)
 script = ExtResource("33_cauldron_highlight")
 
-[node name="CauldronInventory" type="CenterContainer" parent="Actors/Cauldron"]
+[node name="CauldronInventory" type="CenterContainer" parent="Actors/Cauldron" unique_id=1563316163]
 visible = false
 z_index = 2
 offset_left = -107.0
@@ -275,14 +275,13 @@ offset_right = 93.0
 offset_bottom = 70.0
 mouse_filter = 2
 
-[node name="Contents" type="VBoxContainer" parent="Actors/Cauldron/CauldronInventory"]
+[node name="Contents" type="VBoxContainer" parent="Actors/Cauldron/CauldronInventory" unique_id=602707958]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
 
-[node name="IngredientsAddedLabel" type="Label" parent="Actors/Cauldron/CauldronInventory/Contents"]
+[node name="IngredientsAddedLabel" type="Label" parent="Actors/Cauldron/CauldronInventory/Contents" unique_id=2042682675]
 layout_mode = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.84, 0.78, 0.62, 1)
 theme_override_colors/font_shadow_color = Color(0.1, 0.08, 0.06, 1)
 theme_override_constants/shadow_offset_x = 1
@@ -291,22 +290,22 @@ theme_override_font_sizes/font_size = 14
 text = "Ingredients added:"
 horizontal_alignment = 1
 
-[node name="Slots" type="HBoxContainer" parent="Actors/Cauldron/CauldronInventory/Contents"]
+[node name="Slots" type="HBoxContainer" parent="Actors/Cauldron/CauldronInventory/Contents" unique_id=182680493]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="Slot1" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" instance=ExtResource("34_cauldron_slot")]
+[node name="Slot1" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" unique_id=223624439 instance=ExtResource("34_cauldron_slot")]
 layout_mode = 2
 
-[node name="Slot2" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" instance=ExtResource("34_cauldron_slot")]
+[node name="Slot2" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" unique_id=1984189083 instance=ExtResource("34_cauldron_slot")]
 layout_mode = 2
 
-[node name="Slot3" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" instance=ExtResource("34_cauldron_slot")]
+[node name="Slot3" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" unique_id=314568906 instance=ExtResource("34_cauldron_slot")]
 layout_mode = 2
 
-[node name="Slot4" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" instance=ExtResource("34_cauldron_slot")]
+[node name="Slot4" parent="Actors/Cauldron/CauldronInventory/Contents/Slots" unique_id=1006508389 instance=ExtResource("34_cauldron_slot")]
 layout_mode = 2
 
 [node name="PotionStars" type="CPUParticles2D" parent="Actors/Cauldron" unique_id=1820879460]
@@ -324,7 +323,7 @@ initial_velocity_min = 30.0
 initial_velocity_max = 55.0
 color = Color(0.9529412, 0.83137256, 0.47843137, 1)
 
-[node name="PotionSmoke" type="CPUParticles2D" parent="Actors/Cauldron"]
+[node name="PotionSmoke" type="CPUParticles2D" parent="Actors/Cauldron" unique_id=1292942843]
 texture_filter = 1
 position = Vector2(-6, -50)
 emitting = false
@@ -534,10 +533,15 @@ disabled = true
 
 [node name="Book" parent="." unique_id=529358681 instance=ExtResource("9_book")]
 
-[node name="SymptomEffects" type="Camera2D" parent="." unique_id=1668557637]
+[node name="MinigameLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 15
+
+[node name="SymptomEffects" type="Camera2D" parent="." unique_id=1668557637 node_paths=PackedStringArray("minigame_layer")]
 process_mode = 3
 anchor_mode = 0
 script = ExtResource("12_symptom_effects")
+minigame_layer = NodePath("../MinigameLayer")
 
 [node name="FaintingTimer" type="Timer" parent="SymptomEffects" unique_id=610080940]
 one_shot = true

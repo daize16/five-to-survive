@@ -41,7 +41,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("FaintingBlackout:color")
+tracks/0/path = NodePath("SymptomOverlay/FaintingBlackout:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -53,7 +53,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("FaintingBlur:material:shader_parameter/blur_amount")
+tracks/1/path = NodePath("SymptomOverlay/FaintingBlur:material:shader_parameter/blur_amount")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -65,7 +65,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("FaintingBlur:visible")
+tracks/2/path = NodePath("SymptomOverlay/FaintingBlur:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -81,7 +81,7 @@ length = 6.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("FaintingBlackout:color")
+tracks/0/path = NodePath("SymptomOverlay/FaintingBlackout:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -93,7 +93,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("FaintingBlur:material:shader_parameter/blur_amount")
+tracks/1/path = NodePath("SymptomOverlay/FaintingBlur:material:shader_parameter/blur_amount")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -105,7 +105,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("FaintingBlur:visible")
+tracks/2/path = NodePath("SymptomOverlay/FaintingBlur:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -139,7 +139,10 @@ _data = {
 process_mode = 3
 script = ExtResource("1_37p78")
 
-[node name="NauseaTint" type="ColorRect" parent="." unique_id=1098577811]
+[node name="SymptomOverlay" type="CanvasLayer" parent="."]
+layer = 16
+
+[node name="NauseaTint" type="ColorRect" parent="SymptomOverlay" unique_id=1098577811]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -149,7 +152,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.04, 0.72, 0.12, 0)
 
-[node name="FreezingSnowflakes" type="Control" parent="." unique_id=733941855]
+[node name="FreezingSnowflakes" type="Control" parent="SymptomOverlay" unique_id=733941855]
 visible = false
 texture_filter = 1
 layout_mode = 3
@@ -162,8 +165,27 @@ mouse_filter = 2
 script = ExtResource("2_snowflakes")
 snowflake_scene = ExtResource("3_snowflake")
 
-[node name="SpawnTimer" type="Timer" parent="FreezingSnowflakes" unique_id=165643823]
+[node name="SpawnTimer" type="Timer" parent="SymptomOverlay/FreezingSnowflakes" unique_id=165643823]
 one_shot = true
+
+[node name="FaintingBlur" type="ColorRect" parent="SymptomOverlay" unique_id=178800111]
+visible = false
+material = SubResource("ShaderMaterial_ycdy4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FaintingBlackout" type="ColorRect" parent="SymptomOverlay" unique_id=1643406748]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
 
 [node name="ItemSlotBackground" type="ColorRect" parent="."]
 offset_left = 6.0
@@ -189,25 +211,6 @@ offset_bottom = 21.0
 theme_override_font_sizes/font_size = 12
 text = "Inventory"
 horizontal_alignment = 1
-
-[node name="FaintingBlur" type="ColorRect" parent="." unique_id=178800111]
-visible = false
-material = SubResource("ShaderMaterial_ycdy4")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="FaintingBlackout" type="ColorRect" parent="." unique_id=1643406748]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 0)
 
 [node name="CountdownLabel" type="Label" parent="." unique_id=2021773933]
 anchors_preset = -1
@@ -243,4 +246,4 @@ autowrap_mode = 3
 [node name="FaintingAnimation" type="AnimationPlayer" parent="." unique_id=282653518]
 libraries/ = SubResource("AnimationLibrary_a2258")
 
-[connection signal="timeout" from="FreezingSnowflakes/SpawnTimer" to="FreezingSnowflakes" method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="SymptomOverlay/FreezingSnowflakes/SpawnTimer" to="SymptomOverlay/FreezingSnowflakes" method="_on_spawn_timer_timeout"]
