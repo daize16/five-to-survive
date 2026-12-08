@@ -57,7 +57,8 @@ texture = ExtResource("3_ps4g7")
 3:1/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_dj01w"]
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 128
+physics_layer_0/collision_mask = 128
 sources/0 = SubResource("TileSetAtlasSource_mjrf4")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gx0ov"]
@@ -157,6 +158,8 @@ tile_set = SubResource("TileSet_dj01w")
 [node name="Player" type="CharacterBody2D" parent="MazeGame" unique_id=1245996166]
 position = Vector2(87, 39)
 scale = Vector2(0.5, 0.5)
+collision_layer = 128
+collision_mask = 128
 script = ExtResource("4_7cc2s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MazeGame/Player" unique_id=895884355]
@@ -178,6 +181,8 @@ shape = SubResource("CapsuleShape2D_0m5fb")
 
 [node name="Goal" type="Area2D" parent="." unique_id=1219531513 node_paths=PackedStringArray("player")]
 position = Vector2(9, 4)
+collision_layer = 128
+collision_mask = 128
 script = ExtResource("11_ps4g7")
 player = NodePath("../MazeGame/Player")
 metadata/_edit_group_ = true
