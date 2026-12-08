@@ -5,7 +5,6 @@ var checkingSame = false;
 var curMatch;
 var count: int = 0;
 var showing_wrong_pair := false
-@export var visibility: bool
 
 # Loads nodes from the scene
 @onready var buttons =  $GridContainer.get_children()
@@ -25,7 +24,8 @@ func _start() -> void:
 		$GridContainer.remove_child(button)
 		$GridContainer.add_child(button)
 	
-	if visibility:
+	# Scale the grid from its centre so the larger cards stay centred.
+	if PlayerSettings.options["visibility_aids"]:
 		$GridContainer.pivot_offset = $GridContainer.size / 2
 		$GridContainer.scale = Vector2(1.5, 1.5)
 

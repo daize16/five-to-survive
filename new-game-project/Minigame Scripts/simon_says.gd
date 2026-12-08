@@ -4,8 +4,6 @@ extends Minigame
 var simonSaysOrder = [0,0,0,0]
 var round = 1
 var butPress = 0
-@export var visibility: bool
-@export var colourBlind: bool
 
 # Loads nodes from the scene
 @onready var button1 = $GridContainer/Button1 
@@ -39,7 +37,8 @@ func playRound():
 		disableButtons()
 		var curButton = whichBut(x)
 		curButton.modulate = Color(2, 2, 2, 1)
-		if visibility or colourBlind:
+		# Show the symbol for the same time as the colour in the sequence.
+		if PlayerSettings.options["visibility_aids"]:
 			flashIcon(curButton, 0.6)
 		await get_tree().create_timer(0.6).timeout
 		curButton.modulate = Color(1,1,1,1)
@@ -103,29 +102,30 @@ func flashIcon(button, time):
 	button.get_child(0).hide()
 	
 # Runs when button 1 is clicked on
+# Each button also flashes its symbol briefly when the player presses it.
 func _on_button_1_pressed() -> void:
-	if visibility or colourBlind:
+	if PlayerSettings.options["visibility_aids"]:
 		flashIcon(button1, 0.3)
 	playGreenSound()
 	checkBut(1)
 
 # Runs when button 2 is clicked on
 func _on_button_2_pressed() -> void:
-	if visibility or colourBlind:
+	if PlayerSettings.options["visibility_aids"]:
 		flashIcon(button2, 0.3)
 	playBlueSound()
 	checkBut(2)
 
 # Runs when button 3 is clicked on
 func _on_button_3_pressed() -> void:
-	if visibility or colourBlind:
+	if PlayerSettings.options["visibility_aids"]:
 		flashIcon(button3, 0.3)
 	playYellowSound()
 	checkBut(3)
 
 # Runs when button 4 is clicked on
 func _on_button_4_pressed() -> void:
-	if visibility or colourBlind:
+	if PlayerSettings.options["visibility_aids"]:
 		flashIcon(button4, 0.3)
 	playRedSound()
 	checkBut(4)

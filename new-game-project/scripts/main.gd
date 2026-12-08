@@ -61,6 +61,9 @@ func _get_minigame_paths() -> Array[String]:
 		var clean := file.trim_suffix(".remap")
 		if clean == "temperature.tscn" or clean == "heartbeat.tscn":
 			continue
+		#filter word scrambles out before assigning minigames to ingredients for accessibility
+		if clean == "anagrams.tscn" and PlayerSettings.options["skip_word_scrambles"]:
+			continue
 		if clean.ends_with(".tscn"):
 			paths.append(MINIGAME_DIR + clean)
 	return paths

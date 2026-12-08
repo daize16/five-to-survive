@@ -91,13 +91,22 @@ func _process(_delta: float) -> void:
 		var gentle_shake = 0.22 * sqrt(shake_progress)
 		var late_shake = 0.78 * pow(shake_progress, 5.0)
 		var strength = (gentle_shake + late_shake) * max_shake
-		shake_offset = Vector2(
-			randf_range(-strength, strength),
-			randf_range(-strength, strength)
-		)
+		# Choose either the original random shake or a softer horizontal sway.
+		if PlayerSettings.options["intense_shaking"]:
+			shake_offset = Vector2(
+				randf_range(-strength, strength),
+				randf_range(-strength, strength)
+			)
+		else:
+			var seconds_since_start := run_timer.wait_time - run_timer.time_left
+			# TAU is one full cycle the sway completes every four seconds
+			var sway_angle := seconds_since_start * TAU / 4.0
+			var max_sway_distance := minf(strength, 1.5)
+			shake_offset.x = sin(sway_angle) * max_sway_distance
 
 	offset = shake_offset
 	cupboard_popup.offset = -shake_offset
+	# The minigame is on its own layer, so give it the same motion as the room.
 	minigame_layer.offset = -shake_offset
 
 func symptom_intensity(progress: float) -> float:

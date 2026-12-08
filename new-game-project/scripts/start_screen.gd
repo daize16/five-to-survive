@@ -13,6 +13,8 @@ Find them all before time runs out."""
 
 @onready var story: Label = $Story
 @onready var play_button: Button = $PlayButton
+@onready var settings_button: Button = $SettingsButton
+@onready var settings_menu: Control = $SettingsMenu
 
 var _tween: Tween
 
@@ -28,10 +30,24 @@ func _ready() -> void:
 
 func _show_button() -> void:
 	play_button.show()
-	play_button.grab_focus()
+	# the intro can finish while Settings is open, leave focus in the menu
+	if not settings_menu.visible:
+		play_button.grab_focus()
+
+func _on_settings_visibility_changed() -> void:
+	# only settings controls respond while the menu is open
+	play_button.disabled = settings_menu.visible
+	settings_button.disabled = settings_menu.visible
+	if not settings_menu.visible:
+		#return keyboard focus to the button that opened the menu
+		settings_button.grab_focus()
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Click or press a key to skip the typing
+	#menu input doesn't skip the text behind it
+	if settings_menu.visible:
+		return
+
+	# click or press a key to skip the typing
 	var pressed: bool = (event is InputEventMouseButton or event is InputEventKey) and event.pressed
 	if pressed and story.visible_ratio < 1.0:
 		_tween.kill()                  # stop the animation so it can't fire again
