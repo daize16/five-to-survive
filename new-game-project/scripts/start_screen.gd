@@ -3,9 +3,9 @@ extends Control
 const GAME_SCENE := "res://main.tscn"
 const CHARS_PER_SECOND := 20.0
 
-const STORY := """You wake up in a witch's cabin.
+const STORY := """You have been poisoned.
 
-You have been poisoned.
+Identify your poison from the list in the book.
 
 Look in the cupboards in the cabin, and in the garden, for the ingredients to brew an antidote.
 
