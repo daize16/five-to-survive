@@ -20,7 +20,6 @@ var racingHeart: bool
 # Picks the heart rate
 func _start() -> void:
 	subTitle.text = "Space or left click on each flash"
-	await get_tree().create_timer(2).timeout
 	racingHeart = GameState.racingHeart
 	
 	heart.pivot_offset = heart.size / 2
@@ -103,7 +102,13 @@ func _input(event: InputEvent):
 	if event.is_action_pressed("heartBeatTap") and not event.is_echo() and Time.get_ticks_msec() <= tap_deadline_ms:
 		taps += 1
 		tap_deadline_ms = 0
-		countDown.text = "Keep Clicking!"
+		countDown.text = "Well timed!"
+		await get_tree().create_timer(0.3).timeout
+		countDown.text = ""
+	else:
+		countDown.text = "Nearly there!"
+		await get_tree().create_timer(0.3).timeout
+		countDown.text = ""
 
 # Repeatedly plays the heartbeat and records the total number of beats
 func playingGame():

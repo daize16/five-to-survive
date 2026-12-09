@@ -46,7 +46,7 @@ layout_mode = 0
 offset_left = 121.0
 offset_top = 51.0
 offset_right = 189.0
-offset_bottom = 391.0
+offset_bottom = 185.0
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 11
 text = "A: .-
@@ -57,15 +57,14 @@ E: .
 F: ..-.
 G: --.
 H: ....
- I: ..
-"
+ I: .."
 
 [node name="Translator2" type="Label" parent="." unique_id=1668631304]
 layout_mode = 0
 offset_left = 195.0
 offset_top = 51.0
 offset_right = 263.0
-offset_bottom = 391.0
+offset_bottom = 168.0
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 11
 text = "S: ...
@@ -82,7 +81,7 @@ layout_mode = 0
 offset_left = 156.0
 offset_top = 51.0
 offset_right = 224.0
-offset_bottom = 391.0
+offset_bottom = 183.0
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 11
 text = "J: .---
@@ -94,6 +93,17 @@ O: ---
 P: .--.
 Q: --.-
 R: .-."
+
+[node name="Options" type="Label" parent="." unique_id=2085807549]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 196.0
+offset_right = 362.0
+offset_bottom = 215.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+text = "EERIE EVILS GHOST GHOUL GLOOM GRAVE SCARY SLIMY 
+SPELL TEARS TOMBS TROLL WEIRD WINGS WITCH WORMS"
 
 [node name="InputText" type="LineEdit" parent="." unique_id=899364994]
 layout_mode = 0
