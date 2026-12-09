@@ -14,8 +14,9 @@ var clicksAt = 0
 # Randomly picks an image, sets up the progress bar and starts the button moving 
 func _start() -> void:
 	progressBar.value = 0
-	buttonToChase.texture_normal = buttonOptions[randi_range(0, buttonOptions.size()-1)]
-	
+	var ingredient_id = GameState.current_ingredient_id
+	buttonToChase.texture_normal = load("res://assets/ingredients/" + str(ingredient_id) + ".png")
+	buttonToChase.modulate = Color(1.5,1.5,1.5)
 	move_button()
 
 # Moves the button once its pressed and checks win condition

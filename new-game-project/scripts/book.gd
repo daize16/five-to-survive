@@ -83,6 +83,8 @@ var current_ailment_index = -1
 @onready var close_button = $Overlay/BookSpread/RightPage/RightMargin/RightLayout/CloseButton
 @onready var previous_button = $Overlay/BookSpread/PreviousButton
 @onready var next_button = $Overlay/BookSpread/NextButton
+@onready var spider = $Spider
+
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -209,15 +211,55 @@ func next_page():
 func open_book():
 	if overlay.visible:
 		return
-
+		
+	try_spider()
+	
 	var cupboard = get_parent().get_node_or_null("CupboardPopup")
 	if cupboard and cupboard.visible:
 		cupboard.close()
-
+	
 	overlay.show()
 	get_tree().paused = true
 
 
 func close_book():
 	overlay.hide()
+	spider.hide()
 	get_tree().paused = false
+
+
+func try_spider():
+	if randi_range(1,2) == 1:
+		spider.visible = true
+		spider.play("scurry")
+
+		# Random starting position on the screen
+		spider.position = Vector2(
+			randf_range(20, 460),
+			randf_range(20, 250)
+		)
+
+		# Pick a random edge to crawl towards
+		var end_position: Vector2
+
+		match randi_range(0, 3):
+			0: # Left
+				end_position = Vector2(-40, randf_range(0, 270))
+			1: # Right
+				end_position = Vector2(520, randf_range(0, 270))
+			2: # Top
+				end_position = Vector2(randf_range(0, 480), -40)
+			3: # Bottom
+				end_position = Vector2(randf_range(0, 480), 310)
+				
+		var direction = (end_position - spider.position).normalized()
+		spider.rotation = direction.angle() - PI / 2
+		
+		# Crawl off screen
+		var tween = create_tween()
+		tween.tween_property(spider, "position", end_position, 2.0)
+
+		await tween.finished
+
+		spider.visible = false
+		spider.stop()

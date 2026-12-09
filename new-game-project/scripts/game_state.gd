@@ -28,10 +28,11 @@ var hightemp: bool = false
 var racingHeart: bool = false
 
 # minigame answers
-var anagram = null
-var morsecode = null
-var mazeInfo = null
+var morsecode := {}
+var mazeInfo := {}
 var heartBeatRate = null
+var anagrams_by_ingredient := {}
+var current_ingredient_id = null
 
 
 #assigning a minigame to each ingredient at the start of a playthrough
@@ -42,6 +43,10 @@ func new_run(locations: Array, minigame_paths: Array[String], recipe_ingredients
 	lowtemp = false
 	hightemp = false
 	racingHeart = false
+	anagrams_by_ingredient.clear()
+	morsecode.clear()
+	mazeInfo.clear()
+	current_ingredient_id = ""
 	
 	#reset ingredients, assingments and held item from previous runs
 	contents.clear()

@@ -32,13 +32,14 @@ const MORSE_WORDS := {
 
 # Picks a random word from the word list and starts the flashing loop
 func _start() -> void:
-	if GameState.morsecode == null:
+	var ingredient_id = GameState.current_ingredient_id
+	if GameState.morsecode.has(ingredient_id):
+		chosen_word = GameState.morsecode[ingredient_id][0]
+		chosen_morse = GameState.morsecode[ingredient_id][1]
+	else:
 		chosen_word = MORSE_WORDS.keys().pick_random()
 		chosen_morse = MORSE_WORDS[chosen_word]
-		GameState.morsecode = [chosen_word, chosen_morse]
-	else:
-		chosen_word = GameState.morsecode[0]
-		chosen_morse = GameState.morsecode[1]
+		GameState.morsecode[ingredient_id] = [chosen_word, chosen_morse]
 		
 	flashMorse()
 

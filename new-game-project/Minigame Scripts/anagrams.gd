@@ -17,13 +17,14 @@ var scrambled_word = ""
 
 # Picks an anagram
 func _start() -> void:
-	if GameState.anagram == null:
+	var ingredient_id = GameState.current_ingredient_id
+	if GameState.anagrams_by_ingredient.has(ingredient_id):
+		chosen_word = GameState.anagrams_by_ingredient[ingredient_id][0]
+		scrambled_word = GameState.anagrams_by_ingredient[ingredient_id][1]
+	else:
 		chosen_word = word_bank.pick_random()
 		scrambled_word = scramble_word(chosen_word)
-		GameState.anagram = [chosen_word, scrambled_word]
-	else:
-		chosen_word = GameState.anagram[0]
-		scrambled_word = GameState.anagram[1]
+		GameState.anagrams_by_ingredient[ingredient_id] = [chosen_word, scrambled_word]
 	word.text = scrambled_word
 
 # Registers the Enter Button to submit

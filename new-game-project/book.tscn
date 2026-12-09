@@ -3,23 +3,16 @@
 [ext_resource type="Script" uid="uid://6ap1imm8b53x" path="res://scripts/book.gd" id="1_book"]
 [ext_resource type="Script" uid="uid://bmb2516vwu0h6" path="res://scripts/book_page.gd" id="2_page_art"]
 [ext_resource type="FontFile" uid="uid://gwkvhflb4lac" path="res://Pix32.ttf" id="3_heading_font"]
-
-[ext_resource type="Texture2D" path="res://assets/room_and_book/book/page_torn_corner_left.png" id="left_torn_corner"]
-[ext_resource type="Texture2D" path="res://assets/room_and_book/book/page_torn_edge_left.png" id="left_torn_edge"]
-[ext_resource type="Texture2D" path="res://assets/room_and_book/book/page_bloodstained_left.png" id="left_bloodstained"]
-[ext_resource type="Texture2D" path="res://assets/room_and_book/book/page_torn_corner_right.png" id="right_torn_corner"]
-[ext_resource type="Texture2D" path="res://assets/room_and_book/book/page_torn_edge_right.png" id="right_torn_edge"]
-[ext_resource type="Texture2D" path="res://assets/room_and_book/book/page_bloodstained_right.png" id="right_bloodstained"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_paper"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cover"]
-bg_color = Color(0.19, 0.12, 0.1, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.32, 0.21, 0.15, 1)
+[ext_resource type="Texture2D" uid="uid://tc163we4axih" path="res://assets/Spider/Spider1.png" id="10_0461q"]
+[ext_resource type="Texture2D" uid="uid://c5id4bg0iug4y" path="res://assets/Spider/Spider2.png" id="11_w08bg"]
+[ext_resource type="Texture2D" uid="uid://dj5gyf1lm7paw" path="res://assets/Spider/Spider3.png" id="12_xecwa"]
+[ext_resource type="Texture2D" uid="uid://d18502yvmwm2v" path="res://assets/Spider/Spider4.png" id="13_ndaiw"]
+[ext_resource type="Texture2D" uid="uid://d2o24mgn4mor3" path="res://assets/room_and_book/book/page_bloodstained_left.png" id="left_bloodstained"]
+[ext_resource type="Texture2D" uid="uid://2eoamj8jywxv" path="res://assets/room_and_book/book/page_torn_corner_left.png" id="left_torn_corner"]
+[ext_resource type="Texture2D" uid="uid://bf7h18g16ppv5" path="res://assets/room_and_book/book/page_torn_edge_left.png" id="left_torn_edge"]
+[ext_resource type="Texture2D" uid="uid://dpo8c7is57dkc" path="res://assets/room_and_book/book/page_bloodstained_right.png" id="right_bloodstained"]
+[ext_resource type="Texture2D" uid="uid://v81nio1u0wur" path="res://assets/room_and_book/book/page_torn_corner_right.png" id="right_torn_corner"]
+[ext_resource type="Texture2D" uid="uid://lx7n3fxyhcr2" path="res://assets/room_and_book/book/page_torn_edge_right.png" id="right_torn_edge"]
 
 [sub_resource type="FontVariation" id="FontVariation_heading"]
 base_font = ExtResource("3_heading_font")
@@ -29,6 +22,36 @@ variation_embolden = 0.75
 default_font_size = 12
 Label/colors/font_color = Color(0.26, 0.18, 0.12, 1)
 RichTextLabel/fonts/bold_font = SubResource("FontVariation_heading")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cover"]
+bg_color = Color(0.19, 0.12, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.32, 0.21, 0.15, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_paper"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gx0ov"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_0461q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_w08bg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_xecwa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ndaiw")
+}],
+"loop": 1,
+"name": &"scurry",
+"speed": 5.0
+}]
 
 [node name="Book" type="CanvasLayer" unique_id=183388082]
 layer = 2
@@ -91,7 +114,7 @@ theme_override_constants/margin_bottom = 15
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="ContentsButton" type="Button" parent="Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout"]
+[node name="ContentsButton" type="Button" parent="Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout" unique_id=2026135060]
 custom_minimum_size = Vector2(64, 23)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -112,7 +135,6 @@ theme_override_constants/separation = 1
 
 [node name="AilmentText" type="RichTextLabel" parent="Overlay/BookSpread/LeftPage/LeftMargin/LeftLayout" unique_id=813717476]
 layout_mode = 2
-autowrap_mode = 3
 theme_override_colors/default_color = Color(0.26, 0.18, 0.12, 1)
 bbcode_enabled = true
 fit_content = true
@@ -181,7 +203,6 @@ theme_override_constants/separation = 1
 
 [node name="AilmentText" type="RichTextLabel" parent="Overlay/BookSpread/RightPage/RightMargin/RightLayout" unique_id=243846118]
 layout_mode = 2
-autowrap_mode = 3
 theme_override_colors/default_color = Color(0.26, 0.18, 0.12, 1)
 bbcode_enabled = true
 fit_content = true
@@ -217,3 +238,10 @@ offset_bottom = 142.0
 focus_mode = 0
 theme_override_font_sizes/font_size = 16
 text = "▶"
+
+[node name="Spider" type="AnimatedSprite2D" parent="." unique_id=1423168929]
+visible = false
+position = Vector2(404.25, 45)
+scale = Vector2(1.4047619, 1.4)
+sprite_frames = SubResource("SpriteFrames_gx0ov")
+animation = &"scurry"
