@@ -1,7 +1,7 @@
 # Five to Survive
 
 **Group members:**
-Dwaraka Vivekanandan, Pippa Othen, Rosie Levene
+Dwaraka Vivekanandan, Philippa Othen, Rosie Levene
 
 **Description:**
 The player has a mysterious illness that they must diagnose and cure before the time runs out. By observing their symptoms, using testing stations and consulting the *Book of Common Ailments*, the player must deduce which illness they have. They can also experiment by adding ingredients to the cauldron and observing whether they are accepted or rejected, helping them narrow down the possible antidote recipes.
