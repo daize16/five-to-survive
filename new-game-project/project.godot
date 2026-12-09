@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Five-To-Survive"
-run/main_scene="uid://bf6nxotsvlc5b"
+run/main_scene="uid://cuqeepyn32jy0"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

@@ -32,8 +32,14 @@ const MORSE_WORDS := {
 
 # Picks a random word from the word list and starts the flashing loop
 func _start() -> void:
-	chosen_word = MORSE_WORDS.keys().pick_random()
-	chosen_morse = MORSE_WORDS[chosen_word]
+	if GameState.morsecode == null:
+		chosen_word = MORSE_WORDS.keys().pick_random()
+		chosen_morse = MORSE_WORDS[chosen_word]
+		GameState.morsecode = [chosen_word, chosen_morse]
+	else:
+		chosen_word = GameState.morsecode[0]
+		chosen_morse = GameState.morsecode[1]
+		
 	flashMorse()
 
 # Lights up the button/plays a beep in the pattern of the morse code
@@ -79,6 +85,11 @@ func _on_button_pressed() -> void:
 		await get_tree().create_timer(1.0).timeout
 		answer_input.text = ""
 		submitMessage.text = ""
+
+# Registers the Enter Button to submit
+func _process(_delta: float) -> void:
+	if Input.is_key_pressed(KEY_ENTER):
+		_on_button_pressed()
 
 # Warns the user that the loop is starting
 func startMessage(message):

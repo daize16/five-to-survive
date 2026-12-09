@@ -9,7 +9,7 @@ var chosen_word = ""
 var scrambled_word = ""
 
 # Load nodes from the scene
-@onready var label = $Background/Word
+@onready var word = $Background/Word
 @onready var submitMessage = $Background/Label
 @onready var answer_input = $Background/InputText
 @onready var keyboardClick = $KeyboardClick
@@ -17,9 +17,14 @@ var scrambled_word = ""
 
 # Picks an anagram
 func _start() -> void:
-	chosen_word = word_bank.pick_random()
-	scrambled_word = scramble_word(chosen_word)
-	label.text = scrambled_word
+	if GameState.anagram == null:
+		chosen_word = word_bank.pick_random()
+		scrambled_word = scramble_word(chosen_word)
+		GameState.anagram = [chosen_word, scrambled_word]
+	else:
+		chosen_word = GameState.anagram[0]
+		scrambled_word = GameState.anagram[1]
+	word.text = scrambled_word
 
 # Registers the Enter Button to submit
 func _process(_delta: float) -> void:
@@ -51,10 +56,10 @@ func _on_button_pressed() -> void:
 
 # Validation on User Input + Capitalising the display
 func _on_input_text_text_changed(new_text: String) -> void:
-	playKeyboardSound()
 	var filtered_text = ""
 	for character in new_text.to_upper():
 		if character >= "A" and character <= "Z":
+			playKeyboardSound()
 			filtered_text += character
 	answer_input.text = filtered_text
 	answer_input.caret_column = filtered_text.length()

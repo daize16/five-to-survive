@@ -27,6 +27,13 @@ var hightemp: bool = false
 #tracking whether player has racing heart symptom
 var racingHeart: bool = false
 
+# minigame answers
+var anagram = null
+var morsecode = null
+var mazeInfo = null
+var heartBeatRate = null
+
+
 #assigning a minigame to each ingredient at the start of a playthrough
 var ingredient_minigames: Dictionary[String, String] = {}
 

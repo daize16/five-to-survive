@@ -20,14 +20,17 @@ var racingHeart: bool
 # Picks the heart rate
 func _start() -> void:
 	subTitle.text = "Space or left click on each flash"
-	racingHeart = GameState.racingHeart
-	
-	heart.pivot_offset = heart.size / 2
-	if racingHeart:
-		beatSpeed = randf_range(0.3,0.5)
-	else:
-		beatSpeed = randf_range(0.5,1)
+	if GameState.heartBeatRate == null:
+		racingHeart = GameState.racingHeart
 		
+		heart.pivot_offset = heart.size / 2
+		if racingHeart:
+			beatSpeed = randf_range(0.3,0.5)
+		else:
+			beatSpeed = randf_range(0.5,1)
+		GameState.heartBeatRate = beatSpeed
+	else:
+		beatSpeed = GameState.heartBeatRate
 	startGame()
 
 # Runs the game 
