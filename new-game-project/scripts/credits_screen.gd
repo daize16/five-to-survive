@@ -1,7 +1,7 @@
 extends Control
 
-const GAME_SCENE := "res://main.tscn"
-const MAIN_MENU := "res://start_screen.tscn"
+const GAME_SCENE := "res://start_screen.tscn"
+const MAIN_MENU := "res://menu_screen.tscn"
 const CHARS_PER_SECOND := 10.0
 
 const STORY := """Game Developers:

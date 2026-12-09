@@ -1,0 +1,19 @@
+extends Control
+
+const START_SCREEN := "res://start_screen.tscn"
+const CREDITS := "res://credits_screen.tscn"
+const CHARS_PER_SECOND := 20.0
+
+@onready var play_button: Button = $PlayButton
+@onready var settings_button: Button = $SettingsButton
+@onready var settings_menu: Control = $SettingsMenu
+
+
+func _on_play_button_pressed() -> void:
+	get_tree().change_scene_to_file(START_SCREEN)
+
+func _on_credits_pressed() -> void:
+	get_tree().change_scene_to_file(CREDITS)
+
+func _on_quit_game_pressed() -> void:
+	get_tree().quit()

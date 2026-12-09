@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://bf6nxotsvlc5b"]
+
+[ext_resource type="Script" uid="uid://bbwvshtn1t85b" path="res://menu_screen.gd" id="1_ylmtb"]
+[ext_resource type="Texture2D" uid="uid://belb6dlr5sujn" path="res://assets/five_to_survive_title.png" id="2_title"]
+[ext_resource type="PackedScene" uid="uid://d0wufmivl8hbd" path="res://settings_menu.tscn" id="3_settings"]
+
+[node name="MenuScreen" type="Control" unique_id=1751351301]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ylmtb")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=241623053]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2032908804]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="TextureRect" parent="." unique_id=1492256957]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_top = -19.0
+offset_right = 210.0
+offset_bottom = 121.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("2_title")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayButton" type="Button" parent="." unique_id=1277790315]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -46.0
+offset_top = -164.0
+offset_right = 43.0
+offset_bottom = -139.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Play Game"
+
+[node name="SettingsButton" type="Button" parent="." unique_id=710339761]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -278.0
+offset_top = 138.0
+offset_right = -211.0
+offset_bottom = 163.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 16
+text = "Settings"
+
+[node name="Credits" type="Button" parent="." unique_id=889398802]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -49.0
+offset_top = -100.0
+offset_right = 40.0
+offset_bottom = -75.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Credits
+"
+
+[node name="Quit Game" type="Button" parent="." unique_id=1473920438]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -47.0
+offset_top = -68.0
+offset_right = 42.0
+offset_bottom = -43.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Quit Game"
+
+[node name="SettingsMenu" parent="." unique_id=2019267068 instance=ExtResource("3_settings")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="SettingsButton" to="SettingsMenu" method="open"]
+[connection signal="pressed" from="Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="Quit Game" to="." method="_on_quit_game_pressed"]
+[connection signal="visibility_changed" from="SettingsMenu" to="." method="_on_settings_visibility_changed"]
