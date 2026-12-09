@@ -1,8 +1,8 @@
 extends Camera2D
 
 @export var shakiness_enabled := false
-@export var max_shake := 5.0
-@export var start_at := 0.2
+@export var max_shake := 2.0
+@export_range(0.0, 300.0, 1.0) var shake_start_seconds := 45.0
 @export var minigame_layer: CanvasLayer
 @export_range(0.05, 1.0, 0.05) var freezing_slow_speed := 0.35
 @export_range(0.1, 30.0, 0.1) var freezing_end_gap := 4.0
@@ -12,6 +12,9 @@ extends Camera2D
 @export var voices_late_gap := Vector2(5.0, 8.0)
 @export_range(0.1, 10.0, 0.1) var voices_early_duration := 1.2
 @export_range(0.1, 10.0, 0.1) var voices_late_duration := 2.4
+
+# 1.0 is full strength, typing games temporarily set this to 0.3 for easier typing
+var shake_multiplier := 1.0
 
 var freezing_enabled := false
 var fainting_enabled := false
@@ -90,12 +93,13 @@ func _process(_delta: float) -> void:
 			dizziness_timer.start(waiting_time)
 
 	var shake_offset := Vector2.ZERO
+	var seconds_since_start := run_timer.wait_time - run_timer.time_left
 
-	if shakiness_enabled:
-		var shake_progress = maxf(progress - start_at, 0.0) / (1.0 - start_at)
-		var gentle_shake = 0.22 * sqrt(shake_progress)
-		var late_shake = 0.78 * pow(shake_progress, 5.0)
-		var strength = (gentle_shake + late_shake) * max_shake
+	if shakiness_enabled and seconds_since_start >= shake_start_seconds:
+		var seconds_to_ramp_up := maxf(run_timer.wait_time - shake_start_seconds, 1.0)
+		var shake_progress := clampf((seconds_since_start - shake_start_seconds) / seconds_to_ramp_up, 0.0, 1.0)
+		# Start at 10% strength and build gradually to the usual maximum.
+		var strength := lerpf(max_shake * 0.1, max_shake, shake_progress * shake_progress)
 		# Choose either the original random shake or a softer horizontal sway.
 		if PlayerSettings.options["intense_shaking"]:
 			shake_offset = Vector2(
@@ -103,12 +107,13 @@ func _process(_delta: float) -> void:
 				randf_range(-strength, strength)
 			)
 		else:
-			var seconds_since_start := run_timer.wait_time - run_timer.time_left
 			# TAU is one full cycle the sway completes every four seconds
 			var sway_angle := seconds_since_start * TAU / 4.0
 			var max_sway_distance := minf(strength, 1.5)
 			shake_offset.x = sin(sway_angle) * max_sway_distance
 
+	# scale the final movement so both intense shaking and gentle sway are reduced
+	shake_offset *= shake_multiplier
 	offset = shake_offset
 	cupboard_popup.offset = -shake_offset
 	# The minigame is on its own layer, so give it the same motion as the room.

@@ -4,6 +4,10 @@ extends Control
 signal finished(success: bool)
 
 @export var time_limit := 0     # 0 = no limit. Editable per minigame in the Inspector
+
+# marks if a minigame needs the player to type an answer
+@export var uses_typing := false
+
 var _done := false
 @onready var close_button: Button = preload("res://minigame_close_button.tscn").instantiate()
 

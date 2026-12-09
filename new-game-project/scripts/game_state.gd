@@ -31,7 +31,7 @@ var racingHeart: bool = false
 var ingredient_minigames: Dictionary[String, String] = {}
 
 
-func new_run(locations: Array, minigame_paths: Array[String]) -> void:
+func new_run(locations: Array, minigame_paths: Array[String], recipe_ingredients: Array) -> void:
 	lowtemp = false
 	hightemp = false
 	racingHeart = false
@@ -63,10 +63,10 @@ func new_run(locations: Array, minigame_paths: Array[String]) -> void:
 	# Shuffle each ingredient pool into the locations set to that area in the Inspector.
 	fill_locations(INSIDE_INGREDIENTS, inside_locations)
 	fill_locations(OUTSIDE_INGREDIENTS, outside_locations)
-	assign_minigames(minigame_paths)
+	assign_minigames(minigame_paths, recipe_ingredients)
 
 #assigning an individual minigame to an individual ingredient at start of a playthrough
-func assign_minigames(minigame_paths: Array[String]) -> void:
+func assign_minigames(minigame_paths: Array[String], recipe_ingredients: Array) -> void:
 	var ingredient_ids: Array[String] = []
 	for items in contents.values():
 		for ingredient_id: String in items:
@@ -91,17 +91,29 @@ func assign_minigames(minigame_paths: Array[String]) -> void:
 		push_error("No minigames left for the other ingredients")
 		return
 
-	ingredient_ids.shuffle()
 	games.shuffle()
+	var unused_games := games.duplicate()
 
-	# pair the shuffled games with the first ingredients, one game each
-	for index in range(games.size()):
-		ingredient_minigames[ingredient_ids[index]] = games[index]
+	# Give each recipe ingredient a different minigame.
+	for ingredient_id: String in recipe_ingredients:
+		# A bush ingredient may already have the thorn minigame.
+		if ingredient_minigames.has(ingredient_id):
+			continue
 
-	# pick a random game for each ingredient left over, repeats are allowed
-	for index in range(games.size(), ingredient_ids.size()):
-		var game_index := randi_range(0, games.size() - 1)
-		ingredient_minigames[ingredient_ids[index]] = games[game_index]
+		if unused_games.is_empty():
+			push_error("Not enough different minigames for this recipe.")
+			return
+
+		ingredient_minigames[ingredient_id] = unused_games.pop_back()
+		ingredient_ids.erase(ingredient_id)
+
+	# Shuffle the other ingredients and use every remaining game once before repeating.
+	ingredient_ids.shuffle()
+	for ingredient_id in ingredient_ids:
+		if unused_games.is_empty():
+			ingredient_minigames[ingredient_id] = games.pick_random()
+		else:
+			ingredient_minigames[ingredient_id] = unused_games.pop_back()
 
 
 func fill_locations(ingredient_ids: Array, locations: Array) -> void:

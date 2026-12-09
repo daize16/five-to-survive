@@ -11,6 +11,7 @@ anchors_preset = 0
 offset_right = 480.0
 offset_bottom = 270.0
 script = ExtResource("1_0dws1")
+uses_typing = true
 
 [node name="Background" type="ColorRect" parent="." unique_id=334473035]
 layout_mode = 1

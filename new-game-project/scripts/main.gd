@@ -32,12 +32,17 @@ func start_game() -> void:
 				break
 
 	print("Illness: ", current_illness["name"])
-	GameState.new_run(get_tree().get_nodes_in_group("cupboards"), _get_minigame_paths())
+	GameState.new_run(
+		get_tree().get_nodes_in_group("cupboards"),
+		_get_minigame_paths(),
+		current_illness["cure"]
+	)
 	start_symptoms(current_illness["symptoms"])
 	added_ingredients.clear()
 	run_state = "playing"
 	$RunTimer.start()
 	$GameStartSound.play()
+	$BackgroundMusic.play()
 
 func start_symptoms(symptoms: Array) -> void:
 	symptom_effects.shakiness_enabled = symptoms.has("Shakiness")
@@ -128,11 +133,18 @@ func _play_minigame(scene: PackedScene) -> bool:
 	_minigame_active = true
 
 	var game := scene.instantiate() as Minigame
+
+	# use 30% of the usual scrfeen shake effect while a typing game is open
+	symptom_effects.shake_multiplier = 0.3 if game.uses_typing else 1.0
+
 	get_tree().paused = true
 	$MinigameLayer.add_child(game)
 
 	# minigame sends true for a win and false for a loss or esc
 	var won: bool = await game.finished
+
+	# restore normal shaking before returning to the main game
+	symptom_effects.shake_multiplier = 1.0
 	game.queue_free()
 	_minigame_active = false
 
@@ -213,6 +225,7 @@ func finish_run(won: bool) -> void:
 
 	$RunTimer.stop()
 	$GameStartSound.stop()
+	$BackgroundMusic.stop()
 	start_symptoms([])
 	symptom_effects.offset = Vector2.ZERO
 
