@@ -10,11 +10,12 @@ extends Camera2D
 @export_group("Hearing Voices", "voices_")
 @export var voices_early_gap := Vector2(18.0, 24.0)
 @export var voices_late_gap := Vector2(5.0, 8.0)
-@export_range(0.1, 10.0, 0.1) var voices_early_duration := 0.8
+@export_range(0.1, 10.0, 0.1) var voices_early_duration := 1.2
 @export_range(0.1, 10.0, 0.1) var voices_late_duration := 2.4
 
 var freezing_enabled := false
 var fainting_enabled := false
+var _has_fainted := false
 var twitching_enabled := false
 var hallucinations_enabled := false
 
@@ -43,12 +44,16 @@ func _process(_delta: float) -> void:
 		nausea_tint.color.a = intensity * 0.28
 
 	if not fainting_enabled or intensity <= 0.0:
+		_has_fainted = false
 		fainting_timer.stop()
 		fainting_animation.stop()
 		fainting_blackout.color.a = 0.0
 		fainting_blur.hide()
 	elif fainting_timer.is_stopped() and not fainting_animation.is_playing():
 		var gap = randf_range(12.0, 18.0) - intensity * 6.0
+		# Keep the first spell early, then leave more time between spells.
+		if _has_fainted:
+			gap *= 1.25
 		fainting_timer.start(gap)
 
 	if not twitching_enabled or intensity <= 0.0:
@@ -127,6 +132,7 @@ func symptom_intensity(progress: float) -> float:
 
 func _on_fainting_timer_timeout() -> void:
 	if fainting_enabled:
+		_has_fainted = true
 		fainting_animation.play("fainting")
 
 

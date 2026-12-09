@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://creqmocdi3x8m"
+path="res://.godot/imported/title screen music.mp3-2be2711d35528e5ef05f3ea1207bf43e.mp3str"
+
+[deps]
+
+source_file="res://audio/title screen music.mp3"
+dest_files=["res://.godot/imported/title screen music.mp3-2be2711d35528e5ef05f3ea1207bf43e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

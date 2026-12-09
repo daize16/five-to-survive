@@ -1,6 +1,6 @@
 extends Node
 
-# id -> display name + placeholder colour
+# Ingredient details. Set "icon" when the PNG filename differs from the ID.
 const DATA := {
 	"frog_legs":        {"name": "Frog's legs",   "color": Color("7d8a4e")},
 	"spider_silk":      {"name": "Spider silk", "color": Color("d8d2c4")},
@@ -15,7 +15,7 @@ const DATA := {
 	"belladonna_berries": {"name": "Belladonna Berries", "color": Color("8fd0e8")},
 	"mushrooms": {"name": "Mushrooms",      "color": Color("8fd0e8")},
 	"gravemoss": {"name": "Grave moss",      "color": Color("8fd0e8")},
-	"glow_worms": {"name": "Glow worms",      "color": Color("8fd0e8")},
+	"glow_worms": {"name": "Glow worms",      "color": Color("8fd0e8"), "icon": "glow_worm"},
 	"ghost_orchid": {"name": "Ghost Orchid",      "color": Color("8fd0e8")},
 	"well_water": {"name": "Well water",      "color": Color("8fd0e8")}
 }
@@ -32,7 +32,8 @@ func get_texture(id: String) -> Texture2D:
 	if _cache.has(id):
 		return _cache[id]
 	var tex: Texture2D
-	var path := "res://assets/ingredients/%s.png" % id
+	var icon_filename: String = DATA[id].get("icon", id)
+	var path := "res://assets/ingredients/%s.png" % icon_filename
 	if ResourceLoader.exists(path):
 		tex = load(path)
 	else:

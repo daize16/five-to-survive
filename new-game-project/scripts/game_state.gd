@@ -42,7 +42,8 @@ func new_run(locations: Array, minigame_paths: Array[String]) -> void:
 	held_item = ""
 	held_changed.emit("")
 	
-	var random_locations := []
+	var inside_locations := []
+	var outside_locations := []
 	for location in locations:
 		var cupboard_id: String = location.cupboard_id
 		contents[cupboard_id] = []
@@ -54,10 +55,14 @@ func new_run(locations: Array, minigame_paths: Array[String]) -> void:
 		# the well, web, flame stand and grave have fixed ingredients
 		if location.fixed_ingredient != "":
 			contents[cupboard_id].append(location.fixed_ingredient)
+		elif location.ingredient_area == "outside":
+			outside_locations.append(location)
 		else:
-			random_locations.append(location)
+			inside_locations.append(location)
 
-	fill_locations(INSIDE_INGREDIENTS + OUTSIDE_INGREDIENTS, random_locations)
+	# Shuffle each ingredient pool into the locations set to that area in the Inspector.
+	fill_locations(INSIDE_INGREDIENTS, inside_locations)
+	fill_locations(OUTSIDE_INGREDIENTS, outside_locations)
 	assign_minigames(minigame_paths)
 
 #assigning an individual minigame to an individual ingredient at start of a playthrough

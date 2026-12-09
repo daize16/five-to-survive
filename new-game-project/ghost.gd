@@ -6,8 +6,12 @@ extends Sprite2D
 @export var late_gap := 5.0
 @export var early_duration := 2.0
 @export var late_duration := 5.0
+# Skip the quiet intro so the whisper is audible during early, short crossings.
+@export var ghost_sound_start_seconds := 1.3
 
 @onready var appearance_timer: Timer = $AppearanceTimer
+@onready var ghost_sound: AudioStreamPlayer2D = $GhostSound
+@onready var ghost_sound_volume := ghost_sound.volume_linear
 
 var _active := false
 var _intensity := 0.0
@@ -27,6 +31,7 @@ func update_hallucinations(enabled: bool, intensity: float) -> void:
 		_schedule_appearance()
 	else:
 		appearance_timer.stop()
+		ghost_sound.stop()
 		if _drift != null:
 			_drift.kill()
 			_drift = null
@@ -63,6 +68,10 @@ func _on_appearance_timer_timeout() -> void:
 	modulate.a = 0.0
 	show()
 
+	# The sound is a child of the ghost, so it follows the same path.
+	ghost_sound.volume_linear = 0.0
+	ghost_sound.play(ghost_sound_start_seconds)
+
 	#movement, fade in and delayed fade out share one timeline
 	#a tween changes the value slowly over time
 	_drift = create_tween().set_parallel(true)
@@ -70,10 +79,15 @@ func _on_appearance_timer_timeout() -> void:
 	_drift.tween_property(self, "modulate:a", peak_opacity, fade_time)
 	_drift.tween_property(self, "modulate:a", 0.0, fade_time)\
 		.from(peak_opacity).set_delay(duration - fade_time)
+	# Fade the whisper in and out with the sprite.
+	_drift.tween_property(ghost_sound, "volume_linear", ghost_sound_volume, fade_time)
+	_drift.tween_property(ghost_sound, "volume_linear", 0.0, fade_time)\
+		.from(ghost_sound_volume).set_delay(duration - fade_time)
 	_drift.finished.connect(_finish_appearance)
 
 #hide ghost after an appearance
 func _finish_appearance() -> void:
+	ghost_sound.stop()
 	hide()
 	_drift = null
 	_schedule_appearance()
