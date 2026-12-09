@@ -8,6 +8,7 @@ var facing := "right"
 
 #walks slower in pond
 @export var pond_area: Area2D
+@onready var feet_detector: Area2D = $FeetDetector
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -46,7 +47,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		sprite.stop()
 
-	var on_pond := pond_area != null and pond_area.overlaps_body(self)
+	var on_pond := pond_area != null and pond_area.overlaps_area(feet_detector)
 	var terrain_multiplier := 0.3 if on_pond else 1.0
 	velocity = direction * speed * symptom_speed_multiplier * terrain_multiplier
 	move_and_slide()
