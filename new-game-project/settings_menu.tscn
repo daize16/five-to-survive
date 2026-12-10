@@ -66,7 +66,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Master volume"
 
-[node name="MasterVolumeSlider" type="HSlider" parent="Panel/Page/MasterVolume" unique_id=1411799707]
+[node name="MasterVolumeSlider" type="HSlider" parent="Panel/Page/MasterVolume" unique_id=1411799707 groups=["menu_click"]]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 21)
 layout_mode = 2
@@ -89,7 +89,7 @@ theme_override_constants/separation = 3
 [node name="GameHintsRow" type="HBoxContainer" parent="Panel/Page/Toggles"]
 layout_mode = 2
 
-[node name="GameHints" type="CheckButton" parent="Panel/Page/Toggles/GameHintsRow"]
+[node name="GameHints" type="CheckButton" parent="Panel/Page/Toggles/GameHintsRow" groups=["menu_click"]]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -107,7 +107,7 @@ horizontal_alignment = 1
 [node name="SymptomHintsRow" type="HBoxContainer" parent="Panel/Page/Toggles"]
 layout_mode = 2
 
-[node name="SymptomHints" type="CheckButton" parent="Panel/Page/Toggles/SymptomHintsRow"]
+[node name="SymptomHints" type="CheckButton" parent="Panel/Page/Toggles/SymptomHintsRow" groups=["menu_click"]]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -125,7 +125,7 @@ horizontal_alignment = 1
 [node name="SkipWordScramblesRow" type="HBoxContainer" parent="Panel/Page/Toggles" unique_id=399055499]
 layout_mode = 2
 
-[node name="SkipWordScrambles" type="CheckButton" parent="Panel/Page/Toggles/SkipWordScramblesRow" unique_id=646050634]
+[node name="SkipWordScrambles" type="CheckButton" parent="Panel/Page/Toggles/SkipWordScramblesRow" unique_id=646050634 groups=["menu_click"]]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -142,7 +142,7 @@ horizontal_alignment = 1
 [node name="KeyAndDrawerLabelsRow" type="HBoxContainer" parent="Panel/Page/Toggles" unique_id=2050231373]
 layout_mode = 2
 
-[node name="KeyAndDrawerLabels" type="CheckButton" parent="Panel/Page/Toggles/KeyAndDrawerLabelsRow" unique_id=166579852]
+[node name="KeyAndDrawerLabels" type="CheckButton" parent="Panel/Page/Toggles/KeyAndDrawerLabelsRow" unique_id=166579852 groups=["menu_click"]]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -159,7 +159,7 @@ horizontal_alignment = 1
 [node name="IntenseShakingRow" type="HBoxContainer" parent="Panel/Page/Toggles" unique_id=268632279]
 layout_mode = 2
 
-[node name="IntenseShaking" type="CheckButton" parent="Panel/Page/Toggles/IntenseShakingRow" unique_id=1120250085]
+[node name="IntenseShaking" type="CheckButton" parent="Panel/Page/Toggles/IntenseShakingRow" unique_id=1120250085 groups=["menu_click"]]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -176,7 +176,7 @@ horizontal_alignment = 1
 [node name="VisibilityAidsRow" type="HBoxContainer" parent="Panel/Page/Toggles" unique_id=977600874]
 layout_mode = 2
 
-[node name="VisibilityAids" type="CheckButton" parent="Panel/Page/Toggles/VisibilityAidsRow" unique_id=482815154]
+[node name="VisibilityAids" type="CheckButton" parent="Panel/Page/Toggles/VisibilityAidsRow" unique_id=482815154 groups=["menu_click"]]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -200,7 +200,7 @@ autowrap_mode = 2
 [node name="BottomButtons" type="HBoxContainer" parent="Panel/Page" unique_id=1543386042]
 layout_mode = 2
 
-[node name="RestoreDefaults" type="Button" parent="Panel/Page/BottomButtons" unique_id=1146875046]
+[node name="RestoreDefaults" type="Button" parent="Panel/Page/BottomButtons" unique_id=1146875046 groups=["menu_click"]]
 custom_minimum_size = Vector2(0, 22)
 layout_mode = 2
 text = "Restore defaults"
@@ -210,7 +210,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="Back" type="Button" parent="Panel/Page/BottomButtons" unique_id=1986187833]
+[node name="Back" type="Button" parent="Panel/Page/BottomButtons" unique_id=1986187833 groups=["menu_click"]]
 custom_minimum_size = Vector2(65, 22)
 layout_mode = 2
 size_flags_horizontal = 8

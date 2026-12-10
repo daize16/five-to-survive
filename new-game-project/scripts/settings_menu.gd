@@ -32,6 +32,7 @@ func _input(event: InputEvent) -> void:
 	if is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
 		# Consume Esc here so it can't also skip the story.
 		get_viewport().set_input_as_handled()
+		IntroMusic.menu_click.play_click()
 		hide()
 
 func _on_master_volume_changed(value: float) -> void:

@@ -1,8 +1,10 @@
 extends AudioStreamPlayer
 
 @export var fade_seconds := 1.0
+@export_range(0.0, 1.0) var click_music_volume := 0.5
 
 @onready var full_volume := volume_linear
+@onready var menu_click = $MenuClick
 
 var fade: Tween
 
@@ -11,7 +13,7 @@ func play_intro() -> void:
 	if fade:
 		fade.kill()
 		fade = null
-	volume_linear = full_volume
+	volume_linear = full_volume * click_music_volume if menu_click.playing else full_volume
 	if not playing:
 		play()
 
@@ -27,3 +29,11 @@ func _finish_fade() -> void:
 	stop()
 	volume_linear = full_volume
 	fade = null
+
+func _on_menu_click_started() -> void:
+	if playing and fade == null:
+		volume_linear = full_volume * click_music_volume
+
+func _on_menu_click_finished() -> void:
+	if playing and fade == null:
+		volume_linear = full_volume

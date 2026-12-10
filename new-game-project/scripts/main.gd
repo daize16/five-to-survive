@@ -250,7 +250,6 @@ func finish_run(won: bool) -> void:
 		return
 
 	$RunTimer.stop()
-	$GameStartSound.stop()
 	$BackgroundMusic.stop()
 	start_symptoms([])
 	symptom_effects.offset = Vector2.ZERO

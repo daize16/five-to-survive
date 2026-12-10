@@ -22,4 +22,7 @@ func _on_credits_pressed() -> void:
 
 # quit game
 func _on_quit_game_pressed() -> void:
+	get_tree().paused = true
+	IntroMusic.menu_click.play_click()
+	await IntroMusic.menu_click.click_finished
 	get_tree().quit()

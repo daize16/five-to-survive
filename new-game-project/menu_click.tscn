@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" uid="uid://bu52ker1yvt38" path="res://audio/minigames/universfield-bubble-pop-06-351337.mp3" id="1_pop"]
+[ext_resource type="Script" path="res://scripts/menu_click.gd" id="2_script"]
+
+[node name="MenuClick" type="AudioStreamPlayer"]
+process_mode = 3
+stream = ExtResource("1_pop")
+volume_db = -9.0
+pitch_scale = 0.8
+script = ExtResource("2_script")
+start_seconds = 0.1
+
+[node name="StopTimer" type="Timer" parent="."]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="timeout" from="StopTimer" to="." method="_on_stop_timer_timeout"]
