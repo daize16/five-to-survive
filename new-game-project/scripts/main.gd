@@ -213,7 +213,7 @@ func add_to_cauldron() -> void:
 	var recipe: Array = current_illness["cure"]
 
 	if not recipe.has(ingredient) or added_ingredients.has(ingredient):
-		$HUD.flash("That ingredient didn't help. Check the book again", 4.0, true)
+		$HUD.flash("That ingredient didn't help. Check the book again", 3.0, true)
 		_play_cauldron_smoke()
 		return
 
