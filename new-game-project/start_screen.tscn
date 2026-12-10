@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://cimimkph8xvlw" path="res://start_screen.gdshader" id="2_k1na2"]
 [ext_resource type="Texture2D" uid="uid://belb6dlr5sujn" path="res://assets/five_to_survive_title.png" id="2_title"]
 [ext_resource type="PackedScene" uid="uid://d0wufmivl8hbd" path="res://settings_menu.tscn" id="3_settings"]
+[ext_resource type="AudioStream" uid="uid://f47i6v7ne8l0" path="res://audio/freesound_community-oldfashioned-typewriter-20367.mp3" id="4_typewriter"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3il5h"]
 shader = ExtResource("2_k1na2")
@@ -17,6 +18,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ncxyx")
+typewriter_start_seconds = 0.78
+
+[node name="Typewriter" type="AudioStreamPlayer" parent="." unique_id=2117677770]
+stream = ExtResource("4_typewriter")
+volume_db = 8.0
+pitch_scale = 2.0
+
+[node name="Background" type="ColorRect" parent="." unique_id=235038898]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [node name="Blur" type="ColorRect" parent="." unique_id=677014621]
 material = SubResource("ShaderMaterial_3il5h")
@@ -93,4 +110,3 @@ visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="SettingsButton" to="SettingsMenu" method="open"]
-[connection signal="visibility_changed" from="SettingsMenu" to="." method="_on_settings_visibility_changed"]

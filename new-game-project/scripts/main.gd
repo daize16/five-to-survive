@@ -17,6 +17,7 @@ var added_ingredients: Array = []
 var _minigame_active := false
 
 func _ready() -> void:
+	IntroMusic.fade_out()
 	for c: Cupboard in get_tree().get_nodes_in_group("cupboards"):
 		c.opened.connect(_on_cupboard_opened)
 	$Actors/BookLectern.clicked.connect(_on_book_clicked)
@@ -25,6 +26,7 @@ func _ready() -> void:
 	if GameState.play_wake_intro:
 		GameState.play_wake_intro = false
 		run_state = "menu"
+		$HUD.hide()
 		get_tree().paused = true                # the world waits while the eyes open
 		wake.finished.connect(_on_wake_finished)
 		wake.play()
@@ -56,7 +58,7 @@ func start_symptoms(symptoms: Array) -> void:
 	$HUD.set_symptom_hints(symptoms)
 	symptom_effects.shakiness_enabled = symptoms.has("Shakiness")
 	$HUD/SymptomOverlay/NauseaTint.visible = symptoms.has("Nausea")
-	symptom_effects.freezing_enabled = symptoms.has("Freezing")
+	symptom_effects.set_freezing(symptoms.has("Freezing"))
 	# Testing kit results
 	GameState.lowtemp = symptoms.has("Freezing")
 	GameState.hightemp = symptoms.has("Overheating")
@@ -66,6 +68,8 @@ func start_symptoms(symptoms: Array) -> void:
 	symptom_effects.twitching_enabled = symptoms.has("Twitching")
 	symptom_effects.set_hearing_voices(symptoms.has("Hearing Voices"))
 	symptom_effects.hallucinations_enabled = symptoms.has("Hallucinations")
+	# Wolfsbane's Bite already opens with the nausea tint.
+	symptom_effects.hallucinations_start_seconds = 20.0 if current_illness.get("name") == "Wolfsbane's Bite" else 0.0
 	
 # ---------- Cupboards + minigames ----------
 
@@ -287,5 +291,6 @@ func _on_credits_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://credits_screen.tscn")
 	
 func _on_wake_finished() -> void:
+	$HUD.show()
 	get_tree().paused = false
 	start_game()

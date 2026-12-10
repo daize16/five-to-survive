@@ -20,15 +20,14 @@ var _drift: Tween
 #controlling whether ghost should be showing or not and for how long
 func update_hallucinations(enabled: bool, intensity: float) -> void:
 	_intensity = clampf(intensity, 0.0, 1.0)
-	var should_be_active := enabled and _intensity > 0.0
-
-	if should_be_active == _active:
+	if enabled == _active:
 		return
 
-	_active = should_be_active
+	_active = enabled
 
 	if _active:
-		_schedule_appearance()
+		# Show the opening ghost immediately. Later ones still use the random gap.
+		_on_appearance_timer_timeout()
 	else:
 		appearance_timer.stop()
 		ghost_sound.stop()

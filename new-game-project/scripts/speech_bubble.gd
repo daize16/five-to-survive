@@ -1,6 +1,9 @@
 class_name SpeechBubble
 extends Node2D
 
+const BUBBLE_SECONDS := 3.0
+const COOLDOWN_MS := 10_000
+
 @export var offset := Vector2(0, -24)
 @export var debug_test := false          # tick once to force a test bubble after 1 second
 
@@ -8,8 +11,7 @@ extends Node2D
 
 var _target: Node2D
 var _tween: Tween
-var _pending: Array[String] = []
-var _active_line := ""
+var next_bubble_at := 0
 
 func _ready() -> void:
 	_target = get_parent() as Node2D
@@ -23,44 +25,50 @@ func _ready() -> void:
 		say("Test bubble")
 
 func _process(_delta: float) -> void:
-	# A clue queued during a menu starts when the cabin is visible again.
-	if _active_line == "" and _tween == null and not _pending.is_empty():
-		_show_next()
 	if visible:
-		_position_bubble()
+		if PlayerSettings.options["symptom_hints"]:
+			_position_bubble()
+		else:
+			clear()
 
-# Give each line time to be read when two symptoms happen together.
-func say(text: String) -> void:
-	_pending.append(text)
-
-# Show a line tied to an active effect and save any interrupted clue for later.
-func set_active_line(text: String) -> void:
-	_active_line = text
-	if text == "":
-		hide()
+func say(message: String) -> void:
+	var now := Time.get_ticks_msec()
+	if not PlayerSettings.options["symptom_hints"] or message == "" or not can_process() or visible or now < next_bubble_at:
 		return
-	if _tween:
-		_pending.push_front(label.text)
-		_tween.kill()
-		_tween = null
-	_display(text)
 
-func clear() -> void:
-	_active_line = ""
-	_pending.clear()
-	if _tween:
-		_tween.kill()
-		_tween = null
-	hide()
-
-func _show_next() -> void:
-	_display(_pending.pop_front())
+	_display(message)
+	next_bubble_at = now + COOLDOWN_MS
 	_tween = create_tween()
-	_tween.tween_interval(2.5)
+	_tween.tween_interval(BUBBLE_SECONDS)
 	_tween.tween_callback(func() -> void:
 		_tween = null
 		hide()
 	)
+
+func set_active_line(message: String) -> void:
+	if not PlayerSettings.options["symptom_hints"]:
+		clear()
+		return
+
+	if message == "":
+		# Ending an episode should only hide its own bubble.
+		if _tween == null:
+			hide()
+		return
+
+	# Show the episode immediately, even during a regular bubble's cooldown.
+	if _tween:
+		_tween.kill()
+		_tween = null
+	_display(message)
+	next_bubble_at = Time.get_ticks_msec() + COOLDOWN_MS
+
+func clear() -> void:
+	next_bubble_at = 0
+	if _tween:
+		_tween.kill()
+		_tween = null
+	hide()
 
 func _display(text: String) -> void:
 	# Fit the label to the whole line, including the speech texture's padding.

@@ -13,7 +13,7 @@
 
 [sub_resource type="Gradient" id="Gradient_x55ar"]
 offsets = PackedFloat32Array(0.03773585, 1)
-colors = PackedColorArray(0.21804544, 0.13431153, 0.043279, 1, 0, 0, 0, 1)
+colors = PackedColorArray(0.075, 0.075, 0.075, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_csdst"]
 gradient = SubResource("Gradient_x55ar")
@@ -48,7 +48,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ylmtb")
 
-[node name="Backdrop" type="Control" parent="." unique_id=2099950829]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=2099950829]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,6 +56,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [node name="Glow2" type="Sprite2D" parent="Backdrop" unique_id=46925755]
 texture_filter = 1
@@ -209,4 +210,3 @@ layout_mode = 1
 [connection signal="pressed" from="SettingsButton" to="SettingsMenu" method="open"]
 [connection signal="pressed" from="Credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="Quit Game" to="." method="_on_quit_game_pressed"]
-[connection signal="visibility_changed" from="SettingsMenu" to="." method="_on_settings_visibility_changed"]

@@ -13,7 +13,10 @@ Look in the cupboards in the cabin, and in the garden, for the ingredients to br
 
 You have five minutes to survive."""
 
+@export var typewriter_start_seconds := 0.0
+
 @onready var story: Label = $Story
+@onready var typewriter: AudioStreamPlayer = $Typewriter
 
 var _tween: Tween
 var _done := false
@@ -24,8 +27,10 @@ func _ready() -> void:
 	_run()
 
 func _run() -> void:
+	typewriter.play(typewriter_start_seconds)
 	_tween = create_tween()
 	_tween.tween_property(story, "visible_ratio", 1.0, STORY.length() / CHARS_PER_SECOND)
+	_tween.tween_callback(typewriter.stop)
 	_tween.tween_interval(HOLD_AFTER_TEXT)
 	_tween.tween_property(story, "modulate:a", 0.0, 0.8)
 	await _tween.finished
@@ -33,12 +38,13 @@ func _run() -> void:
 
 func _go() -> void:
 	_done = true
+	typewriter.stop()
 	GameState.play_wake_intro = true        # tells main.tscn to open the eyes
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 # Click or press a key to skip
 func _unhandled_input(event: InputEvent) -> void:
-	if _done:
+	if _done or $SettingsMenu.visible or event.is_echo():
 		return
 	if (event is InputEventMouseButton or event is InputEventKey) and event.pressed:
 		get_viewport().set_input_as_handled()
@@ -46,5 +52,4 @@ func _unhandled_input(event: InputEvent) -> void:
 		_go()
 
 func _start_game() -> void:
-	IntroMusic.stop()
 	get_tree().change_scene_to_file(GAME_SCENE)
