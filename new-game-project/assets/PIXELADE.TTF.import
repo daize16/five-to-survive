@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://g6wx1qncoel5"
-path="res://.godot/imported/PIXELADE.TTF-b065f8da3f25386f43e518a60515d0a4.fontdata"
+uid="uid://d38bbfh5kx3ls"
+path="res://.godot/imported/PIXELADE.TTF-2e5092879760c2c2a37d6d0fa0de1b5e.fontdata"
 
 [deps]
 
-source_file="res://PIXELADE.TTF"
-dest_files=["res://.godot/imported/PIXELADE.TTF-b065f8da3f25386f43e518a60515d0a4.fontdata"]
+source_file="res://assets/PIXELADE.TTF"
+dest_files=["res://.godot/imported/PIXELADE.TTF-2e5092879760c2c2a37d6d0fa0de1b5e.fontdata"]
 
 [params]
 
