@@ -1,24 +1,13 @@
 [gd_scene format=3 uid="uid://cuqeepyn32jy0"]
 
 [ext_resource type="Script" uid="uid://bbwvshtn1t85b" path="res://scripts/menu_screen.gd" id="1_ylmtb"]
-[ext_resource type="Script" uid="uid://b4p016lvl5r2j" path="res://glow.gd" id="2_0ft63"]
+[ext_resource type="Script" uid="uid://b4p016lvl5r2j" path="res://scripts/glow.gd" id="2_68vtp"]
 [ext_resource type="Texture2D" uid="uid://belb6dlr5sujn" path="res://assets/five_to_survive_title.png" id="2_title"]
 [ext_resource type="PackedScene" uid="uid://d0wufmivl8hbd" path="res://settings_menu.tscn" id="3_settings"]
 [ext_resource type="Texture2D" uid="uid://dflh3630rhvyv" path="res://assets/cauldron_refined.png" id="3_y8ko8"]
 [ext_resource type="Script" uid="uid://wxo6b4bb0lph" path="res://scripts/cauldron_start.gd" id="4_gvolf"]
 [ext_resource type="Texture2D" uid="uid://c77cj0feev4gr" path="res://assets/cauldron_smoke.png" id="6_x55ar"]
 [ext_resource type="AudioStream" uid="uid://cki110h205el5" path="res://audio/cauldron smoke.mp3" id="8_4oumy"]
-
-[sub_resource type="Gradient" id="Gradient_x55ar"]
-offsets = PackedFloat32Array(0.03773585, 1)
-colors = PackedColorArray(0.075, 0.075, 0.075, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_csdst"]
-gradient = SubResource("Gradient_x55ar")
-width = 16
-height = 16
-fill = 1
-fill_from = Vector2(0.46470588, 0.47941175)
 
 [sub_resource type="Gradient" id="Gradient_csdst"]
 offsets = PackedFloat32Array(0, 0.6933962)
@@ -56,18 +45,11 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Glow2" type="Sprite2D" parent="Backdrop" unique_id=46925755]
-texture_filter = 1
-position = Vector2(248, 148)
-scale = Vector2(31.247, 20.442)
-texture = SubResource("GradientTexture2D_csdst")
-script = ExtResource("2_0ft63")
-
 [node name="Glow" type="Sprite2D" parent="Backdrop" unique_id=580322156]
 position = Vector2(239, 190)
 scale = Vector2(1.125, 1.1699219)
 texture = SubResource("GradientTexture2D_gvolf")
-script = ExtResource("2_0ft63")
+script = ExtResource("2_68vtp")
 
 [node name="Cauldron" type="Sprite2D" parent="Backdrop" unique_id=1408063854]
 texture_filter = 1

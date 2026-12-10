@@ -2,5 +2,10 @@
 
 [ext_resource type="FontFile" uid="uid://d38bbfh5kx3ls" path="res://assets/PIXELADE.TTF" id="1_6pma3"]
 
+[sub_resource type="FontVariation" id="FontVariation_oyisu"]
+base_font = ExtResource("1_6pma3")
+spacing_top = -2
+spacing_bottom = -2
+
 [resource]
-default_font = ExtResource("1_6pma3")
+default_font = SubResource("FontVariation_oyisu")

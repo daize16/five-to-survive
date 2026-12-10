@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dtvfi0ha4xhvh" path="res://scripts/credits_screen.gd" id="1_cb4i0"]
 [ext_resource type="Texture2D" uid="uid://belb6dlr5sujn" path="res://assets/five_to_survive_title.png" id="2_r12fk"]
-[ext_resource type="AudioStream" uid="uid://f47i6v7ne8l0" path="res://audio/freesound_community-oldfashioned-typewriter-20367.mp3" id="3_r12fk"]
 
 [node name="CreditsScreen" type="Control" unique_id=1751351301]
 layout_mode = 3
@@ -90,11 +89,6 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Main Menu
 "
-
-[node name="Typewriter" type="AudioStreamPlayer" parent="." unique_id=1012311470]
-stream = ExtResource("3_r12fk")
-volume_db = 8.0
-pitch_scale = 2.0
 
 [connection signal="pressed" from="ReplayButton" to="." method="_on_replay_button_pressed"]
 [connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]

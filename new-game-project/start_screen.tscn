@@ -1,14 +1,9 @@
 [gd_scene format=3 uid="uid://bf6nxotsvlc5b"]
 
 [ext_resource type="Script" uid="uid://dwdpr0om8x2m7" path="res://scripts/start_screen.gd" id="1_ncxyx"]
-[ext_resource type="Shader" uid="uid://cimimkph8xvlw" path="res://start_screen.gdshader" id="2_k1na2"]
 [ext_resource type="Texture2D" uid="uid://belb6dlr5sujn" path="res://assets/five_to_survive_title.png" id="2_title"]
 [ext_resource type="PackedScene" uid="uid://d0wufmivl8hbd" path="res://settings_menu.tscn" id="3_settings"]
 [ext_resource type="AudioStream" uid="uid://f47i6v7ne8l0" path="res://audio/freesound_community-oldfashioned-typewriter-20367.mp3" id="4_typewriter"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3il5h"]
-shader = ExtResource("2_k1na2")
-shader_parameter/blur = 5.0
 
 [node name="StartScreen" type="Control" unique_id=1751351301]
 layout_mode = 3
@@ -34,12 +29,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
-
-[node name="Blur" type="ColorRect" parent="." unique_id=677014621]
-material = SubResource("ShaderMaterial_3il5h")
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
 
 [node name="Story" type="Label" parent="." unique_id=196569543]
 custom_maximum_size = Vector2(380, 150)
