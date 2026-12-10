@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://cj28fbq7t22gw"]
+
+[ext_resource type="Script" uid="uid://wx1ewhysiprq" path="res://Minigame Scripts/maze.gd" id="1_2v24g"]
+[ext_resource type="Script" uid="uid://c75vg3fls8cfj" path="res://Minigame Scripts/maze_generator.gd" id="1_7cc2s"]
+[ext_resource type="Texture2D" uid="uid://cpbnwgs1rivgd" path="res://assets/tiles/floor_tileset.png" id="2_2v24g"]
+[ext_resource type="Texture2D" uid="uid://deuqtvh76dlj6" path="res://assets/tiles/walls_tileset.png" id="3_ps4g7"]
+[ext_resource type="Script" uid="uid://crxufgybltmac" path="res://Minigame Scripts/mazeplayer.gd" id="4_7cc2s"]
+[ext_resource type="Texture2D" uid="uid://6le741dyrvb8" path="res://Minigame Assets/maze/fallingCharLeft.png" id="6_4mdvr"]
+[ext_resource type="Texture2D" uid="uid://bgxenwx6yy3r8" path="res://Minigame Assets/maze/fallingCharRight.png" id="7_7qeya"]
+[ext_resource type="Texture2D" uid="uid://8ejbmfpl4xop" path="res://Minigame Assets/maze/flyingCharLeft2.png" id="8_li2au"]
+[ext_resource type="Texture2D" uid="uid://biqrixf4ciju6" path="res://Minigame Assets/maze/flyingCharLeft.png" id="9_ysu85"]
+[ext_resource type="Texture2D" uid="uid://dm5si0pjycvbe" path="res://Minigame Assets/maze/flyingCharLeft3.png" id="10_l1lj0"]
+[ext_resource type="Script" uid="uid://dq8tnh34f07sa" path="res://Minigame Scripts/mazegoal.gd" id="11_ps4g7"]
+[ext_resource type="Texture2D" uid="uid://cuxt07vvflsau" path="res://Minigame Assets/maze/flyingCharRight2.png" id="11_uwm61"]
+[ext_resource type="Texture2D" uid="uid://cb8pf6jvwmkrr" path="res://Minigame Assets/maze/flyingCharRight.png" id="12_r657q"]
+[ext_resource type="Texture2D" uid="uid://bwal3u8cm1nk2" path="res://Minigame Assets/maze/flyingCharRight3.png" id="13_se4sa"]
+[ext_resource type="Texture2D" uid="uid://clwsdosm8o6gf" path="res://Minigame Assets/maze/maze_character_left.png" id="14_1wqdo"]
+[ext_resource type="Texture2D" uid="uid://djeqnte4gi6q4" path="res://Minigame Assets/maze/maze_character.png" id="15_hnks4"]
+[ext_resource type="Texture2D" uid="uid://cgkx7clexqni1" path="res://Minigame Assets/maze/gateway.png" id="17_4mdvr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pgab2"]
+texture = ExtResource("2_2v24g")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jy72r"]
+texture = ExtResource("3_ps4g7")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_mrxbh"]
+sources/0 = SubResource("TileSetAtlasSource_pgab2")
+sources/1 = SubResource("TileSetAtlasSource_jy72r")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mjrf4"]
+texture = ExtResource("3_ps4g7")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_dj01w"]
+physics_layer_0/collision_layer = 128
+physics_layer_0/collision_mask = 128
+sources/0 = SubResource("TileSetAtlasSource_mjrf4")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gx0ov"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_4mdvr")
+}],
+"loop": 1,
+"name": &"fall_down_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_7qeya")
+}],
+"loop": 1,
+"name": &"fall_down_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.7,
+"texture": ExtResource("8_li2au")
+}, {
+"duration": 0.7,
+"texture": ExtResource("9_ysu85")
+}, {
+"duration": 0.7,
+"texture": ExtResource("10_l1lj0")
+}],
+"loop": 1,
+"name": &"fly_up_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.7,
+"texture": ExtResource("11_uwm61")
+}, {
+"duration": 0.7,
+"texture": ExtResource("12_r657q")
+}, {
+"duration": 0.7,
+"texture": ExtResource("13_se4sa")
+}],
+"loop": 1,
+"name": &"fly_up_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_1wqdo")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_hnks4")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0m5fb"]
+radius = 8.0
+height = 28.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2v24g"]
+radius = 4.0
+height = 8.0
+
+[node name="Maze" type="Control" unique_id=2135215241]
+custom_minimum_size = Vector2(480, 270)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 480.0
+offset_bottom = 270.0
+script = ExtResource("1_2v24g")
+
+[node name="MazeGame" type="Node2D" parent="." unique_id=812995541]
+position = Vector2(75, 0)
+
+[node name="MazeGenerator" type="Node2D" parent="MazeGame" unique_id=1226674180 node_paths=PackedStringArray("player", "exit")]
+script = ExtResource("1_7cc2s")
+player = NodePath("../Player")
+exit = NodePath("../../Goal")
+metadata/_edit_group_ = true
+
+[node name="FloorLayer" type="TileMapLayer" parent="MazeGame/MazeGenerator" unique_id=332026446]
+tile_set = SubResource("TileSet_mrxbh")
+
+[node name="WallLayer" type="TileMapLayer" parent="MazeGame/MazeGenerator" unique_id=2090477689]
+tile_set = SubResource("TileSet_dj01w")
+
+[node name="Player" type="CharacterBody2D" parent="MazeGame" unique_id=1245996166]
+position = Vector2(87, 39)
+scale = Vector2(0.5, 0.5)
+collision_layer = 128
+collision_mask = 128
+script = ExtResource("4_7cc2s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MazeGame/Player" unique_id=895884355]
+sprite_frames = SubResource("SpriteFrames_gx0ov")
+animation = &"fly_up_left"
+
+[node name="WalkCollision" type="CollisionShape2D" parent="MazeGame/Player" unique_id=1403571208]
+position = Vector2(-2.1457672e-06, -2.861023e-06)
+shape = SubResource("CapsuleShape2D_0m5fb")
+
+[node name="FlyCollision" type="CollisionShape2D" parent="MazeGame/Player" unique_id=25985976]
+visible = false
+shape = SubResource("CapsuleShape2D_0m5fb")
+
+[node name="FallCollision" type="CollisionShape2D" parent="MazeGame/Player" unique_id=728608703]
+visible = false
+position = Vector2(0, -2)
+shape = SubResource("CapsuleShape2D_0m5fb")
+
+[node name="Goal" type="Area2D" parent="." unique_id=1219531513 node_paths=PackedStringArray("player")]
+position = Vector2(9, 4)
+collision_layer = 128
+collision_mask = 128
+script = ExtResource("11_ps4g7")
+player = NodePath("../MazeGame/Player")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Goal" unique_id=73625735]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("17_4mdvr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=1506205914]
+shape = SubResource("CapsuleShape2D_2v24g")
+
+[node name="Label" type="Label" parent="." unique_id=1859666921]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 103.0
+offset_right = 54.0
+offset_bottom = 126.0
+
+[connection signal="body_entered" from="Goal" to="Goal" method="_on_body_entered"]
+[connection signal="reached" from="Goal" to="." method="_on_goal_reached"]

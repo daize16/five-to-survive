@@ -16,15 +16,23 @@ var dead_ends: Array[Vector2i] = []
 
 # Sets up the maze, player start location and goal location
 func _ready() -> void:
-	generateMaze()
+	var ingredient_id = GameState.current_ingredient_id
+	if GameState.mazeInfo.has(ingredient_id):
+		maze = GameState.mazeInfo[ingredient_id][0]
+		goal_cell = GameState.mazeInfo[ingredient_id][1]
+	else:
+		generateMaze()
+		pickGoal()
+		GameState.mazeInfo[ingredient_id] = [maze, goal_cell]
+		
 	var start_cell = Vector2i(1, 1)
 	player.global_position = wall_layer.to_global(
 		wall_layer.map_to_local(start_cell)
 	)
-	pickGoal()
 	exit.global_position = wall_layer.to_global(
 		wall_layer.map_to_local(goal_cell)
 	)
+	drawTiles(maze)
 
 
 # Runs the DFS to create the maze
@@ -91,7 +99,6 @@ func generateMaze():
 				dead_ends.append(dead_end)
 			stack.pop_back()
 			
-	drawTiles(maze)
 
 # Draws the maze on the screen based on the precalculated arrangement
 func drawTiles(maze_arrangement):

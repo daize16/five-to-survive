@@ -110,6 +110,9 @@ func _on_ingredient_selected(cupboard: Cupboard, ingredient_id: String) -> void:
 
 	# hide the popup while keeping the world paused
 	popup.hide()
+	
+	GameState.current_ingredient_id = ingredient_id
+	
 	var won := await _play_minigame(load(game_path))
 
 	# the main timer can expire while the minigame is open
