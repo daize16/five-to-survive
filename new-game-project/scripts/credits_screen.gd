@@ -25,6 +25,7 @@ var _done := false
 var _tween: Tween
 
 func _ready() -> void:
+	get_tree().paused = false
 	typewriter.play(typewriter_start_seconds)
 	credits.text = CREDITS
 	credits.visible_ratio = 0.0 # start with nothing shown

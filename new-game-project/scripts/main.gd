@@ -68,8 +68,6 @@ func start_symptoms(symptoms: Array) -> void:
 	symptom_effects.twitching_enabled = symptoms.has("Twitching")
 	symptom_effects.set_hearing_voices(symptoms.has("Hearing Voices"))
 	symptom_effects.hallucinations_enabled = symptoms.has("Hallucinations")
-	# Wolfsbane's Bite already opens with the nausea tint.
-	symptom_effects.hallucinations_start_seconds = 20.0 if current_illness.get("name") == "Wolfsbane's Bite" else 0.0
 	
 # ----- Cupboards + minigames ----------
 

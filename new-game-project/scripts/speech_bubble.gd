@@ -4,6 +4,8 @@ extends Node2D
 const BUBBLE_SECONDS := 3.0
 const COOLDOWN_MS := 10_000
 
+enum ActiveHint { FREEZING, DIZZINESS }
+
 @export var offset := Vector2(0, -24)
 @export var debug_test := false          # tick once to force a test bubble after 1 second
 
@@ -11,6 +13,7 @@ const COOLDOWN_MS := 10_000
 
 var _target: Node2D
 var _tween: Tween
+var _active_lines: Dictionary[ActiveHint, String] = {}
 var next_bubble_at := 0
 
 func _ready() -> void:
@@ -45,26 +48,35 @@ func say(message: String) -> void:
 		hide()
 	)
 
-func set_active_line(message: String) -> void:
+func set_active_line(hint: ActiveHint, message: String) -> void:
 	if not PlayerSettings.options["symptom_hints"]:
 		clear()
 		return
 
 	if message == "":
-		# Ending an episode should only hide its own bubble.
+		_active_lines.erase(hint)
+	else:
+		_active_lines[hint] = message
+
+	# Keep the controls warning visible if both effects are active.
+	var active_message: String = _active_lines.get(ActiveHint.DIZZINESS, _active_lines.get(ActiveHint.FREEZING, ""))
+	if active_message == "":
 		if _tween == null:
 			hide()
+		return
+	if visible and _tween == null and label.text == active_message:
 		return
 
 	# Show the episode immediately, even during a regular bubble's cooldown.
 	if _tween:
 		_tween.kill()
 		_tween = null
-	_display(message)
+	_display(active_message)
 	next_bubble_at = Time.get_ticks_msec() + COOLDOWN_MS
 
 func clear() -> void:
 	next_bubble_at = 0
+	_active_lines.clear()
 	if _tween:
 		_tween.kill()
 		_tween = null

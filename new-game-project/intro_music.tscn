@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://kco0875bwpaw"]
 
 [ext_resource type="AudioStream" uid="uid://creqmocdi3x8m" path="res://audio/title screen music.mp3" id="1_gmwsh"]
+[ext_resource type="Script" uid="uid://bjdiqjbngwbja" path="res://scripts/intro_music.gd" id="2_fade"]
 [ext_resource type="PackedScene" path="res://menu_click.tscn" id="3_menu_click"]
-[ext_resource type="Script" path="res://scripts/intro_music.gd" id="2_fade"]
 
 [node name="IntroMusic" type="AudioStreamPlayer" unique_id=102052382]
 process_mode = 3
@@ -12,7 +12,7 @@ autoplay = true
 parameters/looping = true
 script = ExtResource("2_fade")
 
-[node name="MenuClick" parent="." instance=ExtResource("3_menu_click")]
+[node name="MenuClick" parent="." unique_id=1866937877 instance=ExtResource("3_menu_click")]
 
-[connection signal="click_started" from="MenuClick" to="." method="_on_menu_click_started"]
 [connection signal="click_finished" from="MenuClick" to="." method="_on_menu_click_finished"]
+[connection signal="click_started" from="MenuClick" to="." method="_on_menu_click_started"]

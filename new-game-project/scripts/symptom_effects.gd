@@ -4,8 +4,10 @@ extends Camera2D
 # Twitching starts at 15 seconds but its bubble can only show from 40 seconds
 const DIZZINESS_START_SECONDS := 90.0
 const HEARING_VOICES_START_SECONDS := 85.0
+const HALLUCINATIONS_START_SECONDS := 10.0
 const TWITCH_START_SECONDS := 15.0
 const TWITCH_HINT_START_SECONDS := 40.0
+const FREEZING_HINT_START_SECONDS := 20.0
 const TWITCH_NORMAL_PACE_SECONDS := 120.0
 const NAUSEA_MIN_ALPHA := 0.06 # Keeps a bit of a green tint visible from the start
 
@@ -35,7 +37,6 @@ var fainting_enabled := false
 var _has_fainted := false # Separates the first fainting delay from the later gaps
 var twitching_enabled := false
 var hallucinations_enabled := false
-var hallucinations_start_seconds := 0.0
 
 @onready var twitch_timer: Timer = $TwitchTimer
 @onready var freezing_gap_timer: Timer = $FreezingGapTimer
@@ -78,9 +79,9 @@ func _process(_delta: float) -> void:
 	var progress := seconds_since_start / run_timer.wait_time
 	var intensity = symptom_intensity(progress) #General variable made to scale ALL the effects same amount as each other over time
 
-	## The ghost script takes over once hallucinations are enabled and their start time has passed
-	# Wolfsbane has a delay so the player sees the nausea tint before the first ghost
-	ghost.update_hallucinations(hallucinations_enabled and seconds_since_start >= hallucinations_start_seconds, intensity)
+	# Start hallucinations 10 seconds into gameplay
+	var show_hallucinations := hallucinations_enabled and not run_timer.is_stopped() and seconds_since_start >= HALLUCINATIONS_START_SECONDS
+	ghost.update_hallucinations(show_hallucinations, intensity)
 
 	#Green nausea tint on screen for nausea symptom
 	if nausea_tint.visible:
@@ -198,14 +199,16 @@ func _on_fainting_timer_timeout() -> void:
 
 func _on_freezing_gap_timer_timeout() -> void:
 	if freezing_enabled:
-		# Show the cold bubble for the same time as the stronger slowdown
 		freezing_slow_timer.start()
-		speech_bubble.set_active_line("I’m… so cold…")
+		# Let the player feel the early slowdowns before giving the text clue
+		var elapsed := run_timer.wait_time - run_timer.time_left
+		if not run_timer.is_stopped() and elapsed >= FREEZING_HINT_START_SECONDS:
+			speech_bubble.set_active_line(SpeechBubble.ActiveHint.FREEZING, "I’m… so cold…")
 
 
 func _on_freezing_slow_timer_timeout() -> void:
 	# Clear the cold bubble as soon as the stronger slowdown ends
-	speech_bubble.set_active_line("")
+	speech_bubble.set_active_line(SpeechBubble.ActiveHint.FREEZING, "")
 
 
 func _on_dizziness_timer_timeout() -> void:
