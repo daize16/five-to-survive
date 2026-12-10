@@ -22,8 +22,6 @@ func _start() -> void:
 	subTitle.text = "Space or left click on each flash"
 	if GameState.heartBeatRate == null:
 		racingHeart = GameState.racingHeart
-		
-		heart.pivot_offset = heart.size / 2
 		if racingHeart:
 			beatSpeed = randf_range(0.3,0.5)
 		else:
@@ -31,6 +29,7 @@ func _start() -> void:
 		GameState.heartBeatRate = beatSpeed
 	else:
 		beatSpeed = GameState.heartBeatRate
+	heart.pivot_offset = heart.size / 2
 	startGame()
 
 # Runs the game 
@@ -129,5 +128,4 @@ func playingGame():
 func calculateAccuracy():
 	if totalBeats == 0:
 		return 0.0
-
 	return (float(taps) / totalBeats) * 100
