@@ -29,6 +29,7 @@ const MORSE_WORDS := {
 @onready var submitMessage = $Label
 @onready var beep = $Beep
 @onready var startLabel = $StartLabel
+@onready var incorrectInput = $IncorrectInput
 
 # Picks a random word from the word list and starts the flashing loop
 func _start() -> void:
@@ -82,10 +83,22 @@ func _on_button_pressed() -> void:
 		win()
 	else:
 		# Resets the input box and displays incorrect message 
-		submitMessage.text = "Wrong!"
+		playIncorrectSound()
+		submitMessage.text = "Incorrect! Time Penalty"
+		$Button.disabled = true
 		await get_tree().create_timer(1.0).timeout
+		submitMessage.text = "3"
+		await get_tree().create_timer(1.0).timeout
+		submitMessage.text = "2"
+		await get_tree().create_timer(1.0).timeout
+		submitMessage.text = "1"
+		await get_tree().create_timer(1.0).timeout
+		submitMessage.text = "Go!"
+		await get_tree().create_timer(0.5).timeout
+		$Button.disabled = false
 		answer_input.text = ""
 		submitMessage.text = ""
+
 
 # Registers the Enter Button to submit
 func _process(_delta: float) -> void:
@@ -108,3 +121,10 @@ func _on_input_text_text_changed(new_text: String) -> void:
 			filtered_text += character
 	answer_input.text = filtered_text
 	answer_input.caret_column = filtered_text.length()
+
+
+# Plays incorrect sound when the incorrect key is picked
+func playIncorrectSound():
+	incorrectInput.play()
+	await get_tree().create_timer(0.3).timeout
+	incorrectInput.stop()

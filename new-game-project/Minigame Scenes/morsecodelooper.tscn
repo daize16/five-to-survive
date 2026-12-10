@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bynphg6u647tc" path="res://Minigame Scripts/morsecodelooper.gd" id="1_0dws1"]
 [ext_resource type="Texture2D" uid="uid://gpl2pp26aban" path="res://Minigame Assets/morseBlinker.png" id="1_m8o3j"]
 [ext_resource type="AudioStream" uid="uid://dl0mh020lcsew" path="res://audio/minigames/morse_code_beep.mp3" id="3_jif8g"]
+[ext_resource type="AudioStream" uid="uid://dxe1v3k3g3a04" path="res://audio/minigames/incorrect.mp3" id="4_s0byq"]
 
 [node name="Control" type="Control" unique_id=1322699571]
 custom_minimum_size = Vector2(480, 270)
@@ -142,6 +143,9 @@ theme_override_font_sizes/font_size = 13
 
 [node name="Beep" type="AudioStreamPlayer" parent="." unique_id=1926884049]
 stream = ExtResource("3_jif8g")
+
+[node name="IncorrectInput" type="AudioStreamPlayer" parent="." unique_id=364773548]
+stream = ExtResource("4_s0byq")
 
 [connection signal="text_changed" from="InputText" to="." method="_on_input_text_text_changed"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

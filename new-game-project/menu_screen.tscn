@@ -12,8 +12,8 @@
 [ext_resource type="AudioStream" uid="uid://cki110h205el5" path="res://audio/cauldron smoke.mp3" id="8_4oumy"]
 
 [sub_resource type="Gradient" id="Gradient_x55ar"]
-offsets = PackedFloat32Array(0.009433962, 1)
-colors = PackedColorArray(0.075, 0.075, 0.075, 1, 0, 0, 0, 1)
+offsets = PackedFloat32Array(0.03773585, 1)
+colors = PackedColorArray(0.21804544, 0.13431153, 0.043279, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_csdst"]
 gradient = SubResource("Gradient_x55ar")
