@@ -40,6 +40,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Click or press a key to skip the typing
 	var pressed: bool = (event is InputEventMouseButton or event is InputEventKey) and event.pressed
 	if pressed and story.visible_ratio < 1.0:
+		IntroMusic.menu_click.play_click()
 		_tween.kill()                  # stop the animation so it can't fire again
 		story.visible_ratio = 1.0
 		_show_buttons()

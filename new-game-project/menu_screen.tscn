@@ -139,7 +139,7 @@ texture = ExtResource("2_title")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="PlayButton" type="Button" parent="." unique_id=1277790315]
+[node name="PlayButton" type="Button" parent="." unique_id=1277790315 groups=["menu_click"]]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -155,7 +155,7 @@ grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_gvolf")
 text = "Play Game"
 
-[node name="SettingsButton" type="Button" parent="." unique_id=710339761]
+[node name="SettingsButton" type="Button" parent="." unique_id=710339761 groups=["menu_click"]]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -171,7 +171,7 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 16
 text = "Settings"
 
-[node name="Credits" type="Button" parent="." unique_id=889398802]
+[node name="Credits" type="Button" parent="." unique_id=889398802 groups=["menu_click"]]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

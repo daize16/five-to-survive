@@ -48,6 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if (event is InputEventMouseButton or event is InputEventKey) and event.pressed:
 		get_viewport().set_input_as_handled()
+		IntroMusic.menu_click.play_click()
 		_tween.kill()
 		_go()
 
