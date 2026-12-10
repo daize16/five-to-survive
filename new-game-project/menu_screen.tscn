@@ -6,9 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://d0wufmivl8hbd" path="res://settings_menu.tscn" id="3_settings"]
 [ext_resource type="Texture2D" uid="uid://dflh3630rhvyv" path="res://assets/cauldron_refined.png" id="3_y8ko8"]
 [ext_resource type="Script" uid="uid://wxo6b4bb0lph" path="res://scripts/cauldron_start.gd" id="4_gvolf"]
-[ext_resource type="Texture2D" uid="uid://thhl3o6veakq" path="res://assets/star.png" id="5_csdst"]
 [ext_resource type="Texture2D" uid="uid://c77cj0feev4gr" path="res://assets/cauldron_smoke.png" id="6_x55ar"]
-[ext_resource type="AudioStream" uid="uid://cd24w5pqjxwj4" path="res://audio/cauldron sparkle.mp3" id="7_wdxbj"]
 [ext_resource type="AudioStream" uid="uid://cki110h205el5" path="res://audio/cauldron smoke.mp3" id="8_4oumy"]
 
 [sub_resource type="Gradient" id="Gradient_x55ar"]
@@ -80,22 +78,6 @@ centered = false
 offset = Vector2(-57, -78)
 script = ExtResource("4_gvolf")
 
-[node name="PotionStars" type="CPUParticles2D" parent="Backdrop/Cauldron" unique_id=591929089]
-visible = false
-texture_filter = 1
-position = Vector2(-6, -50)
-emitting = false
-texture = ExtResource("5_csdst")
-lifetime = 0.75
-one_shot = true
-explosiveness = 1.0
-direction = Vector2(0, -1)
-spread = 35.0
-gravity = Vector2(0, 25)
-initial_velocity_min = 30.0
-initial_velocity_max = 55.0
-color = Color(0.9529412, 0.83137256, 0.47843137, 1)
-
 [node name="PotionSmoke" type="CPUParticles2D" parent="Backdrop/Cauldron" unique_id=546324824]
 texture_filter = 1
 position = Vector2(-6.0854816, -57.956905)
@@ -113,11 +95,6 @@ initial_velocity_max = 32.0
 scale_amount_min = 8.04
 scale_amount_max = 8.04
 color_ramp = SubResource("Gradient_gvolf")
-
-[node name="SparkleSound" type="AudioStreamPlayer2D" parent="Backdrop/Cauldron" unique_id=1222225148]
-process_mode = 3
-visible = false
-stream = ExtResource("7_wdxbj")
 
 [node name="SmokeSound" type="AudioStreamPlayer2D" parent="Backdrop/Cauldron" unique_id=1132946607]
 process_mode = 3

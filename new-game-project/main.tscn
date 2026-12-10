@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cl1kut6vbop7x" path="res://scripts/wake_layer.gd" id="2_qnost"]
 [ext_resource type="Shader" uid="uid://nkkwtqht6jcp" path="res://assets/main.gdshader" id="2_w48qg"]
 [ext_resource type="Texture2D" uid="uid://deuqtvh76dlj6" path="res://assets/tiles/walls_tileset.png" id="3_kek77"]
+[ext_resource type="Shader" uid="uid://cimimkph8xvlw" path="res://start_screen.gdshader" id="3_qnost"]
 [ext_resource type="Texture2D" uid="uid://bfgm72188vfgs" path="res://assets/tiles/decor_tileset.png" id="4_4c57u"]
 [ext_resource type="PackedScene" uid="uid://dvewtmm6d837k" path="res://hud.tscn" id="5_efxa6"]
 [ext_resource type="Texture2D" uid="uid://d04pe2lml44ju" path="res://assets/tiles/garden_tileset.png" id="5_ycdy4"]
@@ -33,8 +34,8 @@
 [ext_resource type="Shader" uid="uid://klxugp6p5pey" path="res://assets/spider_web_glow.gdshader" id="19_spider_web_glow"]
 [ext_resource type="AudioStream" uid="uid://b3habuuw5rhmr" path="res://audio/won game.mp3" id="21_game_won"]
 [ext_resource type="AudioStream" uid="uid://kqu3bokf5pu6" path="res://audio/alphix-game-over-417465.mp3" id="22_game_lost"]
-[ext_resource type="AudioStream" uid="uid://eldllr8kwu8v" path="res://audio/hearing voices.mp3" id="23_hearing_voices"]
 [ext_resource type="AudioStream" uid="uid://bqmhlow1bnjcf" path="res://audio/background ambience.mp3" id="23_background_music"]
+[ext_resource type="AudioStream" uid="uid://eldllr8kwu8v" path="res://audio/hearing voices.mp3" id="23_hearing_voices"]
 [ext_resource type="Texture2D" uid="uid://c3l8wvytfvlsk" path="res://assets/room_and_book/world/old_spell_books.png" id="25_spell_books"]
 [ext_resource type="Texture2D" uid="uid://2f5c3xomie8v" path="res://assets/room_and_book/world/witch_broom.png" id="26_broom"]
 [ext_resource type="Texture2D" uid="uid://bvqpajthvqqi3" path="res://assets/room_and_book/world/blood_splatter.png" id="27_blood_splatter"]
@@ -45,6 +46,16 @@
 [ext_resource type="Script" uid="uid://ctdwxbs4kt7h3" path="res://scripts/cauldron.gd" id="33_cauldron_highlight"]
 [ext_resource type="PackedScene" uid="uid://bqru48ca0mhd7" path="res://cauldron_slot.tscn" id="34_cauldron_slot"]
 [ext_resource type="Texture2D" uid="uid://c77cj0feev4gr" path="res://assets/cauldron_smoke.png" id="35_cauldron_smoke_texture"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mwnsg"]
+shader = ExtResource("3_qnost")
+shader_parameter/blur = 5.0
+
+[sub_resource type="Gradient" id="Gradient_wnkbs"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3il5h"]
+gradient = SubResource("Gradient_wnkbs")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_q05pr"]
 shader = ExtResource("2_w48qg")
@@ -210,6 +221,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Blur" type="TextureRect" parent="WakeLayer/Root" unique_id=1345027344]
+material = SubResource("ShaderMaterial_mwnsg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_3il5h")
 
 [node name="tintlayer" type="CanvasLayer" parent="." unique_id=94441962]
 layer = 0

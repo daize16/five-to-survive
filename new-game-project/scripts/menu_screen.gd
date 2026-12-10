@@ -12,12 +12,14 @@ const CHARS_PER_SECOND := 20.0
 func _ready() -> void:
 	IntroMusic.play_intro()
 
-
+# to play game
 func _on_play_button_pressed() -> void:
-	get_tree().change_scene_to_file(START_SCREEN)
+	get_tree().change_scene_to_file(START_SCREEN) 
 
+# view credits
 func _on_credits_pressed() -> void:
 	get_tree().change_scene_to_file(CREDITS)
 
+# quit game
 func _on_quit_game_pressed() -> void:
 	get_tree().quit()

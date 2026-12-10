@@ -4,7 +4,7 @@
 
 [sub_resource type="FontVariation" id="FontVariation_75vm7"]
 base_font = ExtResource("1_6pma3")
-spacing_top = -1
+spacing_top = -3
 spacing_bottom = -1
 
 [resource]

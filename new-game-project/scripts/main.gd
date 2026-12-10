@@ -8,8 +8,8 @@ const MINIGAME_DIR := "res://Minigame Scenes/"
 
 @onready var popup = $CupboardPopup
 @onready var book = $Book
-@onready var symptom_effects = $SymptomEffects
-@onready var wake = $WakeLayer
+@onready var symptom_effects = $SymptomEffects 
+@onready var wake = $WakeLayer # eye opening animation
 
 var run_state := "ready"
 var current_illness: Dictionary = {}
@@ -27,7 +27,7 @@ func _ready() -> void:
 		GameState.play_wake_intro = false
 		run_state = "menu"
 		$HUD.hide()
-		get_tree().paused = true                # the world waits while the eyes open
+		get_tree().paused = true  # the game paused until eye opening animation ends
 		wake.finished.connect(_on_wake_finished)
 		wake.play()
 	else:
@@ -71,7 +71,7 @@ func start_symptoms(symptoms: Array) -> void:
 	# Wolfsbane's Bite already opens with the nausea tint.
 	symptom_effects.hallucinations_start_seconds = 20.0 if current_illness.get("name") == "Wolfsbane's Bite" else 0.0
 	
-# ---------- Cupboards + minigames ----------
+# ----- Cupboards + minigames ----------
 
 func _get_minigame_paths() -> Array[String]:
 	var paths: Array[String] = []
@@ -180,7 +180,7 @@ func _play_minigame(scene: PackedScene) -> bool:
 	return won
 
 
-# ---------- Input / cauldron ----------
+# ---- Input/cauldron -----
 
 func _can_interact(location: Vector2, location_name: String) -> bool:
 	if run_state != "playing" or _minigame_active:
@@ -244,8 +244,7 @@ func _play_cauldron_smoke() -> void:
 	$Actors/Cauldron/PotionSmoke.restart()
 	$Actors/Cauldron/SmokeSound.play(cauldron_smoke_start_seconds)
 
-# ---------- End of run ----------
-
+# -- end of run -----
 func finish_run(won: bool) -> void:
 	if run_state != "playing":
 		return
@@ -259,6 +258,7 @@ func finish_run(won: bool) -> void:
 	var title: Label = $ResultUI/ResultPanel/Box/TitleLabel
 	var result: Label = $ResultUI/ResultPanel/Box/ResultLabel
 
+	# game over screen
 	if won:
 		run_state = "won"
 		title.text = "You're cured!"
@@ -283,14 +283,14 @@ func _on_run_timer_timeout() -> void:
 	$HUD/CountdownLabel.text = "0:00"
 	finish_run(false)
 
-func _on_restart_button_pressed() -> void:
+func _on_restart_button_pressed() -> void: # restart button
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
-func _on_credits_button_pressed() -> void:
+func _on_credits_button_pressed() -> void: # view credits
 	get_tree().change_scene_to_file("res://credits_screen.tscn")
 	
-func _on_wake_finished() -> void:
+func _on_wake_finished() -> void: # starting animation plays
 	$HUD.show()
 	get_tree().paused = false
 	start_game()

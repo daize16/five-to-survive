@@ -1,10 +1,10 @@
 extends Control
 
-# The % paths point to scene nodes marked as unique in Godot.
+# paths point to scene nodes marked as unique
 @onready var master_volume_slider: HSlider = %MasterVolumeSlider
 @onready var volume_percent: Label = %VolumePercent
 
-# Each key names a setting, and each value is its CheckButton.
+# each key names a setting, and each value is its CheckButton.
 @onready var toggle_buttons: Dictionary[String, CheckButton] = {
 	"skip_word_scrambles": %SkipWordScrambles,
 	"key_and_drawer_labels": %KeyAndDrawerLabels,
@@ -17,7 +17,7 @@ extends Control
 func _ready() -> void:
 	for setting_name in toggle_buttons:
 		var button: CheckButton = toggle_buttons[setting_name]
-		# Godot sends the new on/off value first. bind adds the setting name after it.
+		# sends the new on/off value first. bind adds the setting name after it.
 		button.toggled.connect(_on_option_toggled.bind(setting_name))
 
 	# Show the current choices when the menu loads.

@@ -180,7 +180,7 @@ func fill_ailment_page(index: int, title: Label, entry: RichTextLabel) -> void:
 		cure_names.append(IngredientDB.display_name(ingredient_id))
 
 	title.text = ailment["name"]
-	entry.text = "Symptoms\n" + ", ".join(ailment["symptoms"])
+	entry.text = "\n[font_size=%d][b]Symptoms[/b][/font_size]\n" + ", ".join(ailment["symptoms"])
 	var heading_size := title.get_theme_font_size("font_size")
 	entry.text += "\n\n[font_size=%d][b]Antidote[/b][/font_size]\n" % heading_size
 	entry.text += ", ".join(cure_names)

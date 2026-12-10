@@ -2,8 +2,8 @@
 extends Control
 
 const GAME_SCENE := "res://main.tscn"
-const CHARS_PER_SECOND := 20.0
-const HOLD_AFTER_TEXT := 2.0
+const CHARS_PER_SECOND := 20.0 # typewriter effect speed
+const HOLD_AFTER_TEXT := 2.0 # time that text is shown before main scene loads
 
 const STORY := """You wake up alone in an abandoned cabin. You have been poisoned.
 
@@ -39,17 +39,9 @@ func _run() -> void:
 func _go() -> void:
 	_done = true
 	typewriter.stop()
-	GameState.play_wake_intro = true        # tells main.tscn to open the eyes
-	get_tree().change_scene_to_file(GAME_SCENE)
+	GameState.play_wake_intro = true   # signal to main scene to open the eyes
+	get_tree().change_scene_to_file(GAME_SCENE) # main scene loads
 
-# Click or press a key to skip
-func _unhandled_input(event: InputEvent) -> void:
-	if _done or $SettingsMenu.visible or event.is_echo():
-		return
-	if (event is InputEventMouseButton or event is InputEventKey) and event.pressed:
-		get_viewport().set_input_as_handled()
-		_tween.kill()
-		_go()
 
 func _start_game() -> void:
 	get_tree().change_scene_to_file(GAME_SCENE)

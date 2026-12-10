@@ -18,8 +18,8 @@ const VARIANTS := {
 }
 
 @export_enum("cabinet", "dresser", "wardrobe", "bush", "berry_bush", "hedge", "grave", "well") var variant: String = "cabinet"
-@export var cupboard_id := "cupboard_1"      # must be unique per cupboard
-@export var fixed_ingredient := ""           # always inside this container, and nowhere else
+@export var cupboard_id := "cupboard_1" 
+@export var fixed_ingredient := "" # if ingrediet is always inside a specific cupbaord
 @export_enum("inside", "outside") var ingredient_area: String = "inside" #dropdown for inspecotr
 @export var interaction_name := ""
 @export var minigame_scene: PackedScene
@@ -47,11 +47,11 @@ func _ready() -> void:
 
 	var size: Vector2 = VARIANTS[variant]["size"]
 
-	# Sprite sits above the origin, which is the cupboard's feet.
+	# sprite sits above the origin
 	sprite.centered = false
 	sprite.position = Vector2(-size.x / 2.0, -size.y)
 
-	# New shapes per instance so different sizes don't share one.
+	# New shapes per instance
 	var solid := RectangleShape2D.new()
 	solid.size = Vector2(size.x, FOOT_H)
 	body_shape.shape = solid
