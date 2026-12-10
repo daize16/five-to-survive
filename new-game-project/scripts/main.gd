@@ -9,6 +9,7 @@ const MINIGAME_DIR := "res://Minigame Scenes/"
 @onready var popup = $CupboardPopup
 @onready var book = $Book
 @onready var symptom_effects = $SymptomEffects
+@onready var wake = $WakeLayer
 
 var run_state := "ready"
 var current_illness: Dictionary = {}
@@ -21,7 +22,14 @@ func _ready() -> void:
 	$Actors/BookLectern.clicked.connect(_on_book_clicked)
 	# handle ingredient clicks reported by the cupboard popup
 	popup.ingredient_selected.connect(_on_ingredient_selected)
-	start_game()
+	if GameState.play_wake_intro:
+		GameState.play_wake_intro = false
+		run_state = "menu"
+		get_tree().paused = true                # the world waits while the eyes open
+		wake.finished.connect(_on_wake_finished)
+		wake.play()
+	else:
+		start_game()
 
 func start_game() -> void:
 	current_illness = book.sorted_ailments.pick_random()
@@ -174,7 +182,7 @@ func _on_book_clicked() -> void:
 		book.open_book()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("restart"):
+	if event.is_action_pressed("restart") and run_state != "menu":
 		get_tree().reload_current_scene()
 		return
 
@@ -265,3 +273,7 @@ func _on_restart_button_pressed() -> void:
 
 func _on_credits_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://credits_screen.tscn")
+	
+func _on_wake_finished() -> void:
+	get_tree().paused = false
+	start_game()

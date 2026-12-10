@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b7xpno27f560l" path="res://scripts/main.gd" id="1_272bh"]
 [ext_resource type="Texture2D" uid="uid://cpbnwgs1rivgd" path="res://assets/tiles/floor_tileset.png" id="2_5vw27"]
+[ext_resource type="Script" uid="uid://cl1kut6vbop7x" path="res://scripts/wake_layer.gd" id="2_qnost"]
 [ext_resource type="Shader" uid="uid://nkkwtqht6jcp" path="res://assets/main.gdshader" id="2_w48qg"]
 [ext_resource type="Texture2D" uid="uid://deuqtvh76dlj6" path="res://assets/tiles/walls_tileset.png" id="3_kek77"]
 [ext_resource type="Texture2D" uid="uid://bfgm72188vfgs" path="res://assets/tiles/decor_tileset.png" id="4_4c57u"]
@@ -53,7 +54,7 @@ shader_parameter/tint_strength = 0.3
 shader_parameter/vignette_strength = 0.7
 shader_parameter/vignette_size = 0.75
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w48qg"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wnkbs"]
 texture = ExtResource("2_5vw27")
 0:0/0 = 0
 1:0/0 = 0
@@ -65,9 +66,9 @@ texture = ExtResource("2_5vw27")
 3:1/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_3il5h"]
-sources/0 = SubResource("TileSetAtlasSource_w48qg")
+sources/0 = SubResource("TileSetAtlasSource_wnkbs")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2cqfq"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f6a44"]
 texture = ExtResource("4_4c57u")
 0:0/0 = 0
 1:0/0 = 0
@@ -79,9 +80,9 @@ texture = ExtResource("4_4c57u")
 3:1/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_mnypq"]
-sources/0 = SubResource("TileSetAtlasSource_2cqfq")
+sources/0 = SubResource("TileSetAtlasSource_f6a44")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yaehf"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0cbny"]
 texture = ExtResource("5_ycdy4")
 0:0/0 = 0
 1:0/0 = 0
@@ -105,7 +106,7 @@ texture = ExtResource("5_ycdy4")
 3:4/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_es0g0"]
-sources/0 = SubResource("TileSetAtlasSource_yaehf")
+sources/0 = SubResource("TileSetAtlasSource_0cbny")
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wklia"]
 radius = 6.0
@@ -120,7 +121,7 @@ size = Vector2(29, 24)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4lmeg"]
 size = Vector2(23.5, 24)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vivmo"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hrvbo"]
 texture = ExtResource("3_kek77")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -141,7 +142,7 @@ texture = ExtResource("3_kek77")
 
 [sub_resource type="TileSet" id="TileSet_mwnsg"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_vivmo")
+sources/0 = SubResource("TileSetAtlasSource_hrvbo")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wklia"]
 size = Vector2(20, 15)
@@ -179,6 +180,37 @@ border_color = Color(0.42, 0.32, 0.29, 1)
 
 [node name="Main" type="Node2D" unique_id=1600516240]
 script = ExtResource("1_272bh")
+
+[node name="WakeLayer" type="CanvasLayer" parent="." unique_id=1377971596]
+script = ExtResource("2_qnost")
+
+[node name="Root" type="Control" parent="WakeLayer" unique_id=456606145]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EyelidTop" type="ColorRect" parent="WakeLayer/Root" unique_id=2015201579]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="EyelidBottom" type="ColorRect" parent="WakeLayer/Root" unique_id=320091443]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [node name="tintlayer" type="CanvasLayer" parent="." unique_id=94441962]
 layer = 0

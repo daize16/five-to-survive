@@ -21,11 +21,16 @@ const OUTSIDE_INGREDIENTS := [
 var contents := {}
 var held_item := ""
 
+#for start screen
+var play_wake_intro := false
+
 #tracking whether player has temperature symptoms
 var lowtemp: bool = false
 var hightemp: bool = false
 #tracking whether player has racing heart symptom
 var racingHeart: bool = false
+
+
 
 # minigame answers
 var morsecode := {}

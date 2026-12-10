@@ -1,8 +1,43 @@
 [gd_scene format=3 uid="uid://cuqeepyn32jy0"]
 
 [ext_resource type="Script" uid="uid://bbwvshtn1t85b" path="res://scripts/menu_screen.gd" id="1_ylmtb"]
+[ext_resource type="Script" uid="uid://b4p016lvl5r2j" path="res://glow.gd" id="2_0ft63"]
 [ext_resource type="Texture2D" uid="uid://belb6dlr5sujn" path="res://assets/five_to_survive_title.png" id="2_title"]
 [ext_resource type="PackedScene" uid="uid://d0wufmivl8hbd" path="res://settings_menu.tscn" id="3_settings"]
+[ext_resource type="Texture2D" uid="uid://dflh3630rhvyv" path="res://assets/cauldron_refined.png" id="3_y8ko8"]
+[ext_resource type="Script" uid="uid://wxo6b4bb0lph" path="res://scripts/cauldron_start.gd" id="4_gvolf"]
+[ext_resource type="Texture2D" uid="uid://thhl3o6veakq" path="res://assets/star.png" id="5_csdst"]
+[ext_resource type="Texture2D" uid="uid://c77cj0feev4gr" path="res://assets/cauldron_smoke.png" id="6_x55ar"]
+[ext_resource type="AudioStream" uid="uid://cd24w5pqjxwj4" path="res://audio/cauldron sparkle.mp3" id="7_wdxbj"]
+[ext_resource type="AudioStream" uid="uid://cki110h205el5" path="res://audio/cauldron smoke.mp3" id="8_4oumy"]
+
+[sub_resource type="Gradient" id="Gradient_x55ar"]
+offsets = PackedFloat32Array(0.009433962, 1)
+colors = PackedColorArray(0.13636157, 9.400537e-08, 1.8049032e-08, 1, 0.24702421, 0.14221731, 0.027136382, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_csdst"]
+gradient = SubResource("Gradient_x55ar")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.46470588, 0.47941175)
+
+[sub_resource type="Gradient" id="Gradient_csdst"]
+offsets = PackedFloat32Array(0, 0.6933962)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gvolf"]
+gradient = SubResource("Gradient_csdst")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_gvolf"]
+colors = PackedColorArray(0.17641911, 0.17641908, 0.17641908, 1, 1, 1, 1, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gvolf"]
 
 [node name="MenuScreen" type="Control" unique_id=1751351301]
 layout_mode = 3
@@ -13,9 +48,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ylmtb")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=241623053]
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2032908804]
+[node name="Backdrop" type="Control" parent="." unique_id=2099950829]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,7 +56,71 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0, 0, 0, 1)
+
+[node name="Glow2" type="Sprite2D" parent="Backdrop" unique_id=46925755]
+texture_filter = 1
+position = Vector2(248, 148)
+scale = Vector2(31.247, 20.442)
+texture = SubResource("GradientTexture2D_csdst")
+script = ExtResource("2_0ft63")
+
+[node name="Glow" type="Sprite2D" parent="Backdrop" unique_id=580322156]
+position = Vector2(239, 190)
+scale = Vector2(1.125, 1.1699219)
+texture = SubResource("GradientTexture2D_gvolf")
+script = ExtResource("2_0ft63")
+
+[node name="Cauldron" type="Sprite2D" parent="Backdrop" unique_id=1408063854]
+texture_filter = 1
+position = Vector2(263, 295)
+scale = Vector2(3.45084, 3.45084)
+texture = ExtResource("3_y8ko8")
+centered = false
+offset = Vector2(-57, -78)
+script = ExtResource("4_gvolf")
+
+[node name="PotionStars" type="CPUParticles2D" parent="Backdrop/Cauldron" unique_id=591929089]
+visible = false
+texture_filter = 1
+position = Vector2(-6, -50)
+emitting = false
+texture = ExtResource("5_csdst")
+lifetime = 0.75
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 35.0
+gravity = Vector2(0, 25)
+initial_velocity_min = 30.0
+initial_velocity_max = 55.0
+color = Color(0.9529412, 0.83137256, 0.47843137, 1)
+
+[node name="PotionSmoke" type="CPUParticles2D" parent="Backdrop/Cauldron" unique_id=546324824]
+texture_filter = 1
+position = Vector2(-6.0854816, -57.956905)
+emitting = false
+amount = 12
+texture = ExtResource("6_x55ar")
+lifetime = 2.4
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 35.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 18.0
+initial_velocity_max = 32.0
+scale_amount_min = 8.04
+scale_amount_max = 8.04
+color_ramp = SubResource("Gradient_gvolf")
+
+[node name="SparkleSound" type="AudioStreamPlayer2D" parent="Backdrop/Cauldron" unique_id=1222225148]
+process_mode = 3
+visible = false
+stream = ExtResource("7_wdxbj")
+
+[node name="SmokeSound" type="AudioStreamPlayer2D" parent="Backdrop/Cauldron" unique_id=1132946607]
+process_mode = 3
+stream = ExtResource("8_4oumy")
 
 [node name="Title" type="TextureRect" parent="." unique_id=1492256957]
 texture_filter = 1
@@ -32,9 +129,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -210.0
-offset_top = -19.0
+offset_top = -25.0
 offset_right = 210.0
-offset_bottom = 121.0
+offset_bottom = 115.0
 grow_horizontal = 2
 mouse_filter = 2
 texture = ExtResource("2_title")
@@ -54,6 +151,7 @@ offset_right = 44.5
 offset_bottom = -3.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gvolf")
 text = "Play Game"
 
 [node name="SettingsButton" type="Button" parent="." unique_id=710339761]
@@ -64,9 +162,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -44.5
-offset_top = 7.5
+offset_top = 5.4299927
 offset_right = 44.5
-offset_bottom = 32.5
+offset_bottom = 30.429993
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 16
