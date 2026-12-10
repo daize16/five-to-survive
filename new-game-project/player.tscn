@@ -155,12 +155,20 @@ _data = {
 &"twitch": SubResource("Animation_i3pqv")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_speech"]
+atlas = ExtResource("7_1jxqw")
+region = Rect2(4, 8, 25, 18)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mnypq"]
-content_margin_left = 60.0
-content_margin_top = 90.0
-content_margin_right = 60.0
-content_margin_bottom = 100.0
-texture = ExtResource("7_1jxqw")
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 9.0
+texture = SubResource("AtlasTexture_speech")
+texture_margin_left = 6.0
+texture_margin_top = 5.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
 
 [node name="Player" type="CharacterBody2D" unique_id=421666099]
 script = ExtResource("2_player_script")
@@ -195,15 +203,12 @@ stream = ExtResource("5_pond_steps")
 volume_db = -12.0
 
 [node name="SpeechBubble" type="Node2D" parent="." unique_id=104224960]
-scale = Vector2(0.3, 0.3)
 script = ExtResource("6_2hs0m")
 
 [node name="Label" type="Label" parent="SpeechBubble" unique_id=1202869323]
 z_index = 100
-offset_right = 40.0
-offset_bottom = 17.0
 theme_override_colors/font_color = Color(0, 0.003921569, 0, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxTexture_mnypq")
 
 [connection signal="timeout" from="GetUpTimer" to="." method="get_up"]

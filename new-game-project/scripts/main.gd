@@ -45,6 +45,8 @@ func start_game() -> void:
 	$BackgroundMusic.play()
 
 func start_symptoms(symptoms: Array) -> void:
+	# Start the illness's speech bubbles, or clear them when the run ends.
+	$HUD.set_symptom_hints(symptoms)
 	symptom_effects.shakiness_enabled = symptoms.has("Shakiness")
 	$HUD/SymptomOverlay/NauseaTint.visible = symptoms.has("Nausea")
 	symptom_effects.freezing_enabled = symptoms.has("Freezing")
@@ -174,7 +176,6 @@ func _can_interact(location: Vector2, location_name: String) -> bool:
 		return false
 
 	if GameState.player_is_near(location):
-		$HUD.clear_dizziness()
 		return true
 
 	$HUD.flash("Walk closer to the " + location_name, 2.0)

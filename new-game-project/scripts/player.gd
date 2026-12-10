@@ -2,7 +2,13 @@ extends CharacterBody2D
 
 @export var speed: float = 100.0
 var symptom_speed_multiplier := 1.0
-var controls_reversed := false
+var controls_reversed := false:
+	set(reversed):
+		if controls_reversed == reversed:
+			return
+		controls_reversed = reversed
+		# The dizziness bubble lasts exactly as long as the reversed controls.
+		$SpeechBubble.set_active_line("I feel so dizzy!" if reversed else "")
 var screen_size: Vector2
 var facing := "right"
 

@@ -1,5 +1,9 @@
 extends Camera2D
 
+# Start these effects and their speech bubbles together.
+const EARLY_SYMPTOM_SECONDS := 90.0
+const TWITCH_START_SECONDS := 150.0
+
 @export var shakiness_enabled := false
 @export var max_shake := 2.0
 @export_range(0.0, 300.0, 1.0) var shake_start_seconds := 45.0
@@ -40,7 +44,8 @@ var dizziness_enabled := false
 @onready var ghost = $"../HUD/SymptomOverlay/Ghost"
 
 func _process(_delta: float) -> void:
-	var progress = 1.0 - run_timer.time_left / run_timer.wait_time
+	var seconds_since_start := run_timer.wait_time - run_timer.time_left
+	var progress := seconds_since_start / run_timer.wait_time
 	var intensity = symptom_intensity(progress) #general variable i made to scale the effects customised over time!
 	ghost.update_hallucinations(hallucinations_enabled, intensity)
 	if nausea_tint.visible:
@@ -59,11 +64,11 @@ func _process(_delta: float) -> void:
 			gap *= 1.25
 		fainting_timer.start(gap)
 
-	if not twitching_enabled or intensity <= 0.0:
+	# Start the first twitch once the player can see it. The timer handles repeats.
+	if not twitching_enabled:
 		twitch_timer.stop()
-	elif twitch_timer.is_stopped():
-		var gap = randf_range(4.0, 7.0) - intensity * 2.0
-		twitch_timer.start(gap)
+	elif seconds_since_start >= TWITCH_START_SECONDS and twitch_timer.is_stopped() and not get_tree().paused:
+		_on_twitch_timer_timeout()
 
 	var snowflakes = get_node_or_null("../HUD/SymptomOverlay/FreezingSnowflakes")
 	if snowflakes != null:
@@ -87,13 +92,14 @@ func _process(_delta: float) -> void:
 			dizziness_timer.stop()
 			player.controls_reversed = false
 		elif dizziness_timer.is_stopped():
-			var waiting_time = run_timer.time_left - run_timer.wait_time / 2.0
-			if progress >= 0.5:
-				waiting_time = randf_range(12.0, 18.0) - intensity * 6.0
-			dizziness_timer.start(waiting_time)
+			# Start the first spell at 1:30, then use the usual random gaps.
+			var wait := EARLY_SYMPTOM_SECONDS - seconds_since_start
+			if wait <= 0.0:
+				_on_dizziness_timer_timeout()
+			else:
+				dizziness_timer.start(wait)
 
 	var shake_offset := Vector2.ZERO
-	var seconds_since_start := run_timer.wait_time - run_timer.time_left
 
 	if shakiness_enabled and seconds_since_start >= shake_start_seconds:
 		var seconds_to_ramp_up := maxf(run_timer.wait_time - shake_start_seconds, 1.0)
@@ -153,17 +159,20 @@ func _on_dizziness_timer_timeout() -> void:
 		return
 
 	player.controls_reversed = not player.controls_reversed
-	$"../HUD".show_dizziness()
+	# The player updates the dizziness bubble when the controls change.
 	if player.controls_reversed:
 		dizziness_timer.start(3.0)
+	else:
+		var progress := 1.0 - run_timer.time_left / run_timer.wait_time
+		dizziness_timer.start(randf_range(12.0, 18.0) - symptom_intensity(progress) * 6.0)
 
 
 func set_hearing_voices(enabled: bool) -> void:
 	hearing_voices_timer.stop()
 	hearing_voices_sound.stop()
-	$"../HUD".set_hearing_voices_hint(false)
 	if enabled:
-		hearing_voices_timer.start(randf_range(voices_early_gap.x, voices_early_gap.y))
+		# The first whisper and its bubble start at 1:30.
+		hearing_voices_timer.start(EARLY_SYMPTOM_SECONDS)
 
 
 func _on_hearing_voices_timer_timeout() -> void:
@@ -173,16 +182,21 @@ func _on_hearing_voices_timer_timeout() -> void:
 	# use the same timer for the whisper and the gap before the next one
 	if hearing_voices_sound.playing:
 		hearing_voices_sound.stop()
-		$"../HUD".set_hearing_voices_hint(false)
 		var gap := voices_early_gap.lerp(voices_late_gap, intensity)
 		hearing_voices_timer.start(randf_range(gap.x, gap.y))
 	else:
-		var last_start := maxf(0.0, hearing_voices_sound.stream.get_length() - 0.05)
+		# Pick a start point with enough audio left for the whole whisper.
+		var duration := lerpf(voices_early_duration, voices_late_duration, intensity)
+		var last_start := maxf(0.0, hearing_voices_sound.stream.get_length() - duration - 0.05)
 		hearing_voices_sound.play(randf_range(0.0, last_start))
-		$"../HUD".set_hearing_voices_hint(true)
-		hearing_voices_timer.start(lerpf(voices_early_duration, voices_late_duration, intensity))
+		$"../HUD".say("Am I hearing things?")
+		hearing_voices_timer.start(duration)
 
 
 func _on_twitch_timer_timeout() -> void:
 	if twitching_enabled:
 		$"../Actors/Player/TwitchAnimation".play("twitch")
+		$"../HUD".say("My leg just moved on its own!")
+		# Keep the existing random gap between twitches.
+		var progress := 1.0 - run_timer.time_left / run_timer.wait_time
+		twitch_timer.start(randf_range(4.0, 7.0) - symptom_intensity(progress) * 2.0)
