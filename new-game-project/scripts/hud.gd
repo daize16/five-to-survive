@@ -4,12 +4,14 @@ extends CanvasLayer
 const HINT_START  := "You're poisoned! Open the book to find your cure"
 const HINT_KIT    := "Use the testing stations to check for heart rate and temperature symptoms"
 const HINT_SEARCH := "Search the cabin and garden for the ingredients"
+const HINT_LATE_SYMPTOMS := "Some symptoms might not appear until later!"
 const HINT_CARRY  := "Click the cauldron to add the ingredient"
 const HINT_KEEP   := "Good! Keep going until the potion is complete"
 
 const START_HINT_UNTIL_SECONDS := 20.0
 const KIT_HINT_UNTIL_SECONDS := 60.0
 const SEARCH_HINT_UNTIL_SECONDS := 90.0
+const LATE_SYMPTOMS_HINT_UNTIL_SECONDS := SEARCH_HINT_UNTIL_SECONDS + 20.0
 
 # Only these bubbles repeat on the run clock. The others follow their effects.
 const SYMPTOM_REPEAT_SECONDS := 45.0
@@ -54,6 +56,8 @@ func _refresh() -> void:
 		hint.text = HINT_KIT
 	elif _elapsed_seconds < SEARCH_HINT_UNTIL_SECONDS:
 		hint.text = HINT_SEARCH
+	elif _elapsed_seconds < LATE_SYMPTOMS_HINT_UNTIL_SECONDS:
+		hint.text = HINT_LATE_SYMPTOMS
 	elif _brewed_any:
 		hint.text = HINT_KEEP
 	else:

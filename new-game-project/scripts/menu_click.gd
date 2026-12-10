@@ -9,7 +9,7 @@ func _ready() -> void:
 	get_tree().node_added.connect(_connect_button)
 
 func _connect_button(node: Node) -> void:
-	# Mark buttons with the menu_click group in the editor.
+	# Marked buttons with the menu_click group in the editor.
 	if not node.is_in_group("menu_click"):
 		return
 	if node is BaseButton:
