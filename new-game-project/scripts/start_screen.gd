@@ -11,7 +11,7 @@ Identify your poison from the list in the book.
 
 Look in the cupboards in the cabin, and in the garden, for the ingredients to brew an antidote.
 
-Find them all before time runs out. You have five minutes to survive"""
+Find them all before time runs out. You have five minutes to survive."""
 
 @onready var story: Label = $Story
 

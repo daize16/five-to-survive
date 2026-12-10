@@ -49,7 +49,6 @@ func start_game() -> void:
 	added_ingredients.clear()
 	run_state = "playing"
 	$RunTimer.start()
-	$GameStartSound.play()
 	$BackgroundMusic.play()
 
 func start_symptoms(symptoms: Array) -> void:
