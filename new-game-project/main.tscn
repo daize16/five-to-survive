@@ -689,6 +689,7 @@ volume_db = -26.0
 [node name="ResultUI" type="CanvasLayer" parent="." unique_id=2059464790]
 process_mode = 3
 layer = 20
+visible = false
 
 [node name="Dim" type="ColorRect" parent="ResultUI" unique_id=1172129021]
 anchors_preset = 15
