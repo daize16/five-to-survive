@@ -8,7 +8,7 @@ var controls_reversed := false:
 			return
 		controls_reversed = reversed
 		# The dizziness bubble lasts exactly as long as the reversed controls.
-		$SpeechBubble.set_active_line("I feel so dizzy!" if reversed else "")
+		$SpeechBubble.set_active_line(SpeechBubble.ActiveHint.DIZZINESS, "I feel so dizzy!" if reversed else "")
 var screen_size: Vector2
 var facing := "right"
 

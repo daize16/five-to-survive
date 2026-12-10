@@ -3,7 +3,7 @@ extends CanvasLayer
 const AILMENTS := [
 	{
 		"name": "Aloria",
-		"symptoms": ["Shakiness", "Dizziness", "Fainting", "Twitching"],
+		"symptoms": ["Shakiness", "Dizziness", "Twitching"],
 		"cure": ["spider_silk", "bat_wings", "well_water", "shattered_mirror"]
 	},
 	{
@@ -13,7 +13,7 @@ const AILMENTS := [
 	},
 	{
 		"name": "Arsenic Poisoning",
-		"symptoms": ["Nausea", "Elevated Heartbeat", "Hearing Voices"],
+		"symptoms": ["Nausea", "Elevated Heartbeat", "Hearing Voices", "Twitching"],
 		"cure": ["eye_of_newt", "bat_wings", "beeswax", "glow_worms"]
 	},
 	{
@@ -33,7 +33,7 @@ const AILMENTS := [
 	},
 	{
 		"name": "Withering Wart",
-		"symptoms": ["Shakiness", "Twitching", "Overheating", "Fainting"],
+		"symptoms": ["Shakiness", "Overheating", "Fainting"],
 		"cure": ["spider_silk", "mushrooms", "frog_legs", "raven_feather"]
 	},
 	{
@@ -48,7 +48,7 @@ const AILMENTS := [
 	},
 	{
 		"name": "Foxglove Fever",
-		"symptoms": ["Overheating", "Fainting", "Nausea"],
+		"symptoms": ["Overheating", "Nausea", "Twitching", "Hallucinations"],
 		"cure": ["frozen_flame", "well_water", "spider_silk", "eye_of_newt"]
 	},
 	{
@@ -58,7 +58,7 @@ const AILMENTS := [
 	},
 	{
 		"name": "Necrosis of the Night",
-		"symptoms": ["Elevated Heartbeat", "Freezing", "Fainting"],
+		"symptoms": ["Elevated Heartbeat", "Freezing", "Hallucinations", "Dizziness"],
 		"cure": ["gravemoss", "bat_wings", "belladonna_berries", "crushed_beetles"]
 	}
 ]
