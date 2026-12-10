@@ -9,6 +9,11 @@ const CHARS_PER_SECOND := 20.0
 @onready var settings_menu: Control = $SettingsMenu
 
 
+func _ready() -> void:
+	if not IntroMusic.playing:
+		IntroMusic.play()
+
+
 func _on_play_button_pressed() -> void:
 	get_tree().change_scene_to_file(START_SCREEN)
 

@@ -17,6 +17,7 @@ var added_ingredients: Array = []
 var _minigame_active := false
 
 func _ready() -> void:
+	IntroMusic.stop()
 	for c: Cupboard in get_tree().get_nodes_in_group("cupboards"):
 		c.opened.connect(_on_cupboard_opened)
 	$Actors/BookLectern.clicked.connect(_on_book_clicked)

@@ -1,5 +1,8 @@
 extends Sprite2D
 
+# Hallucinations become active after 15 seconds, so the first ghost appears at about 20.
+const FIRST_APPEARANCE_DELAY := 5.0
+
 #time between ghost appearences + durations (ramps up during the game)
 #values chosen by iterating on them during testing
 @export var early_gap := 18.0
@@ -28,7 +31,7 @@ func update_hallucinations(enabled: bool, intensity: float) -> void:
 	_active = should_be_active
 
 	if _active:
-		_schedule_appearance()
+		appearance_timer.start(FIRST_APPEARANCE_DELAY)
 	else:
 		appearance_timer.stop()
 		ghost_sound.stop()

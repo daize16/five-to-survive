@@ -2,11 +2,12 @@ extends Camera2D
 
 # Start these effects and their speech bubbles together.
 const EARLY_SYMPTOM_SECONDS := 90.0
-const TWITCH_START_SECONDS := 150.0
+const TWITCH_START_SECONDS := 60.0
+const NAUSEA_MIN_ALPHA := 0.06
 
 @export var shakiness_enabled := false
 @export var max_shake := 2.0
-@export_range(0.0, 300.0, 1.0) var shake_start_seconds := 45.0
+@export_range(0.0, 300.0, 1.0) var shake_start_seconds := 25.0
 @export var minigame_layer: CanvasLayer
 @export_range(0.05, 1.0, 0.05) var freezing_slow_speed := 0.35
 @export_range(0.1, 30.0, 0.1) var freezing_end_gap := 4.0
@@ -49,7 +50,8 @@ func _process(_delta: float) -> void:
 	var intensity = symptom_intensity(progress) #general variable i made to scale the effects customised over time!
 	ghost.update_hallucinations(hallucinations_enabled, intensity)
 	if nausea_tint.visible:
-		nausea_tint.color.a = intensity * 0.28
+		# Start with a visible tint and let the usual intensity catch up.
+		nausea_tint.color.a = maxf(NAUSEA_MIN_ALPHA, intensity * 0.28)
 
 	if not fainting_enabled or intensity <= 0.0:
 		_has_fainted = false
@@ -196,7 +198,7 @@ func _on_hearing_voices_timer_timeout() -> void:
 func _on_twitch_timer_timeout() -> void:
 	if twitching_enabled:
 		$"../Actors/Player/TwitchAnimation".play("twitch")
-		$"../HUD".say("My leg just moved on its own!")
+		$"../HUD".say("I can't stop twitching!")
 		# Keep the existing random gap between twitches.
 		var progress := 1.0 - run_timer.time_left / run_timer.wait_time
 		twitch_timer.start(randf_range(4.0, 7.0) - symptom_intensity(progress) * 2.0)

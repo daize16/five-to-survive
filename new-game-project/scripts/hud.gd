@@ -9,16 +9,15 @@ const HINT_KEEP   := "Good! Keep going until the potion is complete"
 
 const START_HINT_UNTIL_SECONDS := 20.0
 const KIT_HINT_UNTIL_SECONDS := 60.0
-const SEARCH_HINT_UNTIL_SECONDS := 60.0
-const SEARCH_HINT_DURATION_SECONDS := 6.0
+const SEARCH_HINT_UNTIL_SECONDS := 90.0
 
 # Only these bubbles repeat on the run clock. The others follow their effects.
 const SYMPTOM_REPEAT_SECONDS := 45.0
 const TIMED_SYMPTOMS := {
-	"Nausea": [150.0, "I feel a bit queasy…"],
-	"Overheating": [170.0, "Is it getting hotter in here?"],
-	"Elevated Heartbeat": [210.0, "My heart’s racing!"],
-	"Freezing": [210.0, "I’m… so cold…"],
+	"Nausea": [0.0, "I feel a bit queasy…"],
+	"Overheating": [140.0, "Is it getting hotter in here?"],
+	"Elevated Heartbeat": [180.0, "My heart’s racing!"],
+	"Freezing": [180.0, "I’m… so cold…"],
 }
 
 @onready var slot: TextureRect = $ItemSlot
@@ -30,7 +29,6 @@ const TIMED_SYMPTOMS := {
 var _book_opened := false
 var _kit_used := false
 var _elapsed_seconds := 0.0
-var _search_hint_until := -1.0
 var _brewed_any := false
 var _flash_text := ""
 var _flash_locked := false
@@ -53,13 +51,10 @@ func _refresh() -> void:
 		hint.text = HINT_START
 	elif not _kit_used and _elapsed_seconds < KIT_HINT_UNTIL_SECONDS:
 		hint.text = HINT_KIT
+	elif _elapsed_seconds < SEARCH_HINT_UNTIL_SECONDS:
+		hint.text = HINT_SEARCH
 	elif _brewed_any:
 		hint.text = HINT_KEEP
-	elif _elapsed_seconds < SEARCH_HINT_UNTIL_SECONDS:
-		# Start the six-second window when the search hint first appears.
-		if _search_hint_until < 0.0:
-			_search_hint_until = _elapsed_seconds + SEARCH_HINT_DURATION_SECONDS
-		hint.text = HINT_SEARCH if _elapsed_seconds < _search_hint_until else ""
 	else:
 		hint.text = ""
 

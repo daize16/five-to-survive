@@ -34,8 +34,8 @@
 [ext_resource type="AudioStream" uid="uid://cjorgx1yya7qc" path="res://audio/freesound_community-game-start-6104.mp3" id="20_game_start"]
 [ext_resource type="AudioStream" uid="uid://b3habuuw5rhmr" path="res://audio/won game.mp3" id="21_game_won"]
 [ext_resource type="AudioStream" uid="uid://kqu3bokf5pu6" path="res://audio/alphix-game-over-417465.mp3" id="22_game_lost"]
-[ext_resource type="AudioStream" uid="uid://bqmhlow1bnjcf" path="res://audio/background ambience.mp3" id="23_background_music"]
 [ext_resource type="AudioStream" uid="uid://eldllr8kwu8v" path="res://audio/hearing voices.mp3" id="23_hearing_voices"]
+[ext_resource type="AudioStream" uid="uid://bqmhlow1bnjcf" path="res://audio/background ambience.mp3" id="23_background_music"]
 [ext_resource type="Texture2D" uid="uid://c3l8wvytfvlsk" path="res://assets/room_and_book/world/old_spell_books.png" id="25_spell_books"]
 [ext_resource type="Texture2D" uid="uid://2f5c3xomie8v" path="res://assets/room_and_book/world/witch_broom.png" id="26_broom"]
 [ext_resource type="Texture2D" uid="uid://bvqpajthvqqi3" path="res://assets/room_and_book/world/blood_splatter.png" id="27_blood_splatter"]
@@ -668,7 +668,7 @@ stream = ExtResource("20_game_start")
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=745401503]
 process_mode = 3
 stream = ExtResource("23_background_music")
-volume_db = -14.0
+volume_db = -26.0
 
 [node name="ResultUI" type="CanvasLayer" parent="." unique_id=2059464790]
 process_mode = 3
