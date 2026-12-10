@@ -1,5 +1,13 @@
 extends CanvasLayer
 
+# the index takes up pages 1 and 2 so the ailments start on page 3
+const FIRST_AILMENT_PAGE = 3
+# how many names fit in each column of the index
+const AILMENTS_PER_COLUMN := 6
+# used as the current ailment when the index is showing
+const INDEX_VIEW := -1
+
+# every ailment the book lists with its symptoms and the ingredients that cure it
 const AILMENTS := [
 	{
 		"name": "Aloria",
@@ -63,11 +71,6 @@ const AILMENTS := [
 	}
 ]
 
-const FIRST_AILMENT_PAGE = 3
-
-var sorted_ailments = []
-var current_ailment_index = -1
-
 @onready var overlay = $Overlay
 @onready var left_page = $Overlay/BookSpread/LeftPage
 @onready var right_page = $Overlay/BookSpread/RightPage
@@ -85,27 +88,83 @@ var current_ailment_index = -1
 @onready var next_button = $Overlay/BookSpread/NextButton
 @onready var spider = $Spider
 
+# the ailments in alphabetical order
+var sorted_ailments = []
+# the ailment on the left page
+var current_ailment_index = INDEX_VIEW
+
 
 func _ready():
+	# keep the book working while the game is paused
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# the group lets other scripts find the book
 	add_to_group("book_ui")
 
+	# sort a copy by name so the original list stays as it is
 	sorted_ailments = AILMENTS.duplicate()
 	sorted_ailments.sort_custom(func(a, b): return a["name"] < b["name"])
 
+	# split the names across the two index columns
 	fill_index(index_left, 0)
-	fill_index(index_right, 6)
+	fill_index(index_right, AILMENTS_PER_COLUMN)
 
 	previous_button.pressed.connect(previous_page)
 	next_button.pressed.connect(next_page)
 	contents_button.pressed.connect(show_index)
 	close_button.pressed.connect(close_book)
 
+	# start on the index with the book closed
 	show_index()
 	overlay.hide()
 
 
+func fill_index(column, start):
+	# make a row for each ailment with its name and page number
+	for i in range(start, min(start + AILMENTS_PER_COLUMN, sorted_ailments.size())):
+		var row = HBoxContainer.new()
+
+		var name_label = Label.new()
+		name_label.text = sorted_ailments[i]["name"]
+		# stretch the name so the page number gets pushed to the right
+		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+		var page_label = Label.new()
+		page_label.text = "p. %02d" % (FIRST_AILMENT_PAGE + i)
+
+		row.add_child(name_label)
+		row.add_child(page_label)
+		column.add_child(row)
+
+
+# opening and closing the book
+
+func open_book():
+	# do nothing if the book is already open
+	if overlay.visible:
+		return
+		
+	try_spider()
+	
+	# close the cupboard so it isn't open at the same time as the book
+	var cupboard = get_parent().get_node_or_null("CupboardPopup")
+	if cupboard and cupboard.visible:
+		cupboard.close()
+	
+	overlay.show()
+	get_tree().paused = true
+
+
+func close_book():
+	# hide the book and spider then carry on with the game
+	overlay.hide()
+	spider.hide()
+	get_tree().paused = false
+
+
+# turning pages
+
 func _input(event):
+	# only listen for these keys while the book is open
 	if not overlay.visible:
 		return
 
@@ -118,37 +177,43 @@ func _input(event):
 	else:
 		return
 
+	# stop anything else reacting to the same key press
 	get_viewport().set_input_as_handled()
 
 
-func fill_index(column, start):
-	for i in range(start, min(start + 6, sorted_ailments.size())):
-		var row = HBoxContainer.new()
+func previous_page():
+	# going back from the first ailment returns to the index
+	if current_ailment_index == 0:
+		show_index()
+	elif current_ailment_index > 0:
+		show_ailment(current_ailment_index - 2)
 
-		var name_label = Label.new()
-		name_label.text = sorted_ailments[i]["name"]
-		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
-		var page_label = Label.new()
-		page_label.text = "p. %02d" % (FIRST_AILMENT_PAGE + i)
+func next_page():
+	# going forward from the index shows the first ailment
+	if current_ailment_index == INDEX_VIEW:
+		show_ailment(0)
+	# move on by two because each spread shows two ailments
+	elif current_ailment_index + 2 < sorted_ailments.size():
+		show_ailment(current_ailment_index + 2)
 
-		row.add_child(name_label)
-		row.add_child(page_label)
-		column.add_child(row)
 
+# filling in the pages
 
 func show_index():
-	current_ailment_index = -1
+	current_ailment_index = INDEX_VIEW
 
 	left_header.text = "Book of Common Ailments"
 	right_title.text = "Index"
 
+	# swap the ailment text for the index columns
 	index_left.show()
 	index_right.show()
 	left_entry.hide()
 	right_entry.hide()
 	show_page_numbers(1)
 
+	# there is nothing before the index
 	previous_button.disabled = true
 	next_button.disabled = false
 	contents_button.disabled = true
@@ -159,103 +224,82 @@ func show_ailment(index):
 	index_left.hide()
 	index_right.hide()
 
+	# one ailment goes on the left and the next one goes on the right
 	fill_ailment_page(index, left_header, left_entry)
 	fill_ailment_page(index + 1, right_title, right_entry)
 	show_page_numbers(FIRST_AILMENT_PAGE + index)
 
 	previous_button.disabled = false
+	# turn off the next button on the last spread
 	next_button.disabled = index + 2 >= sorted_ailments.size()
 	contents_button.disabled = false
 
 
 func fill_ailment_page(index: int, title: Label, entry: RichTextLabel) -> void:
+	# leave the page blank if there are no ailments left
 	if index >= sorted_ailments.size():
 		title.text = ""
 		entry.hide()
 		return
 
+	# turn the ingredient ids into names the player can read
 	var ailment = sorted_ailments[index]
 	var cure_names: Array[String] = []
 	for ingredient_id in ailment["cure"]:
 		cure_names.append(IngredientDB.display_name(ingredient_id))
 
 	title.text = ailment["name"]
-	entry.text = "\n[font_size=%d][b]Symptoms[/b][/font_size]\n" + ", ".join(ailment["symptoms"])
+	# both headings use the same size as the title
 	var heading_size := title.get_theme_font_size("font_size")
-	entry.text += "\n\n[font_size=%d][b]Antidote[/b][/font_size]\n" % heading_size
+	var heading := "[font_size=%d][b]%s[/b][/font_size]\n"
+
+	entry.text = "\n" + heading % [heading_size, "Symptoms"]
+	entry.text += ", ".join(ailment["symptoms"])
+	entry.text += "\n\n" + heading % [heading_size, "Antidote"]
 	entry.text += ", ".join(cure_names)
 	entry.show()
 
 
 func show_page_numbers(left_number: int) -> void:
+	# the right page is always one after the left
 	left_page.show_page(left_number)
 	right_page.show_page(left_number + 1)
 	left_page_number.text = "— %02d —" % left_number
 	right_page_number.text = "— %02d —" % (left_number + 1)
 
 
-func previous_page():
-	if current_ailment_index == 0:
-		show_index()
-	elif current_ailment_index > 0:
-		show_ailment(current_ailment_index - 2)
-
-
-func next_page():
-	if current_ailment_index == -1:
-		show_ailment(0)
-	elif current_ailment_index + 2 < sorted_ailments.size():
-		show_ailment(current_ailment_index + 2)
-
-
-func open_book():
-	if overlay.visible:
-		return
-		
-	try_spider()
-	
-	var cupboard = get_parent().get_node_or_null("CupboardPopup")
-	if cupboard and cupboard.visible:
-		cupboard.close()
-	
-	overlay.show()
-	get_tree().paused = true
-
-
-func close_book():
-	overlay.hide()
-	spider.hide()
-	get_tree().paused = false
-
+# the spider
 
 func try_spider():
+	# there is a one in two chance of a spider showing up
 	if randi_range(1,2) == 1:
 		spider.visible = true
 		spider.play("scurry")
 
-		# Random starting position on the screen
+		# random starting position on the screen
 		spider.position = Vector2(
 			randf_range(20, 460),
 			randf_range(20, 250)
 		)
 
-		# Pick a random edge to crawl towards
+		# pick a random edge to crawl towards
 		var end_position: Vector2
 
 		match randi_range(0, 3):
-			0: # Left
+			0: # left
 				end_position = Vector2(-40, randf_range(0, 270))
-			1: # Right
+			1: # right
 				end_position = Vector2(520, randf_range(0, 270))
-			2: # Top
+			2: # top
 				end_position = Vector2(randf_range(0, 480), -40)
-			3: # Bottom
+			3: # bottom
 				end_position = Vector2(randf_range(0, 480), 310)
 				
+		# turn the spider to face where it is going
 		var direction = (end_position - spider.position).normalized()
 		spider.rotation = direction.angle() - PI / 2
 		
-		# Crawl off screen
+		# crawl off screen
 		var tween = create_tween()
 		tween.tween_property(spider, "position", end_position, 2.0)
 
