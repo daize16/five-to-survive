@@ -7,6 +7,7 @@ signal finished(success: bool)
 
 # marks if a minigame needs the player to type an answer
 @export var uses_typing := false
+@export var needs_2d_physics := false
 
 var _done := false
 @onready var close_button: Button = preload("res://minigame_close_button.tscn").instantiate()

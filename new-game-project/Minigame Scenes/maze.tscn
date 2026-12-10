@@ -139,6 +139,7 @@ anchors_preset = 0
 offset_right = 480.0
 offset_bottom = 270.0
 script = ExtResource("1_2v24g")
+needs_2d_physics = true
 
 [node name="MazeGame" type="Node2D" parent="." unique_id=812995541]
 position = Vector2(75, 0)

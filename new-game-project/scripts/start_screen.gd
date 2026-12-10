@@ -32,8 +32,6 @@ func _run() -> void:
 	_go()
 
 func _go() -> void:
-	if _done:
-		return
 	_done = true
 	GameState.play_wake_intro = true        # tells main.tscn to open the eyes
 	get_tree().change_scene_to_file(GAME_SCENE)
@@ -46,3 +44,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_tween.kill()
 		_go()
+
+func _start_game() -> void:
+	IntroMusic.stop()
+	get_tree().change_scene_to_file(GAME_SCENE)

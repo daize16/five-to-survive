@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://kco0875bwpaw"]
+
+[ext_resource type="AudioStream" uid="uid://creqmocdi3x8m" path="res://audio/title screen music.mp3" id="1_gmwsh"]
+
+[node name="IntroMusic" type="AudioStreamPlayer" unique_id=102052382]
+stream = ExtResource("1_gmwsh")
+volume_db = -12.934
+autoplay = true
+parameters/looping = true

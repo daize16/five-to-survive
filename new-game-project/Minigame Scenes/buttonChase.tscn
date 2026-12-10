@@ -1,10 +1,6 @@
 [gd_scene format=3 uid="uid://brnijwddyiyti"]
 
 [ext_resource type="Script" uid="uid://c25cv42b4dp5t" path="res://Minigame Scripts/button_chase.gd" id="1_0d44r"]
-[ext_resource type="Texture2D" uid="uid://cekh4g186ejc8" path="res://Minigame Assets/jigsawOptions/shattered_mirror.png" id="2_q0j4f"]
-[ext_resource type="Texture2D" uid="uid://l42b2xymc15l" path="res://assets/ingredients/widows_tears.png" id="3_velpy"]
-[ext_resource type="Texture2D" uid="uid://bai025kr3go67" path="res://assets/ingredients/raven_feather.png" id="4_11jfi"]
-[ext_resource type="Texture2D" uid="uid://b0qnbeouyycvs" path="res://assets/ingredients/glow_worm.png" id="5_6ufjx"]
 [ext_resource type="Texture2D" uid="uid://g4c2rqrm7vvo" path="res://Minigame Assets/backdrop.png" id="6_11jfi"]
 [ext_resource type="AudioStream" uid="uid://bu52ker1yvt38" path="res://audio/minigames/universfield-bubble-pop-06-351337.mp3" id="6_velpy"]
 
@@ -20,7 +16,6 @@ anchors_preset = 0
 offset_right = 479.0
 offset_bottom = 269.0
 script = ExtResource("1_0d44r")
-buttonOptions = Array[Texture2D]([ExtResource("2_q0j4f"), ExtResource("3_velpy"), ExtResource("4_11jfi"), ExtResource("5_6ufjx")])
 
 [node name="ColorRect" type="TextureRect" parent="." unique_id=498315732]
 layout_mode = 1

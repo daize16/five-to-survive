@@ -537,7 +537,7 @@ position = Vector2(292, 70)
 position = Vector2(240, 73)
 
 [node name="FrozenFlameStand" type="StaticBody2D" parent="Actors" unique_id=118671024 node_paths=PackedStringArray("opening_sound")]
-position = Vector2(60, 182)
+position = Vector2(67, 217)
 script = ExtResource("15_cupboard")
 cupboard_id = "frozen_flame_stand"
 fixed_ingredient = "frozen_flame"
@@ -564,7 +564,7 @@ position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_frozen_flame_stand")
 
 [node name="SpiderWeb" type="StaticBody2D" parent="Actors" unique_id=212328763 node_paths=PackedStringArray("opening_sound")]
-position = Vector2(16, 218)
+position = Vector2(16, 187)
 script = ExtResource("15_cupboard")
 cupboard_id = "spider_web"
 fixed_ingredient = "spider_silk"
@@ -617,7 +617,9 @@ texture = ExtResource("25_spell_books")
 centered = false
 offset = Vector2(0, 1)
 
-[node name="HUD" parent="." unique_id=699566821 instance=ExtResource("5_efxa6")]
+[node name="HUD" parent="." unique_id=699566821 node_paths=PackedStringArray("timer", "bubble") instance=ExtResource("5_efxa6")]
+timer = NodePath("../RunTimer")
+bubble = NodePath("../Actors/Player/SpeechBubble")
 
 [node name="CupboardPopup" parent="." unique_id=647663135 instance=ExtResource("8_5vw27")]
 
