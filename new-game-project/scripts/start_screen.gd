@@ -56,4 +56,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _start_game() -> void:
+	IntroMusic.stop()
 	get_tree().change_scene_to_file(GAME_SCENE)
+	

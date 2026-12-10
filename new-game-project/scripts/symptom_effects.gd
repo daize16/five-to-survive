@@ -144,7 +144,6 @@ func _on_fainting_timer_timeout() -> void:
 func _on_freezing_gap_timer_timeout() -> void:
 	if freezing_enabled:
 		freezing_slow_timer.start()
-		$"../HUD".flash("I'm... so... cold", freezing_slow_timer.wait_time)
 
 
 func _on_dizziness_timer_timeout() -> void:

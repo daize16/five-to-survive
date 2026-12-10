@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bx2oqphfrgh3o" path="res://assets/ingredients/gravemoss.png" id="3_8pcbv"]
 [ext_resource type="Texture2D" uid="uid://bxsalha8fbrbk" path="res://Minigame Assets/jigsawOptions/mushrooms.png" id="4_prces"]
 [ext_resource type="Texture2D" uid="uid://cekh4g186ejc8" path="res://Minigame Assets/jigsawOptions/shattered_mirror.png" id="5_6yxwa"]
-[ext_resource type="Texture2D" uid="uid://b0qnbeouyycvs" path="res://assets/ingredients/glow_worm.png" id="6_ttha5"]
+[ext_resource type="Texture2D" uid="uid://jnrchescphy1" path="res://assets/ingredients/glow_worms.png" id="6_ttha5"]
 [ext_resource type="Texture2D" uid="uid://bai025kr3go67" path="res://assets/ingredients/raven_feather.png" id="7_yt1lv"]
 [ext_resource type="Texture2D" uid="uid://l42b2xymc15l" path="res://assets/ingredients/widows_tears.png" id="8_lbck4"]
 [ext_resource type="Texture2D" uid="uid://b656eh0g7an76" path="res://assets/ingredients/belladonna_berries.png" id="9_5xue8"]

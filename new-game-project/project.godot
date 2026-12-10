@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 GameState="*uid://riotmyhvuf20"
 IngredientDB="*uid://b6r1lqe0xcla5"
 PlayerSettings="*res://scripts/player_settings.gd"
+IntroMusic="*uid://kco0875bwpaw"
 
 [display]
 
