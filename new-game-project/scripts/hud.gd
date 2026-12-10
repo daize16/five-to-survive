@@ -69,13 +69,17 @@ func show_dizziness() -> void:
 	if bubble:
 		bubble.say("I'm feeling dizzy", 3.0)
 
-func clear_dizziness() -> void:
+func clear_dizziness() -> void: 
 	if bubble:
 		bubble.clear_temporary()
 
 func set_hearing_voices_hint(active: bool) -> void:
 	if bubble:
 		bubble.set_persistent("Am I hearing something?" if active else "")
+		
+func say(text: String, seconds := 3.0) -> void:
+	if bubble:
+		bubble.say(text, seconds)
 
 # ---------- Progress events (called from other scripts) ----------
 
