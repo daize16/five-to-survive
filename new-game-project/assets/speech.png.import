@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0qnbeouyycvs"
-path="res://.godot/imported/glow_worm.png-f50fd02dcfda373dde5c4bbc70b3a413.ctex"
+uid="uid://b78vfa7eisv1d"
+path="res://.godot/imported/speech.png-9c766793a977d924b4a5ba452a848a41.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ingredients/glow_worm.png"
-dest_files=["res://.godot/imported/glow_worm.png-f50fd02dcfda373dde5c4bbc70b3a413.ctex"]
+source_file="res://assets/speech.png"
+dest_files=["res://.godot/imported/speech.png-9c766793a977d924b4a5ba452a848a41.ctex"]
 
 [params]
 

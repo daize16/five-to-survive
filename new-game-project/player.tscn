@@ -5,6 +5,8 @@
 [ext_resource type="AudioStream" uid="uid://bwa7ix23mx8m8" path="res://audio/wood_footsteps_fast.wav" id="3_hqtel"]
 [ext_resource type="AudioStream" uid="uid://dh74rixk4c40" path="res://audio/grass_footsteps_fast.wav" id="4_sweqy"]
 [ext_resource type="AudioStream" uid="uid://dku26ei382dnc" path="res://audio/river_wading.mp3" id="5_pond_steps"]
+[ext_resource type="Script" uid="uid://dsexqvka5an2n" path="res://scripts/speech_bubble.gd" id="6_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://b78vfa7eisv1d" path="res://assets/speech.png" id="7_1jxqw"]
 
 [sub_resource type="AtlasTexture" id="Down1"]
 atlas = ExtResource("1_walk_sheet")
@@ -153,6 +155,13 @@ _data = {
 &"twitch": SubResource("Animation_i3pqv")
 }
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mnypq"]
+content_margin_left = 60.0
+content_margin_top = 90.0
+content_margin_right = 60.0
+content_margin_bottom = 100.0
+texture = ExtResource("7_1jxqw")
+
 [node name="Player" type="CharacterBody2D" unique_id=421666099]
 script = ExtResource("2_player_script")
 
@@ -181,8 +190,20 @@ volume_db = -12.0
 stream = ExtResource("4_sweqy")
 volume_db = -5.0
 
-[node name="PondSteps" type="AudioStreamPlayer2D" parent="."]
+[node name="PondSteps" type="AudioStreamPlayer2D" parent="." unique_id=846111350]
 stream = ExtResource("5_pond_steps")
 volume_db = -12.0
+
+[node name="SpeechBubble" type="Node2D" parent="." unique_id=104224960]
+scale = Vector2(0.3, 0.3)
+script = ExtResource("6_2hs0m")
+
+[node name="Label" type="Label" parent="SpeechBubble" unique_id=1202869323]
+z_index = 100
+offset_right = 40.0
+offset_bottom = 17.0
+theme_override_colors/font_color = Color(0, 0.003921569, 0, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxTexture_mnypq")
 
 [connection signal="timeout" from="GetUpTimer" to="." method="get_up"]

@@ -39,6 +39,8 @@ resource_local_to_scene = true
 shader = SubResource("Shader_640wx")
 shader_parameter/blur_amount = 0.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dw050"]
+
 [sub_resource type="Animation" id="Animation_a2258"]
 length = 0.001
 tracks/0/type = "value"
@@ -257,6 +259,7 @@ offset_left = -98.96
 offset_top = -11.610016
 offset_right = 99.04
 offset_bottom = 11.389984
+theme_override_styles/normal = SubResource("StyleBoxTexture_dw050")
 autowrap_mode = 3
 
 [node name="FaintingAnimation" type="AnimationPlayer" parent="." unique_id=282653518]
