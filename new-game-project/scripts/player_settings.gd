@@ -8,6 +8,8 @@ const DEFAULT_OPTIONS: Dictionary[String, bool] = {
 	"skip_word_scrambles": false,
 	"key_and_drawer_labels": false,
 	"intense_shaking": true,
+	"game_hints": true,
+	"symptom_hints": true,
 }
 
 #copy the defaults so changes during play don't alter the reset values

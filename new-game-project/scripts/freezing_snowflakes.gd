@@ -17,13 +17,13 @@ func update_freezing(active: bool, intensity: float) -> void:
 	var range_size = slow_interval - fast_interval
 	spawn_interval = slow_interval - range_size * intensity
 
-	var should_show = active and intensity > 0.0
-	if should_show == visible:
+	if active == visible:
 		return
 
-	visible = should_show
-	if should_show:
-		timer.start(spawn_interval)
+	visible = active
+	if active:
+		# Show the first flake immediately, then use the normal spawn interval.
+		_on_spawn_timer_timeout()
 	else:
 		timer.stop()
 		clear_flakes()

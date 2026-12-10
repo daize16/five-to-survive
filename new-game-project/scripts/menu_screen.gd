@@ -10,8 +10,7 @@ const CHARS_PER_SECOND := 20.0
 
 
 func _ready() -> void:
-	if not IntroMusic.playing:
-		IntroMusic.play()
+	IntroMusic.play_intro()
 
 
 func _on_play_button_pressed() -> void:

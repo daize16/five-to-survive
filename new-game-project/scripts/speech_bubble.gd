@@ -26,11 +26,14 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if visible:
-		_position_bubble()
+		if PlayerSettings.options["symptom_hints"]:
+			_position_bubble()
+		else:
+			clear()
 
 func say(message: String) -> void:
 	var now := Time.get_ticks_msec()
-	if message == "" or not can_process() or visible or now < next_bubble_at:
+	if not PlayerSettings.options["symptom_hints"] or message == "" or not can_process() or visible or now < next_bubble_at:
 		return
 
 	_display(message)
@@ -43,6 +46,10 @@ func say(message: String) -> void:
 	)
 
 func set_active_line(message: String) -> void:
+	if not PlayerSettings.options["symptom_hints"]:
+		clear()
+		return
+
 	if message == "":
 		# Ending an episode should only hide its own bubble.
 		if _tween == null:

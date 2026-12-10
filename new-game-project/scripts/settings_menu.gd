@@ -10,6 +10,8 @@ extends Control
 	"key_and_drawer_labels": %KeyAndDrawerLabels,
 	"intense_shaking": %IntenseShaking,
 	"visibility_aids": %VisibilityAids,
+	"game_hints": %GameHints,
+	"symptom_hints": %SymptomHints,
 }
 
 func _ready() -> void:
@@ -25,6 +27,12 @@ func open() -> void:
 	show()
 	# Start keyboard navigation at the first control in the menu.
 	master_volume_slider.grab_focus()
+
+func _input(event: InputEvent) -> void:
+	if is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
+		# Consume Esc here so it can't also skip the story.
+		get_viewport().set_input_as_handled()
+		hide()
 
 func _on_master_volume_changed(value: float) -> void:
 	# The slider sends a percentage. The settings script applies it to the audio.

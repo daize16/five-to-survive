@@ -14,10 +14,9 @@ const SEARCH_HINT_UNTIL_SECONDS := 90.0
 # Only these bubbles repeat on the run clock. The others follow their effects.
 const SYMPTOM_REPEAT_SECONDS := 45.0
 const TIMED_SYMPTOMS := {
-	"Nausea": [0.0, "I feel a bit queasy…"],
-	"Overheating": [140.0, "Is it getting hotter in here?"],
-	"Elevated Heartbeat": [180.0, "My heart’s racing!"],
-	"Freezing": [180.0, "I’m… so cold…"],
+	"Nausea": [45.0, "I feel a bit queasy…"],
+	"Overheating": [120.0, "Is it getting hotter in here?"],
+	"Elevated Heartbeat": [160.0, "My heart’s racing!"],
 }
 
 @onready var slot: TextureRect = $ItemSlot
@@ -43,7 +42,9 @@ func _ready() -> void:
 # bottom hints
 
 func _refresh() -> void:
-	if GameState.held_item != "":
+	if not PlayerSettings.options["game_hints"]:
+		hint.text = ""
+	elif GameState.held_item != "":
 		hint.text = HINT_CARRY
 	elif _flash_text != "":
 		hint.text = _flash_text

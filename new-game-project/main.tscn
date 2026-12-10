@@ -736,6 +736,7 @@ stream = ExtResource("22_game_lost")
 [connection signal="timeout" from="SymptomEffects/HearingVoicesTimer" to="SymptomEffects" method="_on_hearing_voices_timer_timeout"]
 [connection signal="timeout" from="SymptomEffects/TwitchTimer" to="SymptomEffects" method="_on_twitch_timer_timeout"]
 [connection signal="timeout" from="SymptomEffects/FreezingGapTimer" to="SymptomEffects" method="_on_freezing_gap_timer_timeout"]
+[connection signal="timeout" from="SymptomEffects/FreezingSlowTimer" to="SymptomEffects" method="_on_freezing_slow_timer_timeout"]
 [connection signal="timeout" from="RunTimer" to="." method="_on_run_timer_timeout"]
 [connection signal="pressed" from="ResultUI/ResultPanel/Box/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="ResultUI/ResultPanel/Box/CreditsButton" to="." method="_on_credits_button_pressed"]

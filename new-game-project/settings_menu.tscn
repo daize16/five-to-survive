@@ -4,9 +4,9 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 content_margin_left = 14.0
-content_margin_top = 11.0
+content_margin_top = 8.0
 content_margin_right = 14.0
-content_margin_bottom = 11.0
+content_margin_bottom = 8.0
 bg_color = Color(0.16, 0.11, 0.1, 1)
 border_width_left = 1
 border_width_top = 1
@@ -49,7 +49,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="Page" type="VBoxContainer" parent="Panel" unique_id=564388986]
 layout_mode = 2
-theme_override_constants/separation = 7
+theme_override_constants/separation = 4
 
 [node name="Heading" type="Label" parent="Panel/Page" unique_id=1953083673]
 layout_mode = 2
@@ -84,7 +84,43 @@ horizontal_alignment = 2
 [node name="Toggles" type="VBoxContainer" parent="Panel/Page" unique_id=1699337172]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 4
+theme_override_constants/separation = 3
+
+[node name="GameHintsRow" type="HBoxContainer" parent="Panel/Page/Toggles"]
+layout_mode = 2
+
+[node name="GameHints" type="CheckButton" parent="Panel/Page/Toggles/GameHintsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+button_pressed = true
+text = "Game hints (recommended)"
+
+[node name="State" type="Label" parent="Panel/Page/Toggles/GameHintsRow"]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "On"
+horizontal_alignment = 1
+
+[node name="SymptomHintsRow" type="HBoxContainer" parent="Panel/Page/Toggles"]
+layout_mode = 2
+
+[node name="SymptomHints" type="CheckButton" parent="Panel/Page/Toggles/SymptomHintsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+button_pressed = true
+text = "Symptom hints (recommended)"
+
+[node name="State" type="Label" parent="Panel/Page/Toggles/SymptomHintsRow"]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "On"
+horizontal_alignment = 1
 
 [node name="SkipWordScramblesRow" type="HBoxContainer" parent="Panel/Page/Toggles" unique_id=399055499]
 layout_mode = 2

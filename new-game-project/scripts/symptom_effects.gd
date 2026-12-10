@@ -1,13 +1,15 @@
 extends Camera2D
 
-# Start these effects and their speech bubbles together.
-const EARLY_SYMPTOM_SECONDS := 90.0
-const TWITCH_START_SECONDS := 60.0
+const DIZZINESS_START_SECONDS := 90.0
+const HEARING_VOICES_START_SECONDS := 85.0
+const TWITCH_START_SECONDS := 15.0
+const TWITCH_HINT_START_SECONDS := 40.0
+const TWITCH_NORMAL_PACE_SECONDS := 120.0
 const NAUSEA_MIN_ALPHA := 0.06
 
 @export var shakiness_enabled := false
 @export var max_shake := 2.0
-@export_range(0.0, 300.0, 1.0) var shake_start_seconds := 25.0
+@export_range(0.0, 300.0, 1.0) var shake_start_seconds := 5.0
 @export var minigame_layer: CanvasLayer
 @export_range(0.05, 1.0, 0.05) var freezing_slow_speed := 0.35
 @export_range(0.1, 30.0, 0.1) var freezing_end_gap := 4.0
@@ -26,6 +28,7 @@ var fainting_enabled := false
 var _has_fainted := false
 var twitching_enabled := false
 var hallucinations_enabled := false
+var hallucinations_start_seconds := 0.0
 
 @onready var twitch_timer: Timer = $TwitchTimer
 @onready var freezing_gap_timer: Timer = $FreezingGapTimer
@@ -43,33 +46,42 @@ var dizziness_enabled := false
 @onready var hearing_voices_timer: Timer = $HearingVoicesTimer
 @onready var hearing_voices_sound: AudioStreamPlayer = $HearingVoicesSound
 @onready var ghost = $"../HUD/SymptomOverlay/Ghost"
+@onready var speech_bubble: SpeechBubble = $"../Actors/Player/SpeechBubble"
+
+func set_freezing(enabled: bool) -> void:
+	freezing_enabled = enabled
+	if enabled:
+		_on_freezing_gap_timer_timeout()
+	else:
+		freezing_gap_timer.stop()
+		if not freezing_slow_timer.is_stopped():
+			freezing_slow_timer.stop()
+			_on_freezing_slow_timer_timeout()
 
 func _process(_delta: float) -> void:
 	var seconds_since_start := run_timer.wait_time - run_timer.time_left
 	var progress := seconds_since_start / run_timer.wait_time
 	var intensity = symptom_intensity(progress) #general variable i made to scale the effects customised over time!
-	ghost.update_hallucinations(hallucinations_enabled, intensity)
+	ghost.update_hallucinations(hallucinations_enabled and seconds_since_start >= hallucinations_start_seconds, intensity)
 	if nausea_tint.visible:
 		# Start with a visible tint and let the usual intensity catch up.
 		nausea_tint.color.a = maxf(NAUSEA_MIN_ALPHA, intensity * 0.28)
 
-	if not fainting_enabled or intensity <= 0.0:
+	if not fainting_enabled:
 		_has_fainted = false
 		fainting_timer.stop()
 		fainting_animation.stop()
 		fainting_blackout.color.a = 0.0
 		fainting_blur.hide()
 	elif fainting_timer.is_stopped() and not fainting_animation.is_playing():
-		var gap = randf_range(12.0, 18.0) - intensity * 6.0
-		# Keep the first spell early, then leave more time between spells.
-		if _has_fainted:
-			gap *= 1.25
+		# The two-second lead-in puts the first fade at 0:30–0:36.
+		var gap := randf_range(35.0, 50.0) if _has_fainted else randf_range(28.0, 34.0)
 		fainting_timer.start(gap)
 
 	# Start the first twitch once the player can see it. The timer handles repeats.
 	if not twitching_enabled:
 		twitch_timer.stop()
-	elif seconds_since_start >= TWITCH_START_SECONDS and twitch_timer.is_stopped() and not get_tree().paused:
+	elif seconds_since_start >= TWITCH_START_SECONDS and twitch_timer.is_stopped() and not run_timer.is_stopped() and not get_tree().paused:
 		_on_twitch_timer_timeout()
 
 	var snowflakes = get_node_or_null("../HUD/SymptomOverlay/FreezingSnowflakes")
@@ -83,10 +95,6 @@ func _process(_delta: float) -> void:
 			movement_multiplier = minf(movement_multiplier, freezing_slow_speed)
 		elif freezing_gap_timer.is_stopped():
 			freezing_gap_timer.start(lerpf(freezing_start_gap, freezing_end_gap, intensity))
-	else:
-		freezing_gap_timer.stop()
-		freezing_slow_timer.stop()
-
 	var player = get_node_or_null("../Actors/Player")
 	if player != null:
 		player.symptom_speed_multiplier = movement_multiplier
@@ -94,8 +102,8 @@ func _process(_delta: float) -> void:
 			dizziness_timer.stop()
 			player.controls_reversed = false
 		elif dizziness_timer.is_stopped():
-			# Start the first spell at 1:30, then use the usual random gaps.
-			var wait := EARLY_SYMPTOM_SECONDS - seconds_since_start
+			# Start the first spell with 3:30 left, then use the usual random gaps.
+			var wait := DIZZINESS_START_SECONDS - seconds_since_start
 			if wait <= 0.0:
 				_on_dizziness_timer_timeout()
 			else:
@@ -152,6 +160,11 @@ func _on_fainting_timer_timeout() -> void:
 func _on_freezing_gap_timer_timeout() -> void:
 	if freezing_enabled:
 		freezing_slow_timer.start()
+		speech_bubble.set_active_line("I’m… so cold…")
+
+
+func _on_freezing_slow_timer_timeout() -> void:
+	speech_bubble.set_active_line("")
 
 
 func _on_dizziness_timer_timeout() -> void:
@@ -173,8 +186,7 @@ func set_hearing_voices(enabled: bool) -> void:
 	hearing_voices_timer.stop()
 	hearing_voices_sound.stop()
 	if enabled:
-		# The first whisper and its bubble start at 1:30.
-		hearing_voices_timer.start(EARLY_SYMPTOM_SECONDS)
+		hearing_voices_timer.start(HEARING_VOICES_START_SECONDS)
 
 
 func _on_hearing_voices_timer_timeout() -> void:
@@ -198,7 +210,10 @@ func _on_hearing_voices_timer_timeout() -> void:
 func _on_twitch_timer_timeout() -> void:
 	if twitching_enabled:
 		$"../Actors/Player/TwitchAnimation".play("twitch")
-		$"../HUD".say("I can't stop twitching!")
-		# Keep the existing random gap between twitches.
-		var progress := 1.0 - run_timer.time_left / run_timer.wait_time
-		twitch_timer.start(randf_range(4.0, 7.0) - symptom_intensity(progress) * 2.0)
+		var elapsed := run_timer.wait_time - run_timer.time_left
+		if elapsed >= TWITCH_HINT_START_SECONDS:
+			$"../HUD".say("I can't stop twitching!")
+		# Give early twitches more breathing room, then return to the usual gap.
+		var early_gap := 10.0 * maxf(0.0, 1.0 - elapsed / TWITCH_NORMAL_PACE_SECONDS)
+		var progress := elapsed / run_timer.wait_time
+		twitch_timer.start(randf_range(4.0, 7.0) - symptom_intensity(progress) * 2.0 + early_gap)
