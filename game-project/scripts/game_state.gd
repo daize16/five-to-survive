@@ -133,6 +133,7 @@ func assign_minigames(minigame_paths: Array[String], recipe_ingredients: Array) 
 
 	games.shuffle()
 	var unused_games := games.duplicate()
+	var copy := games.duplicate()
 
 	# give each recipe ingredient a different minigame
 	for ingredient_id: String in recipe_ingredients:
@@ -151,7 +152,7 @@ func assign_minigames(minigame_paths: Array[String], recipe_ingredients: Array) 
 	ingredient_ids.shuffle()
 	for ingredient_id in ingredient_ids:
 		if unused_games.is_empty():
-			ingredient_minigames[ingredient_id] = games.pick_random()
+			ingredient_minigames[ingredient_id] = copy.pop_back()
 		else:
 			ingredient_minigames[ingredient_id] = unused_games.pop_back()
 
