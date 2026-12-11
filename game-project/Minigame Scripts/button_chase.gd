@@ -27,7 +27,7 @@ func _on_button_chased_pressed() -> void:
 	if clicksAt < clicksNeeded:
 		move_button()
 	else:
-		resultLabel.text = "Won!"
+		resultLabel.text = "Correct!"
 		win()
 
 # Plays bubble pop sound for clicking on the button

@@ -28,7 +28,7 @@ func _start() -> void:
 func playRound():
 	if round == 5:
 		# Runs win condition
-		label.text = "Won!"
+		label.text = "Correct!"
 		win()
 		return
 	await get_tree().create_timer(0.5).timeout

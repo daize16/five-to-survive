@@ -177,15 +177,18 @@ offset_left = 204.0
 offset_top = 190.0
 offset_right = 279.0
 offset_bottom = 213.0
+theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 
 [node name="Instructions" type="Label" parent="." unique_id=227915146]
 layout_mode = 0
-offset_left = 179.0
-offset_top = 60.0
-offset_right = 305.0
-offset_bottom = 77.0
+offset_left = 166.0
+offset_top = 61.0
+offset_right = 318.0
+offset_bottom = 87.0
+theme_override_font_sizes/font_size = 18
 text = "Copy the pattern!"
+horizontal_alignment = 1
 
 [node name="GreenBeep" type="AudioStreamPlayer" parent="." unique_id=45866800]
 stream = ExtResource("2_gg7qe")

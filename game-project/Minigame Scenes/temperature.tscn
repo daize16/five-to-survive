@@ -341,6 +341,7 @@ offset_left = 222.0
 offset_top = 205.0
 offset_right = 262.0
 offset_bottom = 222.0
+theme_override_font_sizes/font_size = 18
 
 [node name="Label" type="Label" parent="." unique_id=1459985737]
 layout_mode = 0
@@ -348,7 +349,7 @@ offset_left = 184.0
 offset_top = 117.0
 offset_right = 368.0
 offset_bottom = 136.0
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 vertical_alignment = 1
 

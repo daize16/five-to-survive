@@ -98,7 +98,7 @@ func buttonsPressed(button: TextureButton):
 		imageToSwap.modulate = Color(1, 1, 1)
 		imageToSwap = null
 		if checkCorrect() == true:
-			label.text = "Won!"
+			label.text = "Correct!"
 			win()
 
 # Swaps two buttons 

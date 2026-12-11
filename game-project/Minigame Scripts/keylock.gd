@@ -4,7 +4,6 @@ extends Minigame
 @export var lockImages: Array[Texture2D] = []
 @export var keyImages: Array[Texture2D] = []
 # Each colour has these three shapes in this order in the Inspector arrays.
-const SHAPES := ["circle", "heart", "square"]
 var correctKeyID
 var colourOrder = ["blue", "blue", "blue", "brown", "brown", "brown", "gold", "gold","gold", "green", "green", "green"]
 
@@ -58,7 +57,7 @@ func _start() -> void:
 
 func _key_label(id: int) -> String:
 	# Each colour covers three IDs. The remainder selects the shape within that group.
-	return "%s %s" % [colourOrder[id], SHAPES[id % SHAPES.size()]]
+	return colourOrder[id]
 
 
 # Opens the top drawer and closes the other drawers

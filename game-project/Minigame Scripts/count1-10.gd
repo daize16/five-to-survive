@@ -48,7 +48,7 @@ func check_button(curButton):
 			button.disabled = false
 	if count == 11:
 		# Runs the win condition
-		winLabel.text = "Won!"
+		winLabel.text = "Correct!"
 		win()
 
 # Plays button press sound for clicking on a button

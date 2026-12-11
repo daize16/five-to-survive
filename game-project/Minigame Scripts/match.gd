@@ -72,7 +72,7 @@ func checkMatch(newMatch):
 			showing_wrong_pair = false
 		if count == 8:
 			# Runs winning condition
-			$Label.text = "Won"
+			$Label.text = "Correct!"
 			win()
 		curMatch = null
 		checkingSame = false

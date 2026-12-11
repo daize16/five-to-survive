@@ -7,5 +7,5 @@ extends Minigame
 # Runs win condition when the player reaches the goal
 func _on_goal_reached() -> void:
 	if label:
-		label.text = "Won!"
+		label.text = "Goal Found!"
 	win()
