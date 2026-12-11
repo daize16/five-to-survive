@@ -5,10 +5,10 @@
 [ext_resource type="AudioStream" uid="uid://bu52ker1yvt38" path="res://audio/minigames/universfield-bubble-pop-06-351337.mp3" id="6_velpy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2qaq2"]
-bg_color = Color(0.3916392, 0.29037562, 0.25308117, 1)
+bg_color = Color(0.2901961, 0.21568628, 0.16862746, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5h8w7"]
-bg_color = Color(0.37254903, 0.48235294, 0.3254902, 1)
+bg_color = Color(0.2784314, 0.67058825, 0.019607844, 1)
 
 [node name="Control" type="Control" unique_id=2005939999]
 layout_mode = 3
@@ -61,12 +61,13 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 
 [node name="Instructions" type="Label" parent="." unique_id=1716300649]
 layout_mode = 0
-offset_left = 181.0
+offset_left = 114.0
 offset_top = 13.0
-offset_right = 295.0
+offset_right = 364.0
 offset_bottom = 36.0
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 18
 text = "Catch the ingredient!"
+horizontal_alignment = 1
 
 [node name="PopNoise" type="AudioStreamPlayer" parent="." unique_id=1556781118]
 stream = ExtResource("6_velpy")
