@@ -24,8 +24,6 @@ fill_to = Vector2(1, 1)
 [sub_resource type="Gradient" id="Gradient_gvolf"]
 colors = PackedColorArray(0.17641911, 0.17641908, 0.17641908, 1, 1, 1, 1, 0)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gvolf"]
-
 [node name="MenuScreen" type="Control" unique_id=1751351301]
 layout_mode = 3
 anchors_preset = 15
@@ -111,7 +109,6 @@ offset_right = 44.5
 offset_bottom = -3.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_gvolf")
 text = "Play Game"
 
 [node name="SettingsButton" type="Button" parent="." unique_id=710339761 groups=["menu_click"]]
