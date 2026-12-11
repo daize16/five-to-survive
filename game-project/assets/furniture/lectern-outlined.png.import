@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://w2a7toak5vqs"
-path="res://.godot/imported/book_lectern.png-329e183c6b85a270f92a69b25ff47ad3.ctex"
+uid="uid://brol2jwclanp8"
+path="res://.godot/imported/lectern-outlined.png-d38f0dbee00208d794ef35946c9ad4de.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/furniture/book_lectern.png"
-dest_files=["res://.godot/imported/book_lectern.png-329e183c6b85a270f92a69b25ff47ad3.ctex"]
+source_file="res://assets/furniture/lectern-outlined.png"
+dest_files=["res://.godot/imported/lectern-outlined.png-d38f0dbee00208d794ef35946c9ad4de.ctex"]
 
 [params]
 

@@ -9,7 +9,7 @@ const STORY := """You wake up alone in an abandoned cabin. You have been poisone
 
 Identify your poison from the list in the book.
 
-Look in the cupboards in the cabin, and in the garden, for the ingredients to brew an antidote.
+Look in the cupboards in the cabin and the bushes in the garden for the ingredients to brew an antidote.
 
 You have five minutes to survive."""
 
