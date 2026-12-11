@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfaxf1ol5gf1l"
-path="res://.godot/imported/lectern.png-d99b863aff7719210a313af4b19761e3.ctex"
+uid="uid://biofbycx8r3kv"
+path="res://.godot/imported/lecturn.png-6559502e3f9d05be600d907f5f4f184c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/furniture/lectern.png"
-dest_files=["res://.godot/imported/lectern.png-d99b863aff7719210a313af4b19761e3.ctex"]
+source_file="res://assets/furniture/lecturn.png"
+dest_files=["res://.godot/imported/lecturn.png-6559502e3f9d05be600d907f5f4f184c.ctex"]
 
 [params]
 
