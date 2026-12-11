@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dtqctuemy54lo"]
+
+[ext_resource type="Script" uid="uid://4m63jblrftnf" path="res://scripts/book_lectern.gd" id="1_lectern"]
+[ext_resource type="Texture2D" path="res://assets/furniture/lectern.png" id="2_art"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_click"]
+size = Vector2(32, 40)
+
+[sub_resource type="Shader" id="Shader_outline"]
+code = "shader_type canvas_item;
+
+uniform vec4 outline_color : source_color = vec4(0.24, 0.17, 0.12, 1.0);
+varying vec4 sprite_tint;
+
+void vertex() {
+	sprite_tint = COLOR;
+}
+
+void fragment() {
+	if (texture(TEXTURE, UV).a == 0.0) {
+		vec2 pixel = TEXTURE_PIXEL_SIZE;
+		float horizontal = max(texture(TEXTURE, UV - vec2(pixel.x, 0.0)).a,
+			texture(TEXTURE, UV + vec2(pixel.x, 0.0)).a);
+		float vertical = max(texture(TEXTURE, UV - vec2(0.0, pixel.y)).a,
+			texture(TEXTURE, UV + vec2(0.0, pixel.y)).a);
+		COLOR = outline_color * sprite_tint;
+		COLOR.a *= max(horizontal, vertical);
+	}
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
+shader = SubResource("Shader_outline")
+
+[node name="BookLectern" type="Area2D" unique_id=627267657]
+scale = Vector2(1.2, 1.2)
+collision_mask = 0
+script = ExtResource("1_lectern")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=538202381]
+texture_filter = 1
+material = SubResource("ShaderMaterial_outline")
+position = Vector2(-16, -40)
+texture = ExtResource("2_art")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=185419155]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_click")
+
+[node name="HoverLabel" type="Label" parent="." unique_id=830964752]
+visible = false
+offset_left = -48.0
+offset_top = -58.0
+offset_right = 48.0
+offset_bottom = -38.0
+theme_override_colors/font_color = Color(0.84, 0.78, 0.62, 1)
+theme_override_colors/font_shadow_color = Color(0.1, 0.08, 0.06, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 9
+text = "Reference Book"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

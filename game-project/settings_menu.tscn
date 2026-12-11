@@ -1,0 +1,221 @@
+[gd_scene format=3 uid="uid://d0wufmivl8hbd"]
+
+[ext_resource type="Script" uid="uid://5aqaxakxsb7v" path="res://scripts/settings_menu.gd" id="1_settings_menu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.16, 0.11, 0.1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.37, 0.25, 1)
+
+[node name="SettingsMenu" type="Control" unique_id=962843777]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings_menu")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1215100608]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.02, 0.02, 0.87)
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=560229340]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -176.0
+offset_top = -120.0
+offset_right = 176.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Page" type="VBoxContainer" parent="Panel" unique_id=564388986]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Heading" type="Label" parent="Panel/Page" unique_id=1953083673]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.84, 0.66, 1)
+theme_override_font_sizes/font_size = 19
+text = "Settings"
+
+[node name="MasterVolume" type="HBoxContainer" parent="Panel/Page" unique_id=1027414348]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Panel/Page/MasterVolume" unique_id=559207926]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Master volume"
+
+[node name="MasterVolumeSlider" type="HSlider" parent="Panel/Page/MasterVolume" unique_id=1411799707 groups=["menu_click"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 21)
+layout_mode = 2
+size_flags_horizontal = 3
+value = 50.0
+
+[node name="VolumePercent" type="Label" parent="Panel/Page/MasterVolume" unique_id=563126472]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "50%"
+horizontal_alignment = 2
+
+[node name="Toggles" type="VBoxContainer" parent="Panel/Page" unique_id=1699337172]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 3
+
+[node name="GameHintsRow" type="HBoxContainer" parent="Panel/Page/Toggles" unique_id=179476317]
+layout_mode = 2
+
+[node name="GameHints" type="CheckButton" parent="Panel/Page/Toggles/GameHintsRow" unique_id=1864733508 groups=["menu_click"]]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+button_pressed = true
+text = "Game hints (recommended)"
+
+[node name="State" type="Label" parent="Panel/Page/Toggles/GameHintsRow" unique_id=296729992]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "On"
+horizontal_alignment = 1
+
+[node name="SymptomHintsRow" type="HBoxContainer" parent="Panel/Page/Toggles" unique_id=1850494273]
+layout_mode = 2
+
+[node name="SymptomHints" type="CheckButton" parent="Panel/Page/Toggles/SymptomHintsRow" unique_id=1598147624 groups=["menu_click"]]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+button_pressed = true
+text = "Symptom hints (recommended)"
+
+[node name="State" type="Label" parent="Panel/Page/Toggles/SymptomHintsRow" unique_id=866217247]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "On"
+horizontal_alignment = 1
+
+[node name="SkipWordScramblesRow" type="HBoxContainer" parent="Panel/Page/Toggles" unique_id=399055499]
+layout_mode = 2
+
+[node name="SkipWordScrambles" type="CheckButton" parent="Panel/Page/Toggles/SkipWordScramblesRow" unique_id=646050634 groups=["menu_click"]]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Skip word scrambles"
+
+[node name="State" type="Label" parent="Panel/Page/Toggles/SkipWordScramblesRow" unique_id=729638586]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Off"
+horizontal_alignment = 1
+
+[node name="KeyAndDrawerLabelsRow" type="HBoxContainer" parent="Panel/Page/Toggles" unique_id=2050231373]
+layout_mode = 2
+
+[node name="KeyAndDrawerLabels" type="CheckButton" parent="Panel/Page/Toggles/KeyAndDrawerLabelsRow" unique_id=166579852 groups=["menu_click"]]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Colour labels"
+
+[node name="State" type="Label" parent="Panel/Page/Toggles/KeyAndDrawerLabelsRow" unique_id=1253899723]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Off"
+horizontal_alignment = 1
+
+[node name="IntenseShakingRow" type="HBoxContainer" parent="Panel/Page/Toggles" unique_id=268632279]
+layout_mode = 2
+
+[node name="IntenseShaking" type="CheckButton" parent="Panel/Page/Toggles/IntenseShakingRow" unique_id=1120250085 groups=["menu_click"]]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Intense screen shaking effect"
+
+[node name="State" type="Label" parent="Panel/Page/Toggles/IntenseShakingRow" unique_id=44402231]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "On"
+horizontal_alignment = 1
+
+[node name="VisibilityAidsRow" type="HBoxContainer" parent="Panel/Page/Toggles" unique_id=977600874]
+layout_mode = 2
+
+[node name="VisibilityAids" type="CheckButton" parent="Panel/Page/Toggles/VisibilityAidsRow" unique_id=482815154 groups=["menu_click"]]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Visibility aids"
+
+[node name="State" type="Label" parent="Panel/Page/Toggles/VisibilityAidsRow" unique_id=978233112]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Off"
+horizontal_alignment = 1
+
+[node name="VisibilityDetails" type="Label" parent="Panel/Page/Toggles" unique_id=1339430972]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.71, 0.61, 1)
+theme_override_font_sizes/font_size = 10
+text = "Bigger thorns, number buttons and matching cards. Adds symbols to Simon Says."
+autowrap_mode = 2
+
+[node name="BottomButtons" type="HBoxContainer" parent="Panel/Page" unique_id=1543386042]
+layout_mode = 2
+
+[node name="RestoreDefaults" type="Button" parent="Panel/Page/BottomButtons" unique_id=1146875046 groups=["menu_click"]]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+text = "Restore defaults"
+
+[node name="Spacer" type="Control" parent="Panel/Page/BottomButtons" unique_id=1543852512]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="Panel/Page/BottomButtons" unique_id=1986187833 groups=["menu_click"]]
+custom_minimum_size = Vector2(65, 22)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Back"
+
+[connection signal="value_changed" from="Panel/Page/MasterVolume/MasterVolumeSlider" to="." method="_on_master_volume_changed"]
+[connection signal="pressed" from="Panel/Page/BottomButtons/RestoreDefaults" to="." method="_on_restore_defaults_pressed"]
+[connection signal="pressed" from="Panel/Page/BottomButtons/Back" to="." method="_on_back_pressed"]
