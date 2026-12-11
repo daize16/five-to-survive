@@ -1,9 +1,0 @@
-res://menu_screen.tscn
-res://assets/new_theme.tres
-res://assets/main.gdshader
-res://assets/cupboards/frozen_flame_frames.tres
-res://start_screen.gdshader
-res://cupboard.tscn
-res://main.tscn
-res://scripts/main.gd
-res://hud.tscn

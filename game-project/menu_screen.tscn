@@ -24,13 +24,6 @@ fill_to = Vector2(1, 1)
 [sub_resource type="Gradient" id="Gradient_gvolf"]
 colors = PackedColorArray(0.17641911, 0.17641908, 0.17641908, 1, 1, 1, 1, 0)
 
-<<<<<<< HEAD:new-game-project/menu_screen.tscn
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gvolf"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l7jcd"]
-
-=======
->>>>>>> 3b42f1e4689d24a496eb1785ae37ee0ac97938ec:game-project/menu_screen.tscn
 [node name="MenuScreen" type="Control" unique_id=1751351301]
 layout_mode = 3
 anchors_preset = 15
@@ -116,11 +109,6 @@ offset_right = 44.5
 offset_bottom = -3.5
 grow_horizontal = 2
 grow_vertical = 2
-<<<<<<< HEAD:new-game-project/menu_screen.tscn
-theme_override_styles/normal = SubResource("StyleBoxEmpty_gvolf")
-theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_l7jcd")
-=======
->>>>>>> 3b42f1e4689d24a496eb1785ae37ee0ac97938ec:game-project/menu_screen.tscn
 text = "Play Game"
 
 [node name="SettingsButton" type="Button" parent="." unique_id=710339761 groups=["menu_click"]]
