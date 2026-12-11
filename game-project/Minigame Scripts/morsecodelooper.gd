@@ -75,11 +75,16 @@ func flashMorse():
 
 # Checks the user's inputted answer
 func _on_button_pressed() -> void:
+	if _done:
+		return
+
 	var playerAnswer = answer_input.text
 	if playerAnswer == chosen_word:
 		# Runs win condition
 		submitMessage.text = "Correct!"
 		playing = false
+		beep.stop()
+		incorrectInput.stop()
 		win()
 	else:
 		# Resets the input box and displays incorrect message 
@@ -102,6 +107,7 @@ func _on_button_pressed() -> void:
 
 # Registers the Enter Button to submit
 func _process(_delta: float) -> void:
+	
 	if Input.is_key_pressed(KEY_ENTER):
 		_on_button_pressed()
 

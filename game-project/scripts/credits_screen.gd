@@ -45,8 +45,6 @@ func _go() -> void:
 func _show_buttons() -> void:
 	replayButton.show()
 	menuButton.show()
-	replayButton.grab_focus()
-	menuButton.grab_focus()
 
 func _on_menu_button_pressed() -> void:
 	get_tree().change_scene_to_file(MAIN_MENU)

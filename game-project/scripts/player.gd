@@ -1,26 +1,16 @@
 extends CharacterBody2D
 
 @export var speed: float = 100.0
-var symptom_speed_multiplier := 1.0
-var controls_reversed := false:
-	set(reversed):
-		if controls_reversed == reversed:
-			return
-		controls_reversed = reversed
-		# The dizziness bubble lasts exactly as long as the reversed controls.
-		$SpeechBubble.set_active_line(SpeechBubble.ActiveHint.DIZZINESS, "I feel so dizzy!" if reversed else "")
-var screen_size: Vector2
-var facing := "right"
 
 #walks slower in pond
 @export var pond_area: Area2D
-@onready var feet_detector: Area2D = $FeetDetector
-
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 # footsteps change where the floorboards meet the grass
 @export var garden_start_x := 336.0
 @export_range(0.05, 1.0, 0.01) var footstep_fade_seconds := 0.16
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var feet_detector: Area2D = $FeetDetector
 
 @onready var wood_steps: AudioStreamPlayer2D = $WoodSteps
 @onready var grass_steps: AudioStreamPlayer2D = $GrassSteps
@@ -31,9 +21,22 @@ var facing := "right"
 @onready var grass_volume := grass_steps.volume_linear
 @onready var pond_volume := pond_steps.volume_linear
 
+var screen_size: Vector2
+var facing := "right"
+var symptom_speed_multiplier := 1.0
+var controls_reversed := false:
+	set(reversed):
+		if controls_reversed == reversed:
+			return
+		controls_reversed = reversed
+		# The dizziness bubble lasts exactly as long as the reversed controls.
+		$SpeechBubble.set_active_line(SpeechBubble.ActiveHint.DIZZINESS, "I feel so dizzy!" if reversed else "")
+
+
 func _ready() -> void:
 	add_to_group("player")
 	screen_size = get_viewport_rect().size
+
 
 func _physics_process(delta: float) -> void:
 	if not $GetUpTimer.is_stopped():
@@ -70,6 +73,18 @@ func _physics_process(delta: float) -> void:
 	update_footsteps(movement_held, delta, on_pond)
 
 
+func fall_over() -> void:
+	sprite.stop()
+	sprite.rotation_degrees = 90
+	velocity = Vector2.ZERO
+	$GetUpTimer.start()
+
+
+func get_up() -> void:
+	sprite.rotation_degrees = 0
+	$GetUpTimer.stop()
+
+
 func update_footsteps(movement_held: bool, delta: float, on_pond := false) -> void:
 	#the grass starts at x=336, different sounds for walking on floorboards vs grass
 	var on_grass := global_position.x >= garden_start_x
@@ -97,13 +112,3 @@ func update_step_loop(
 
 	if not wanted and is_zero_approx(sound.volume_linear):
 		sound.stop()
-
-func fall_over() -> void:
-	sprite.stop()
-	sprite.rotation_degrees = 90
-	velocity = Vector2.ZERO
-	$GetUpTimer.start()
-
-func get_up() -> void:
-	sprite.rotation_degrees = 0
-	$GetUpTimer.stop()

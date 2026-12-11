@@ -9,7 +9,7 @@ extends AudioStreamPlayer
 var fade: Tween
 
 func play_intro() -> void:
-	# Returning to the menu cancels any fade that is still running.
+	# Returning to the menu cancels any fade that is still running
 	if fade:
 		fade.kill()
 		fade = null

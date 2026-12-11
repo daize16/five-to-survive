@@ -24,6 +24,7 @@ func _ready() -> void:
 	_refresh_settings()
 
 func open() -> void:
+	IntroMusic.menu_click.play_click()
 	show()
 	# Start keyboard navigation at the first control in the menu.
 	master_volume_slider.grab_focus()
@@ -41,6 +42,7 @@ func _on_master_volume_changed(value: float) -> void:
 	PlayerSettings.set_master_volume(value)
 
 func _on_restore_defaults_pressed() -> void:
+	IntroMusic.menu_click.play_click()
 	PlayerSettings.restore_defaults()
 	# Redraw every control from the values that were just reset.
 	_refresh_settings()
@@ -66,3 +68,10 @@ func _update_switch_label(option: String, enabled: bool) -> void:
 	#switch and its state label are siblings in same row
 	var state: Label = toggle_buttons[option].get_parent().get_node("State")
 	state.text = "On" if enabled else "Off"
+
+
+func _on_back_pressed() -> void:
+	# Consume Esc here so it can't also skip the story.
+	get_viewport().set_input_as_handled()
+	IntroMusic.menu_click.play_click()
+	hide()

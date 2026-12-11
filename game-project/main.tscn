@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://dtqctuemy54lo" path="res://book_lectern.tscn" id="10_lectern"]
 [ext_resource type="AudioStream" uid="uid://c5jophdjo2i7s" path="res://audio/cupboard opening.mp3" id="11_1u8w0"]
 [ext_resource type="AudioStream" uid="uid://bnxtt0djvm3us" path="res://audio/bush rustle.mp3" id="11_bush_rustle"]
-[ext_resource type="Texture2D" uid="uid://dflh3630rhvyv" path="res://assets/cauldron_refined.png" id="11_cauldron"]
+[ext_resource type="Texture2D" uid="uid://cmgcm52c3y0eg" path="res://assets/cauldron.png" id="11_cauldron"]
 [ext_resource type="AudioStream" uid="uid://cki110h205el5" path="res://audio/cauldron smoke.mp3" id="11_cauldron_smoke"]
 [ext_resource type="AudioStream" uid="uid://cd24w5pqjxwj4" path="res://audio/cauldron sparkle.mp3" id="11_cauldron_sparkle"]
 [ext_resource type="AudioStream" uid="uid://bp5o4xsqt1ogi" path="res://audio/cobweb opening.mp3" id="11_cobweb_opening"]
@@ -156,6 +156,33 @@ sources/0 = SubResource("TileSetAtlasSource_hrvbo")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wklia"]
 size = Vector2(20, 15)
+
+[sub_resource type="Shader" id="Shader_cauldron_shadow"]
+code = "shader_type canvas_item;
+
+uniform float desaturation : hint_range(0.0, 1.0) = 0.30;
+uniform float shadow_strength : hint_range(0.0, 1.0) = 0.28;
+
+void fragment() {
+	vec3 sprite_color = texture(TEXTURE, UV).rgb;
+	bool is_body = distance(sprite_color, vec3(56.0, 35.0, 57.0) / 255.0) < 0.015;
+	float grey = dot(COLOR.rgb, vec3(0.2126, 0.7152, 0.0722));
+	COLOR.rgb = mix(COLOR.rgb, vec3(grey), desaturation);
+	// align the shade to the sprite's original two texel blocks
+	vec2 origin = vec2(1.0, 0.0) * TEXTURE_PIXEL_SIZE;
+	vec2 block = 2.0 * TEXTURE_PIXEL_SIZE;
+	vec2 block_center = (floor((UV - origin) / block) + 0.5) * block + origin;
+	vec2 curve = (block_center - vec2(0.45, 0.52)) / vec2(0.29, 0.24);
+	if (is_body && block_center.y > 0.46 && dot(curve, curve) > 1.0) {
+		COLOR.rgb *= 1.0 - shadow_strength;
+	}
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cauldron_shadow"]
+shader = SubResource("Shader_cauldron_shadow")
+shader_parameter/desaturation = 0.3
+shader_parameter/shadow_strength = 0.28
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5vw27"]
 
@@ -350,13 +377,20 @@ position = Vector2(0, 17.5)
 shape = SubResource("RectangleShape2D_wklia")
 
 [node name="Cauldron" type="Sprite2D" parent="Actors" unique_id=2146536871]
+self_modulate = Color(0.81, 0.82, 0.89, 1)
 texture_filter = 1
+material = SubResource("ShaderMaterial_cauldron_shadow")
 position = Vector2(244, 150)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("11_cauldron")
 centered = false
 offset = Vector2(-57, -78)
 script = ExtResource("33_cauldron_highlight")
+
+[node name="Shadow" type="Polygon2D" parent="Actors/Cauldron" unique_id=774566508]
+show_behind_parent = true
+color = Color(0.09, 0.05, 0.07, 0.32)
+polygon = PackedVector2Array(-24, -1, 11, -1, 11, 0, 16, 0, 16, 2, 19, 2, 19, 5, 13, 5, 13, 7, -27, 7, -27, 5, -33, 5, -33, 2, -30, 2, -30, 0, -24, 0)
 
 [node name="CauldronInventory" type="CenterContainer" parent="Actors/Cauldron" unique_id=1563316163]
 visible = false

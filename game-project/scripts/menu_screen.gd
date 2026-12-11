@@ -14,10 +14,12 @@ func _ready() -> void:
 
 # to play game
 func _on_play_button_pressed() -> void:
+	IntroMusic.menu_click.play_click()
 	get_tree().change_scene_to_file(START_SCREEN) 
 
 # view credits
 func _on_credits_pressed() -> void:
+	IntroMusic.menu_click.play_click()
 	get_tree().change_scene_to_file(CREDITS)
 
 # quit game

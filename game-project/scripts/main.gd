@@ -69,7 +69,7 @@ func start_symptoms(symptoms: Array) -> void:
 	symptom_effects.set_hearing_voices(symptoms.has("Hearing Voices"))
 	symptom_effects.hallucinations_enabled = symptoms.has("Hallucinations")
 	
-# ----- Cupboards + minigames ----------
+# Cupboards + minigames
 
 func _get_minigame_paths() -> Array[String]:
 	var paths: Array[String] = []
@@ -263,6 +263,11 @@ func finish_run(won: bool) -> void:
 		$ResultUI/WinSound.play()
 	else:
 		run_state = "lost"
+
+		for game in $MinigameLayer.get_children():
+			if game is Minigame:
+				game.lose()
+
 		title.text = "Game over"
 		result.text = "The poison got you before the antidote was ready."
 		$ResultUI/LoseSound.play()

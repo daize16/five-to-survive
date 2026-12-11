@@ -86,10 +86,10 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 3
 
-[node name="GameHintsRow" type="HBoxContainer" parent="Panel/Page/Toggles"]
+[node name="GameHintsRow" type="HBoxContainer" parent="Panel/Page/Toggles" unique_id=179476317]
 layout_mode = 2
 
-[node name="GameHints" type="CheckButton" parent="Panel/Page/Toggles/GameHintsRow" groups=["menu_click"]]
+[node name="GameHints" type="CheckButton" parent="Panel/Page/Toggles/GameHintsRow" unique_id=1864733508 groups=["menu_click"]]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -97,17 +97,17 @@ theme_override_font_sizes/font_size = 12
 button_pressed = true
 text = "Game hints (recommended)"
 
-[node name="State" type="Label" parent="Panel/Page/Toggles/GameHintsRow"]
+[node name="State" type="Label" parent="Panel/Page/Toggles/GameHintsRow" unique_id=296729992]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "On"
 horizontal_alignment = 1
 
-[node name="SymptomHintsRow" type="HBoxContainer" parent="Panel/Page/Toggles"]
+[node name="SymptomHintsRow" type="HBoxContainer" parent="Panel/Page/Toggles" unique_id=1850494273]
 layout_mode = 2
 
-[node name="SymptomHints" type="CheckButton" parent="Panel/Page/Toggles/SymptomHintsRow" groups=["menu_click"]]
+[node name="SymptomHints" type="CheckButton" parent="Panel/Page/Toggles/SymptomHintsRow" unique_id=1598147624 groups=["menu_click"]]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -115,7 +115,7 @@ theme_override_font_sizes/font_size = 12
 button_pressed = true
 text = "Symptom hints (recommended)"
 
-[node name="State" type="Label" parent="Panel/Page/Toggles/SymptomHintsRow"]
+[node name="State" type="Label" parent="Panel/Page/Toggles/SymptomHintsRow" unique_id=866217247]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
@@ -218,4 +218,4 @@ text = "Back"
 
 [connection signal="value_changed" from="Panel/Page/MasterVolume/MasterVolumeSlider" to="." method="_on_master_volume_changed"]
 [connection signal="pressed" from="Panel/Page/BottomButtons/RestoreDefaults" to="." method="_on_restore_defaults_pressed"]
-[connection signal="pressed" from="Panel/Page/BottomButtons/Back" to="." method="hide"]
+[connection signal="pressed" from="Panel/Page/BottomButtons/Back" to="." method="_on_back_pressed"]
