@@ -8,7 +8,7 @@
 bg_color = Color(0.2901961, 0.21568628, 0.16862746, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5h8w7"]
-bg_color = Color(0.2784314, 0.67058825, 0.019607844, 1)
+bg_color = Color(0.22352941, 0.5882353, 0.011764706, 1)
 
 [node name="Control" type="Control" unique_id=2005939999]
 layout_mode = 3
